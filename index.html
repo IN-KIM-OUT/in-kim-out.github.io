@@ -1,271 +1,697 @@
 
-/*
-Cloudflare Worker — IN-KIM-OUT archive API
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>IN-KIM-OUT — DESIGN ARCHIVE</title>
 
-Required Worker secrets/variables:
-  GITHUB_TOKEN = fine-grained PAT with Contents: Read and write
-  GITHUB_OWNER = in-kim-out
-  GITHUB_REPO = YOUR_REPOSITORY_NAME
-  GITHUB_BRANCH = main
-  ALLOWED_ORIGIN = https://in-kim-out.github.io
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-Optional:
-  DATA_PATH = data/archive.json
-  UPLOAD_PATH = uploads
-*/
-
-const corsHeaders = origin => ({
-  "Access-Control-Allow-Origin": origin,
-  "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-  "Access-Control-Max-Age": "86400",
-  "Vary": "Origin"
-});
-
-const json = (data,status=200,origin="") =>
-  new Response(JSON.stringify(data),{
-    status,
-    headers:{
-      "Content-Type":"application/json; charset=utf-8",
-      ...corsHeaders(origin)
-    }
-  });
-
-function bytesToBase64(bytes){
-  let binary="";
-  const chunk=0x8000;
-  for(let i=0;i<bytes.length;i+=chunk){
-    binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
-  }
-  return btoa(binary);
+<style>
+:root {
+  --bg:#000;
+  --fg:#fff;
+  --line:#fff;
+  --sub:#888;
+  --dim:#444;
+  --font-main:'IBM Plex Sans JP',sans-serif;
+  --font-eng:'Manrope','IBM Plex Sans JP',sans-serif;
+  --font-code:'IBM Plex Mono',monospace;
 }
 
-function safeName(name){
-  return (name||"file")
-    .normalize("NFKD")
-    .replace(/[^a-zA-Z0-9._-]/g,"_")
-    .slice(0,100)||"file";
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-main);
+  min-height:100vh;
+  letter-spacing:-.025em;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+
+header{
+  height:66px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.logo{font-family:var(--font-eng);font-size:13px;font-weight:800;letter-spacing:-.7px}
+.owner{font-size:11px;letter-spacing:.08em}
+
+#home{
+  min-height:calc(100vh - 120px);
+  padding:7vh 8% 55px;
+  display:flex;flex-direction:column;
+}
+.index-meta{
+  display:flex;justify-content:space-between;gap:15px;
+  color:var(--sub);font:10px var(--font-code);
+}
+.index-title{
+  font-family:var(--font-eng);
+  font-size:clamp(65px,14vw,170px);
+  line-height:.85;font-weight:800;letter-spacing:-.095em;
+  margin:90px 0 85px;
+}
+.index-title span{
+  display:block;margin-left:12%;
+  color:transparent;-webkit-text-stroke:1px var(--fg);
 }
 
-function validCategory(v){
-  return ["archive","technical","material","research","profile"].includes(v);
+.category-list{width:100%;border-top:1px solid var(--line)}
+.category{
+  width:100%;min-height:75px;padding:15px 3px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;border:0;border-bottom:1px solid var(--line);
+  text-align:left;cursor:pointer;transition:padding .2s;
+}
+.category:hover{padding-left:15px}
+.category-left{display:flex;align-items:baseline;gap:24px}
+.category-number{color:var(--sub);font:11px var(--font-code)}
+.category-name{
+  font-family:var(--font-eng);
+  font-size:clamp(18px,3vw,25px);
+  font-weight:700;letter-spacing:-.06em;
+}
+.category-right{display:flex;align-items:center;gap:22px}
+.category-code{font:10px var(--font-code);color:var(--sub)}
+.category-arrow{font:18px var(--font-code)}
+
+footer{
+  min-height:55px;padding:17px 5%;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  color:var(--sub);font:9px var(--font-code);
 }
 
-function validYear(v){
-  return ["~2023","2024","2025","2026","2027"].includes(v);
+#detail{
+  display:none;min-height:calc(100vh - 120px);
+  padding:42px 8% 90px;
+}
+.detail-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:75px;
+}
+.back-button{
+  padding:10px 14px;border:1px solid var(--fg);
+  background:transparent;color:var(--fg);
+  font:10px var(--font-code);cursor:pointer;transition:.2s;
+}
+.back-button:hover{background:var(--fg);color:var(--bg)}
+.detail-index{color:var(--sub);font:10px var(--font-code)}
+.detail-number{font:11px var(--font-code);color:var(--sub);margin-bottom:20px}
+.detail-title{
+  font-family:var(--font-eng);
+  font-size:clamp(48px,10vw,115px);
+  line-height:.95;font-weight:800;letter-spacing:-.09em;
+  overflow-wrap:anywhere;
+}
+.detail-description{
+  margin:25px 0 55px;max-width:500px;
+  color:var(--sub);font-size:12px;line-height:2.1;
+  letter-spacing:0;
 }
 
-function ghHeaders(env){
-  return {
-    "Authorization":`Bearer ${env.GITHUB_TOKEN}`,
-    "Accept":"application/vnd.github+json",
-    "X-GitHub-Api-Version":"2022-11-28",
-    "Content-Type":"application/json"
-  };
+.year-selector{
+  display:flex;flex-wrap:wrap;gap:9px;
+  margin-bottom:35px;
+}
+.year-button{
+  background:transparent;border:1px solid var(--dim);
+  color:var(--sub);padding:9px 13px;
+  font:10px var(--font-code);cursor:pointer;
+}
+.year-button.active,.year-button:hover{
+  background:var(--fg);color:var(--bg);border-color:var(--fg);
 }
 
-function ghUrl(env,path){
-  return `https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+.work-heading{
+  padding:14px 0;border-top:1px solid var(--fg);
+  border-bottom:1px solid var(--fg);
+  display:flex;justify-content:space-between;
+  font:10px var(--font-code);
+}
+.work-item{
+  min-height:67px;padding:15px 2px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;border-bottom:1px solid var(--dim);
+  cursor:pointer;
+}
+.work-item:hover .work-name{opacity:.65}
+.work-name{font-size:13px;font-weight:600;letter-spacing:0}
+.work-meta{font:10px var(--font-code);color:var(--sub);text-align:right}
+.empty-message{padding:35px 0;color:var(--sub);font-size:11px;line-height:2}
+
+.profile-block{margin-top:55px;padding-top:25px;border-top:1px solid var(--dim)}
+.profile-label{color:var(--sub);font:10px var(--font-code);margin-bottom:15px}
+.profile-text{font-size:13px;line-height:2.2}
+
+.submit-area{
+  margin-top:65px;padding-top:25px;border-top:1px solid var(--dim);
+}
+.submit-label{font:10px var(--font-code);color:var(--sub);margin-bottom:15px}
+.submit-button{
+  width:100%;padding:18px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:transparent;border:1px solid var(--fg);
+  color:var(--fg);cursor:pointer;text-align:left;
+  font:11px var(--font-code);transition:.2s;
+}
+.submit-button:hover{background:var(--fg);color:var(--bg)}
+.submit-note{font-size:10px;color:var(--sub);line-height:1.9;margin-top:12px}
+
+#project-detail{display:none;margin-top:35px}
+.project-content{
+  padding:25px 0;border-top:1px solid var(--dim);
+  font-size:13px;line-height:2.2;white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.project-files{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.project-files a{
+  padding:15px;border:1px solid var(--dim);
+  font:10px var(--font-code);overflow-wrap:anywhere;
+}
+.project-files a:hover{border-color:var(--fg)}
+.project-image{width:100%;max-width:700px;margin-top:20px;display:block}
+.project-back{
+  margin-top:25px;background:transparent;
+  border:1px solid var(--fg);padding:10px 14px;
+  font:10px var(--font-code);cursor:pointer;
 }
 
-async function readRepoFile(env,path){
-  const r=await fetch(
-    ghUrl(env,path)+"?ref="+encodeURIComponent(env.GITHUB_BRANCH||"main"),
-    {headers:ghHeaders(env)}
-  );
+.status-message{padding:30px 0;color:var(--sub);font:11px var(--font-code)}
 
-  if(r.status===404)return {data:null,sha:null};
-  if(!r.ok)throw new Error("GitHub read error "+r.status);
-
-  const j=await r.json();
-  const raw=atob((j.content||"").replace(/\n/g,""));
-  const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
-
-  return {
-    data:JSON.parse(new TextDecoder().decode(bytes)),
-    sha:j.sha
-  };
+@media(max-width:600px){
+  header{height:58px;padding:0 5%}
+  .logo{font-size:11px}
+  .owner{font-size:10px}
+  #home{padding:7vh 6% 45px}
+  .index-meta{font-size:8px}
+  .index-title{font-size:clamp(58px,15.5vw,95px);margin:75px 0 65px}
+  .category{min-height:68px}
+  .category-left{gap:17px}
+  .category-name{font-size:19px}
+  .category-code{display:none}
+  #detail{padding:28px 6% 65px}
+  .detail-top{margin-bottom:60px}
+  .detail-title{font-size:clamp(45px,12vw,76px)}
+  .detail-description{margin-bottom:45px}
+  .work-name{font-size:12px}
+  footer{font-size:8px}
 }
-
-async function writeRepoFile(env,path,content,message,sha){
-  const body={
-    message,
-    content:btoa(unescape(encodeURIComponent(content))),
-    branch:env.GITHUB_BRANCH||"main"
-  };
-
-  if(sha)body.sha=sha;
-
-  const r=await fetch(ghUrl(env,path),{
-    method:"PUT",
-    headers:ghHeaders(env),
-    body:JSON.stringify(body)
-  });
-
-  if(!r.ok){
-    const t=await r.text();
-    throw new Error("GitHub write error "+r.status+": "+t.slice(0,250));
-  }
-
-  return await r.json();
+@media(max-width:350px){
+  .logo{font-size:10px}
+  .index-meta{font-size:7px}
+  .category-name{font-size:17px}
+  footer{flex-direction:column;align-items:flex-start}
 }
+</style>
+</head>
 
-async function getEntries(env){
-  const result=await readRepoFile(
-    env,
-    env.DATA_PATH||"data/archive.json"
-  );
+<body>
 
-  return result.data||{entries:[]};
-}
+<header>
+  <div class="logo">IN-KIM-OUT-ARCHIVE</div>
+  <div class="owner">김민성</div>
+</header>
 
-export default {
-  async fetch(request,env){
+<main id="home">
+  <div class="index-meta">
+    <span>INDEPENDENT DESIGN ARCHIVE</span>
+    <span>SEOUL / KOREA — 2026</span>
+  </div>
 
-    const origin=request.headers.get("Origin")||"";
-    const allowed=env.ALLOWED_ORIGIN||"";
+  <h1 class="index-title">INDEX<span>ARCHIVE.</span></h1>
 
-    if(request.method==="OPTIONS"){
-      return new Response(null,{
-        status:204,
-        headers:corsHeaders(allowed)
-      });
-    }
+  <nav class="category-list">
+    <button class="category" onclick="openCategory('archive')">
+      <span class="category-left"><span class="category-number">01</span><span class="category-name">ARCHIVE</span></span>
+      <span class="category-right"><span class="category-code">COLLECTION</span><span class="category-arrow">↗</span></span>
+    </button>
+    <button class="category" onclick="openCategory('technical')">
+      <span class="category-left"><span class="category-number">02</span><span class="category-name">TECHNICAL</span></span>
+      <span class="category-right"><span class="category-code">CONSTRUCTION</span><span class="category-arrow">↗</span></span>
+    </button>
+    <button class="category" onclick="openCategory('material')">
+      <span class="category-left"><span class="category-number">03</span><span class="category-name">MATERIAL</span></span>
+      <span class="category-right"><span class="category-code">TEXTILE</span><span class="category-arrow">↗</span></span>
+    </button>
+    <button class="category" onclick="openCategory('research')">
+      <span class="category-left"><span class="category-number">04</span><span class="category-name">RESEARCH</span></span>
+      <span class="category-right"><span class="category-code">REFERENCE</span><span class="category-arrow">↗</span></span>
+    </button>
+    <button class="category" onclick="openCategory('profile')">
+      <span class="category-left"><span class="category-number">05</span><span class="category-name">PROFILE</span></span>
+      <span class="category-right"><span class="category-code">INFORMATION</span><span class="category-arrow">↗</span></span>
+    </button>
+  </nav>
+</main>
 
-    if(origin!==allowed){
-      return json({error:"Origin not allowed"},403,allowed);
-    }
+<main id="detail">
+  <div class="detail-top">
+    <button class="back-button" onclick="goHome()">← INDEX</button>
+    <span class="detail-index">IN-KIM-OUT / ARCHIVE</span>
+  </div>
 
-    const url=new URL(request.url);
-    const path=url.pathname;
+  <div class="detail-number" id="detail-number"></div>
+  <h1 class="detail-title" id="detail-title"></h1>
+  <p class="detail-description" id="detail-description"></p>
 
-    try{
+  <div id="archive-controls">
+    <div class="year-selector" id="year-selector"></div>
+    <div class="work-heading">
+      <span>PROJECTS / WORKS</span>
+      <span id="work-count">00 ITEMS</span>
+    </div>
+    <div id="work-list"></div>
+  </div>
 
-      // 자료 조회
-      if(path==="/entries"&&request.method==="GET"){
+  <div id="project-detail"></div>
+  <div id="profile-extra"></div>
 
-        const category=url.searchParams.get("category");
-        const year=url.searchParams.get("year");
+  <div class="submit-area" id="submit-area">
+    <div class="submit-label">CONTRIBUTE / SUBMISSION</div>
+    <button class="submit-button" onclick="submitWork()">
+      <span>SUBMIT YOUR WORK</span><span>↗</span>
+    </button>
+    <p class="submit-note">
+      SUBMISSIONS REQUIRE A GITHUB ACCOUNT.<br>
+      ALL SUBMISSIONS ARE REVIEWED AUTOMATICALLY.
+    </p>
+  </div>
+</main>
 
-        if(!validCategory(category)||!validYear(year)){
-          return json({error:"Invalid category/year"},400,allowed);
-        }
+<footer>
+  <span>IN-KIM-OUT ARCHIVE®</span>
+  <span>ALL RIGHTS RESERVED / 2026</span>
+</footer>
 
-        const db=await getEntries(env);
+<script>
+/* =================================
+   GITHUB SETTINGS
+================================= */
 
-        const entries=(db.entries||[])
-          .filter(x=>x.category===category&&x.year===year)
-          .sort((a,b)=>a.number.localeCompare(b.number));
+const GITHUB_OWNER = "YOUR_GITHUB_USERNAME";
+const GITHUB_REPO = "YOUR_REPOSITORY_NAME";
+const GITHUB_BRANCH = "main";
 
-        return json({entries},200,allowed);
-      }
+const DATA_URL =
+  `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/data/archive.json`;
 
-      // 누구나 자료 업로드 가능
-      if(path==="/entries"&&request.method==="POST"){
+const SUBMISSION_URL =
+  `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/issues/new?template=archive-submission.yml`;
 
-        const body=await request.json();
 
-        if(!validCategory(body.category)||!validYear(body.year)){
-          return json({error:"Invalid category/year"},400,allowed);
-        }
+/* =================================
+   CATEGORY DATA
+================================= */
 
-        if((body.title||"").length>120||(body.text||"").length>10000){
-          return json({error:"Text too long"},413,allowed);
-        }
-
-        const db=await getEntries(env);
-        db.entries=db.entries||[];
-
-        const same=db.entries.filter(
-          x=>x.category===body.category&&x.year===body.year
-        );
-
-        const next=Math.max(
-          0,
-          ...same.map(x=>parseInt(x.number,10)||0)
-        )+1;
-
-        const number=String(next).padStart(3,"0");
-        const id=crypto.randomUUID();
-
-        let filePath=null;
-        let fileUrl=null;
-
-        if(body.fileBase64){
-
-          const bytes=Uint8Array.from(
-            atob(body.fileBase64),
-            c=>c.charCodeAt(0)
-          );
-
-          if(bytes.byteLength>8*1024*1024){
-            return json({error:"File exceeds 8MB"},413,allowed);
-          }
-
-          const fileName=safeName(body.fileName);
-
-          filePath=`${env.UPLOAD_PATH||"uploads"}/${body.category}/${body.year.replace("~","before-")}/${number}-${id}-${fileName}`;
-
-          const content=bytesToBase64(bytes);
-
-          const put=await fetch(ghUrl(env,filePath),{
-            method:"PUT",
-            headers:ghHeaders(env),
-            body:JSON.stringify({
-              message:`Add ${body.category} ${body.year} ${number}`,
-              content,
-              branch:env.GITHUB_BRANCH||"main"
-            })
-          });
-
-          if(!put.ok){
-            throw new Error("GitHub upload error "+put.status);
-          }
-
-          fileUrl=`https://raw.githubusercontent.com/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/${env.GITHUB_BRANCH||"main"}/${filePath}`;
-        }
-
-        const entry={
-          id,
-          number,
-          category:body.category,
-          year:body.year,
-          title:(body.title||"").trim(),
-          text:(body.text||"").trim(),
-          fileName:body.fileName||null,
-          fileType:body.fileType||null,
-          filePath,
-          fileUrl,
-          createdAt:new Date().toISOString()
-        };
-
-        db.entries.push(entry);
-
-        const old=await readRepoFile(
-          env,
-          env.DATA_PATH||"data/archive.json"
-        );
-
-        await writeRepoFile(
-          env,
-          env.DATA_PATH||"data/archive.json",
-          JSON.stringify(db,null,2),
-          `Add archive entry ${number}`,
-          old.sha
-        );
-
-        return json({entry},201,allowed);
-      }
-
-      // 삭제 기능은 공개하지 않음
-      if(path.startsWith("/entries/")&&request.method==="DELETE"){
-        return json({error:"Delete disabled"},403,allowed);
-      }
-
-      return json({error:"Not found"},404,allowed);
-
-    }catch(e){
-      return json({error:e.message||"Server error"},500,allowed);
-    }
+const categories = {
+  archive:{
+    number:"CATEGORY / 01",
+    title:"ARCHIVE",
+    description:"완성된 의상과 디자인 프로젝트를 기록합니다.",
+    works:[]
+  },
+  technical:{
+    number:"CATEGORY / 02",
+    title:"TECHNICAL",
+    description:"패턴 설계, 의복 구조, 봉제와 제작 기술에 대한 기록입니다.",
+    works:[]
+  },
+  material:{
+    number:"CATEGORY / 03",
+    title:"MATERIAL",
+    description:"원단, 소재, 텍스처와 컬러에 대한 연구 자료입니다.",
+    works:[]
+  },
+  research:{
+    number:"CATEGORY / 04",
+    title:"RESEARCH",
+    description:"패션 디자인에 대한 관찰, 레퍼런스와 아이디어를 정리합니다.",
+    works:[]
+  },
+  profile:{
+    number:"CATEGORY / 05",
+    title:"PROFILE",
+    description:"디자이너의 소개와 활동 정보를 기록합니다.",
+    works:[
+      {name:"KIM MINSEONG",type:"DESIGNER"},
+      {name:"FASHION DESIGN",type:"FIELD"},
+      {name:"KOREA",type:"LOCATION"}
+    ]
   }
 };
+
+const years=["~2023","2024","2025","2026","2027"];
+let currentCategory=null;
+let currentYear="2026";
+let archiveData={entries:[]};
+let currentEntry=null;
+
+
+/* =================================
+   LOAD GITHUB DATA
+================================= */
+
+async function loadData(){
+  const list=document.getElementById("work-list");
+  list.innerHTML='<div class="status-message">LOADING ARCHIVE...</div>';
+
+  try{
+    const response=await fetch(DATA_URL+"?t="+Date.now());
+
+    if(!response.ok)throw new Error("DATA NOT FOUND");
+
+    const data=await response.json();
+    archiveData=data;
+    archiveData.entries=archiveData.entries||[];
+    return true;
+
+  }catch(error){
+    list.innerHTML=`
+      <div class="status-message">
+        UNABLE TO LOAD ARCHIVE.<br>
+        PLEASE CHECK GITHUB REPOSITORY SETTINGS.
+      </div>`;
+    return false;
+  }
+}
+
+
+/* =================================
+   CATEGORY NAVIGATION
+================================= */
+
+async function openCategory(key){
+  if(!categories[key])return;
+
+  currentCategory=key;
+
+  document.getElementById("home").style.display="none";
+  document.getElementById("detail").style.display="block";
+
+  document.getElementById("detail-number").textContent=categories[key].number;
+  document.getElementById("detail-title").textContent=categories[key].title;
+  document.getElementById("detail-description").textContent=categories[key].description;
+
+  document.getElementById("project-detail").style.display="none";
+  document.getElementById("archive-controls").style.display="block";
+
+  document.getElementById("profile-extra").innerHTML="";
+
+  history.pushState(null,"","#"+key);
+
+  if(key==="profile"){
+    renderProfile();
+  }else{
+    await loadData();
+    renderYears();
+    renderWorks();
+  }
+
+  window.scrollTo(0,0);
+}
+
+
+/* =================================
+   YEAR SELECTOR
+================================= */
+
+function renderYears(){
+  const selector=document.getElementById("year-selector");
+  selector.innerHTML="";
+
+  years.forEach(year=>{
+    const button=document.createElement("button");
+    button.className="year-button"+(currentYear===year?" active":"");
+    button.textContent=year;
+
+    button.onclick=()=>{
+      currentYear=year;
+      renderYears();
+      renderWorks();
+    };
+
+    selector.appendChild(button);
+  });
+}
+
+
+/* =================================
+   PROJECT LIST
+================================= */
+
+function renderWorks(){
+  const list=document.getElementById("work-list");
+  const count=document.getElementById("work-count");
+
+  list.innerHTML="";
+
+  const entries=archiveData.entries
+    .filter(item=>
+      item.category===currentCategory &&
+      item.year===currentYear
+    )
+    .sort((a,b)=>
+      String(a.number).localeCompare(String(b.number))
+    );
+
+  count.textContent=String(entries.length).padStart(2,"0")+" ITEMS";
+
+  if(entries.length===0){
+    list.innerHTML=`
+      <div class="empty-message">
+        NO PROJECTS ADDED YET.<br>
+        CONTENT WILL BE UPDATED.
+      </div>`;
+    return;
+  }
+
+  entries.forEach(entry=>{
+    const item=document.createElement("div");
+    item.className="work-item";
+
+    const name=document.createElement("span");
+    name.className="work-name";
+    name.textContent=entry.title||"UNTITLED";
+
+    const meta=document.createElement("span");
+    meta.className="work-meta";
+    meta.textContent=`${entry.year} / ${entry.number}`;
+
+    item.append(name,meta);
+    item.onclick=()=>openProject(entry);
+
+    list.appendChild(item);
+  });
+}
+
+
+/* =================================
+   PROJECT DETAIL
+================================= */
+
+function openProject(entry){
+  currentEntry=entry;
+
+  const container=document.getElementById("project-detail");
+  const controls=document.getElementById("archive-controls");
+
+  controls.style.display="none";
+  container.style.display="block";
+  container.innerHTML="";
+
+  const heading=document.createElement("div");
+  heading.className="work-heading";
+  heading.innerHTML="<span>PROJECT INFORMATION</span><span>"+escapeHTML(entry.number)+"</span>";
+
+  const title=document.createElement("h2");
+  title.className="detail-title";
+  title.style.fontSize="clamp(30px,7vw,65px)";
+  title.style.margin="35px 0";
+  title.textContent=entry.title||"UNTITLED";
+
+  const content=document.createElement("div");
+  content.className="project-content";
+  content.textContent=entry.text||"NO DESCRIPTION.";
+
+  container.append(heading,title,content);
+
+  const files=document.createElement("div");
+  files.className="project-files";
+
+  const attachments=entry.files||
+    (entry.fileUrl?[{
+      name:entry.fileName||"ATTACHMENT",
+      url:entry.fileUrl,
+      type:entry.fileType||""
+    }]:[]);
+
+  attachments.forEach(file=>{
+    if(!file.url)return;
+
+    const link=document.createElement("a");
+    link.href=file.url;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="↗ "+(file.name||"OPEN FILE");
+    files.appendChild(link);
+
+    if((file.type||"").startsWith("image/")){
+      const img=document.createElement("img");
+      img.className="project-image";
+      img.src=file.url;
+      img.alt=file.name||"Project image";
+      img.loading="lazy";
+      files.appendChild(img);
+    }
+  });
+
+  container.appendChild(files);
+
+  const back=document.createElement("button");
+  back.className="project-back";
+  back.textContent="← BACK TO PROJECTS";
+  back.onclick=()=>{
+    container.style.display="none";
+    controls.style.display="block";
+    window.scrollTo(0,0);
+  };
+
+  container.appendChild(back);
+  window.scrollTo(0,0);
+}
+
+
+/* =================================
+   PROFILE
+================================= */
+
+function renderProfile(){
+  const list=document.getElementById("work-list");
+  const count=document.getElementById("work-count");
+  const extra=document.getElementById("profile-extra");
+
+  document.getElementById("archive-controls").style.display="block";
+  document.getElementById("year-selector").style.display="none";
+
+  list.innerHTML="";
+  extra.innerHTML="";
+
+  const profileWorks=categories.profile.works;
+  count.textContent=String(profileWorks.length).padStart(2,"0")+" ITEMS";
+
+  profileWorks.forEach(work=>{
+    const item=document.createElement("div");
+    item.className="work-item";
+
+    const name=document.createElement("span");
+    name.className="work-name";
+    name.textContent=work.name;
+
+    const meta=document.createElement("span");
+    meta.className="work-meta";
+    meta.textContent=work.type;
+
+    item.append(name,meta);
+    list.appendChild(item);
+  });
+
+  extra.innerHTML=`
+    <div class="profile-block">
+      <div class="profile-label">DESIGN PHILOSOPHY</div>
+      <p class="profile-text">
+        FORM / STRUCTURE / MATERIAL<br>
+        Exploring the relationship between
+        clothing, construction and identity.
+      </p>
+    </div>
+  `;
+}
+
+
+/* =================================
+   SUBMISSION
+================================= */
+
+function submitWork(){
+  window.open(SUBMISSION_URL,"_blank","noopener");
+}
+
+
+/* =================================
+   RETURN TO INDEX
+================================= */
+
+function goHome(){
+  document.getElementById("detail").style.display="none";
+  document.getElementById("home").style.display="flex";
+  history.pushState(null,"",window.location.pathname);
+  window.scrollTo(0,0);
+}
+
+
+/* =================================
+   BROWSER NAVIGATION
+================================= */
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+window.addEventListener("popstate",()=>{
+  const key=location.hash.replace("#","");
+
+  if(categories[key]){
+    openCategoryWithoutHistory(key);
+  }else{
+    document.getElementById("detail").style.display="none";
+    document.getElementById("home").style.display="flex";
+  }
+});
+
+async function openCategoryWithoutHistory(key){
+  if(!categories[key])return;
+
+  currentCategory=key;
+
+  document.getElementById("home").style.display="none";
+  document.getElementById("detail").style.display="block";
+  document.getElementById("detail-number").textContent=categories[key].number;
+  document.getElementById("detail-title").textContent=categories[key].title;
+  document.getElementById("detail-description").textContent=categories[key].description;
+  document.getElementById("project-detail").style.display="none";
+  document.getElementById("archive-controls").style.display="block";
+
+  if(key==="profile"){
+    renderProfile();
+  }else{
+    document.getElementById("year-selector").style.display="flex";
+    await loadData();
+    renderYears();
+    renderWorks();
+  }
+
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+  const key=location.hash.replace("#","");
+  if(categories[key])openCategoryWithoutHistory(key);
+});
+</script>
+</body>
+</html>
