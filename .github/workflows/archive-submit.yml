@@ -1,0 +1,128 @@
+
+name: Archive Submission
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: archive-submission
+  cancel-in-progress: false
+
+jobs:
+  save-archive:
+    if: startsWith(github.event.issue.title, '[ARCHIVE]')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Save submission to archive.json
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+
+            function field(name) {
+              const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const match = body.match(
+                new RegExp('###\\s*' + escaped + '\\s*\\n([\\s\\S]*?)(?=\\n###\\s|$)', 'i')
+              );
+              return match ? match[1].trim() : '';
+            }
+
+            const category = field('Category');
+            const year = field('Year');
+            const title = field('Title');
+            const description = field('Description');
+            const attachmentText = field('Attachments');
+
+            const allowedCategories = [
+              'ARCHIVE', 'TECHNICAL', 'MATERIAL', 'RESEARCH', 'PROFILE'
+            ];
+            const allowedYears = ['~2023', '2024', '2025', '2026', '2027'];
+
+            if (!allowedCategories.includes(category)) {
+              core.setFailed('Category 값이 올바르지 않습니다.');
+              return;
+            }
+
+            if (!allowedYears.includes(year)) {
+              core.setFailed('Year 값이 올바르지 않습니다.');
+              return;
+            }
+
+            if (!title) {
+              core.setFailed('Title이 비어 있습니다.');
+              return;
+            }
+
+            const urls = [
+              ...attachmentText.matchAll(/https?:\/\/[^\s)]+/g)
+            ].map(match => match[0].replace(/[.,]+$/, ''));
+
+            const path = 'data/archive.json';
+            let data = { entries: [] };
+            let sha;
+
+            try {
+              const existing = await github.rest.repos.getContent({
+                ...context.repo,
+                path
+              });
+
+              sha = existing.data.sha;
+              data = JSON.parse(
+                Buffer.from(existing.data.content, 'base64').toString('utf8')
+              );
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            if (!Array.isArray(data.entries)) data.entries = [];
+
+            const count = data.entries.filter(entry =>
+              entry.category === category && entry.year === year
+            ).length;
+
+            const number = String(count + 1).padStart(3, '0');
+
+            const entry = {
+              id: `${category}-${year}-${number}`,
+              category,
+              year,
+              number,
+              title,
+              description,
+              attachments: urls,
+              createdAt: new Date().toISOString()
+            };
+
+            data.entries.push(entry);
+
+            const content = Buffer.from(
+              JSON.stringify(data, null, 2)
+            ).toString('base64');
+
+            await github.rest.repos.createOrUpdateFileContents({
+              ...context.repo,
+              path,
+              message: `Add archive: ${title}`,
+              content,
+              sha
+            });
+
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: issue.number,
+              body: '아카이브에 정상적으로 등록되었습니다. 감사합니다!'
+            });
+
+            await github.rest.issues.update({
+              ...context.repo,
+              issue_number: issue.number,
+              state: 'closed'
+            });
