@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -24,6 +25,7 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
   background:var(--bg);
   color:var(--fg);
@@ -32,156 +34,297 @@ body{
   letter-spacing:-.025em;
   -webkit-font-smoothing:antialiased;
 }
+
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 
 header{
-  height:66px;padding:0 5%;
-  display:flex;align-items:center;justify-content:space-between;
+  height:66px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   border-bottom:1px solid var(--line);
 }
-.logo{font-family:var(--font-eng);font-size:13px;font-weight:800;letter-spacing:-.7px}
+
+.logo{
+  font-family:var(--font-eng);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:-.7px;
+}
+
 .owner{font-size:11px;letter-spacing:.08em}
 
 #home{
   min-height:calc(100vh - 120px);
   padding:7vh 8% 55px;
-  display:flex;flex-direction:column;
+  display:flex;
+  flex-direction:column;
 }
+
 .index-meta{
-  display:flex;justify-content:space-between;gap:15px;
-  color:var(--sub);font:10px var(--font-code);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:var(--sub);
+  font:10px var(--font-code);
 }
+
 .index-title{
   font-family:var(--font-eng);
   font-size:clamp(65px,14vw,170px);
-  line-height:.85;font-weight:800;letter-spacing:-.095em;
+  line-height:.85;
+  font-weight:800;
+  letter-spacing:-.095em;
   margin:90px 0 85px;
 }
+
 .index-title span{
-  display:block;margin-left:12%;
-  color:transparent;-webkit-text-stroke:1px var(--fg);
+  display:block;
+  margin-left:12%;
+  color:transparent;
+  -webkit-text-stroke:1px var(--fg);
 }
 
-.category-list{width:100%;border-top:1px solid var(--line)}
-.category{
-  width:100%;min-height:75px;padding:15px 3px;
-  display:flex;align-items:center;justify-content:space-between;
-  background:transparent;border:0;border-bottom:1px solid var(--line);
-  text-align:left;cursor:pointer;transition:padding .2s;
+.category-list{
+  width:100%;
+  border-top:1px solid var(--line);
 }
+
+.category{
+  width:100%;
+  min-height:75px;
+  padding:15px 3px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  cursor:pointer;
+  transition:padding .2s;
+  touch-action:manipulation;
+}
+
 .category:hover{padding-left:15px}
-.category-left{display:flex;align-items:baseline;gap:24px}
+.category:active{opacity:.65}
+
+.category-left{
+  display:flex;
+  align-items:baseline;
+  gap:24px;
+}
+
 .category-number{color:var(--sub);font:11px var(--font-code)}
+
 .category-name{
   font-family:var(--font-eng);
   font-size:clamp(18px,3vw,25px);
-  font-weight:700;letter-spacing:-.06em;
+  font-weight:700;
+  letter-spacing:-.06em;
 }
-.category-right{display:flex;align-items:center;gap:22px}
+
+.category-right{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
 .category-code{font:10px var(--font-code);color:var(--sub)}
 .category-arrow{font:18px var(--font-code)}
 
 footer{
-  min-height:55px;padding:17px 5%;
+  min-height:55px;
+  padding:17px 5%;
   border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;align-items:center;gap:15px;
-  color:var(--sub);font:9px var(--font-code);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  color:var(--sub);
+  font:9px var(--font-code);
 }
 
 #detail{
-  display:none;min-height:calc(100vh - 120px);
+  display:none;
+  min-height:calc(100vh - 120px);
   padding:42px 8% 90px;
 }
+
 .detail-top{
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   margin-bottom:75px;
 }
+
 .back-button{
-  padding:10px 14px;border:1px solid var(--fg);
-  background:transparent;color:var(--fg);
-  font:10px var(--font-code);cursor:pointer;transition:.2s;
+  padding:10px 14px;
+  border:1px solid var(--fg);
+  background:transparent;
+  color:var(--fg);
+  font:10px var(--font-code);
+  cursor:pointer;
 }
+
 .back-button:hover{background:var(--fg);color:var(--bg)}
+
 .detail-index{color:var(--sub);font:10px var(--font-code)}
 .detail-number{font:11px var(--font-code);color:var(--sub);margin-bottom:20px}
+
 .detail-title{
   font-family:var(--font-eng);
   font-size:clamp(48px,10vw,115px);
-  line-height:.95;font-weight:800;letter-spacing:-.09em;
+  line-height:.95;
+  font-weight:800;
+  letter-spacing:-.09em;
   overflow-wrap:anywhere;
 }
+
 .detail-description{
-  margin:25px 0 55px;max-width:500px;
-  color:var(--sub);font-size:12px;line-height:2.1;
+  margin:25px 0 55px;
+  max-width:500px;
+  color:var(--sub);
+  font-size:12px;
+  line-height:2.1;
   letter-spacing:0;
 }
 
 .year-selector{
-  display:flex;flex-wrap:wrap;gap:9px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
   margin-bottom:35px;
 }
+
 .year-button{
-  background:transparent;border:1px solid var(--dim);
-  color:var(--sub);padding:9px 13px;
-  font:10px var(--font-code);cursor:pointer;
+  background:transparent;
+  border:1px solid var(--dim);
+  color:var(--sub);
+  padding:9px 13px;
+  font:10px var(--font-code);
+  cursor:pointer;
 }
+
 .year-button.active,.year-button:hover{
-  background:var(--fg);color:var(--bg);border-color:var(--fg);
+  background:var(--fg);
+  color:var(--bg);
+  border-color:var(--fg);
 }
 
 .work-heading{
-  padding:14px 0;border-top:1px solid var(--fg);
+  padding:14px 0;
+  border-top:1px solid var(--fg);
   border-bottom:1px solid var(--fg);
-  display:flex;justify-content:space-between;
+  display:flex;
+  justify-content:space-between;
   font:10px var(--font-code);
 }
+
 .work-item{
-  min-height:67px;padding:15px 2px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;border-bottom:1px solid var(--dim);
+  min-height:67px;
+  padding:15px 2px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid var(--dim);
   cursor:pointer;
 }
+
 .work-item:hover .work-name{opacity:.65}
 .work-name{font-size:13px;font-weight:600;letter-spacing:0}
 .work-meta{font:10px var(--font-code);color:var(--sub);text-align:right}
-.empty-message{padding:35px 0;color:var(--sub);font-size:11px;line-height:2}
 
-.profile-block{margin-top:55px;padding-top:25px;border-top:1px solid var(--dim)}
-.profile-label{color:var(--sub);font:10px var(--font-code);margin-bottom:15px}
+.empty-message{
+  padding:35px 0;
+  color:var(--sub);
+  font-size:11px;
+  line-height:2;
+}
+
+.profile-block{
+  margin-top:55px;
+  padding-top:25px;
+  border-top:1px solid var(--dim);
+}
+
+.profile-label{
+  color:var(--sub);
+  font:10px var(--font-code);
+  margin-bottom:15px;
+}
+
 .profile-text{font-size:13px;line-height:2.2}
 
 .submit-area{
-  margin-top:65px;padding-top:25px;border-top:1px solid var(--dim);
+  margin-top:65px;
+  padding-top:25px;
+  border-top:1px solid var(--dim);
 }
-.submit-label{font:10px var(--font-code);color:var(--sub);margin-bottom:15px}
+
+.submit-label{
+  font:10px var(--font-code);
+  color:var(--sub);
+  margin-bottom:15px;
+}
+
 .submit-button{
-  width:100%;padding:18px;
-  display:flex;justify-content:space-between;align-items:center;
-  background:transparent;border:1px solid var(--fg);
-  color:var(--fg);cursor:pointer;text-align:left;
-  font:11px var(--font-code);transition:.2s;
+  width:100%;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:transparent;
+  border:1px solid var(--fg);
+  color:var(--fg);
+  cursor:pointer;
+  text-align:left;
+  font:11px var(--font-code);
+  transition:.2s;
 }
+
 .submit-button:hover{background:var(--fg);color:var(--bg)}
 .submit-note{font-size:10px;color:var(--sub);line-height:1.9;margin-top:12px}
 
 #project-detail{display:none;margin-top:35px}
+
 .project-content{
-  padding:25px 0;border-top:1px solid var(--dim);
-  font-size:13px;line-height:2.2;white-space:pre-wrap;
+  padding:25px 0;
+  border-top:1px solid var(--dim);
+  font-size:13px;
+  line-height:2.2;
+  white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
+
 .project-files{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+
 .project-files a{
-  padding:15px;border:1px solid var(--dim);
-  font:10px var(--font-code);overflow-wrap:anywhere;
+  padding:15px;
+  border:1px solid var(--dim);
+  font:10px var(--font-code);
+  overflow-wrap:anywhere;
 }
+
 .project-files a:hover{border-color:var(--fg)}
-.project-image{width:100%;max-width:700px;margin-top:20px;display:block}
+
+.project-image{
+  width:100%;
+  max-width:700px;
+  margin-top:20px;
+  display:block;
+}
+
 .project-back{
-  margin-top:25px;background:transparent;
-  border:1px solid var(--fg);padding:10px 14px;
-  font:10px var(--font-code);cursor:pointer;
+  margin-top:25px;
+  background:transparent;
+  border:1px solid var(--fg);
+  padding:10px 14px;
+  font:10px var(--font-code);
+  cursor:pointer;
 }
 
 .status-message{padding:30px 0;color:var(--sub);font:11px var(--font-code)}
@@ -204,6 +347,7 @@ footer{
   .work-name{font-size:12px}
   footer{font-size:8px}
 }
+
 @media(max-width:350px){
   .logo{font-size:10px}
   .index-meta{font-size:7px}
@@ -228,24 +372,28 @@ footer{
 
   <h1 class="index-title">INDEX<span>ARCHIVE.</span></h1>
 
-  <nav class="category-list">
-    <button class="category" onclick="openCategory('archive')">
+  <nav class="category-list" id="category-list">
+    <button type="button" class="category" data-category="archive">
       <span class="category-left"><span class="category-number">01</span><span class="category-name">ARCHIVE</span></span>
       <span class="category-right"><span class="category-code">COLLECTION</span><span class="category-arrow">↗</span></span>
     </button>
-    <button class="category" onclick="openCategory('technical')">
+
+    <button type="button" class="category" data-category="technical">
       <span class="category-left"><span class="category-number">02</span><span class="category-name">TECHNICAL</span></span>
       <span class="category-right"><span class="category-code">CONSTRUCTION</span><span class="category-arrow">↗</span></span>
     </button>
-    <button class="category" onclick="openCategory('material')">
+
+    <button type="button" class="category" data-category="material">
       <span class="category-left"><span class="category-number">03</span><span class="category-name">MATERIAL</span></span>
       <span class="category-right"><span class="category-code">TEXTILE</span><span class="category-arrow">↗</span></span>
     </button>
-    <button class="category" onclick="openCategory('research')">
+
+    <button type="button" class="category" data-category="research">
       <span class="category-left"><span class="category-number">04</span><span class="category-name">RESEARCH</span></span>
       <span class="category-right"><span class="category-code">REFERENCE</span><span class="category-arrow">↗</span></span>
     </button>
-    <button class="category" onclick="openCategory('profile')">
+
+    <button type="button" class="category" data-category="profile">
       <span class="category-left"><span class="category-number">05</span><span class="category-name">PROFILE</span></span>
       <span class="category-right"><span class="category-code">INFORMATION</span><span class="category-arrow">↗</span></span>
     </button>
@@ -254,7 +402,7 @@ footer{
 
 <main id="detail">
   <div class="detail-top">
-    <button class="back-button" onclick="goHome()">← INDEX</button>
+    <button type="button" class="back-button" id="back-home">← INDEX</button>
     <span class="detail-index">IN-KIM-OUT / ARCHIVE</span>
   </div>
 
@@ -276,7 +424,7 @@ footer{
 
   <div class="submit-area" id="submit-area">
     <div class="submit-label">CONTRIBUTE / SUBMISSION</div>
-    <button class="submit-button" onclick="submitWork()">
+    <button type="button" class="submit-button" id="submit-button">
       <span>SUBMIT YOUR WORK</span><span>↗</span>
     </button>
     <p class="submit-note">
@@ -292,10 +440,7 @@ footer{
 </footer>
 
 <script>
-/* =================================
-   GITHUB SETTINGS
-================================= */
-
+/* GITHUB SETTINGS */
 const GITHUB_OWNER = "in-kim-out";
 const GITHUB_REPO = "in-kim-out.github.io";
 const GITHUB_BRANCH = "main";
@@ -306,35 +451,27 @@ const DATA_URL =
 const SUBMISSION_URL =
   `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/issues/new?template=archive-submission.yml`;
 
-
-/* =================================
-   CATEGORY DATA
-================================= */
-
+/* CATEGORY DATA */
 const categories = {
   archive:{
     number:"CATEGORY / 01",
     title:"ARCHIVE",
-    description:"완성된 의상과 디자인 프로젝트를 기록합니다.",
-    works:[]
+    description:"완성된 의상과 디자인 프로젝트를 기록합니다."
   },
   technical:{
     number:"CATEGORY / 02",
     title:"TECHNICAL",
-    description:"패턴 설계, 의복 구조, 봉제와 제작 기술에 대한 기록입니다.",
-    works:[]
+    description:"패턴 설계, 의복 구조, 봉제와 제작 기술에 대한 기록입니다."
   },
   material:{
     number:"CATEGORY / 03",
     title:"MATERIAL",
-    description:"원단, 소재, 텍스처와 컬러에 대한 연구 자료입니다.",
-    works:[]
+    description:"원단, 소재, 텍스처와 컬러에 대한 연구 자료입니다."
   },
   research:{
     number:"CATEGORY / 04",
     title:"RESEARCH",
-    description:"패션 디자인에 대한 관찰, 레퍼런스와 아이디어를 정리합니다.",
-    works:[]
+    description:"패션 디자인에 대한 관찰, 레퍼런스와 아이디어를 정리합니다."
   },
   profile:{
     number:"CATEGORY / 05",
@@ -348,68 +485,87 @@ const categories = {
   }
 };
 
-const years=["~2023","2024","2025","2026","2027"];
-let currentCategory=null;
-let currentYear="2026";
-let archiveData={entries:[]};
-let currentEntry=null;
+const years = ["~2023","2024","2025","2026","2027"];
 
+let currentCategory = null;
+let currentYear = "2026";
+let archiveData = {entries:[]};
 
-/* =================================
-   LOAD GITHUB DATA
-================================= */
+/* ELEMENTS */
+const home = document.getElementById("home");
+const detail = document.getElementById("detail");
+const workList = document.getElementById("work-list");
+const yearSelector = document.getElementById("year-selector");
+const archiveControls = document.getElementById("archive-controls");
+const projectDetail = document.getElementById("project-detail");
+const profileExtra = document.getElementById("profile-extra");
 
+/* CATEGORY BUTTON EVENTS */
+document.getElementById("category-list").addEventListener("click", function(event){
+  const button = event.target.closest("[data-category]");
+  if(!button) return;
+
+  const key = button.dataset.category;
+  openCategory(key);
+});
+
+/* LOAD ARCHIVE DATA */
 async function loadData(){
-  const list=document.getElementById("work-list");
-  list.innerHTML='<div class="status-message">LOADING ARCHIVE...</div>';
+  workList.innerHTML = '<div class="status-message">LOADING ARCHIVE...</div>';
 
   try{
-    const response=await fetch(DATA_URL+"?t="+Date.now());
+    const response = await fetch(DATA_URL + "?t=" + Date.now());
 
-    if(!response.ok)throw new Error("DATA NOT FOUND");
+    if(!response.ok){
+      throw new Error("DATA NOT FOUND");
+    }
 
-    const data=await response.json();
-    archiveData=data;
-    archiveData.entries=archiveData.entries||[];
+    const data = await response.json();
+
+    archiveData = data;
+    if(!Array.isArray(archiveData.entries)){
+      archiveData.entries = [];
+    }
+
     return true;
 
   }catch(error){
-    list.innerHTML=`
+    archiveData = {entries:[]};
+
+    workList.innerHTML = `
       <div class="status-message">
         UNABLE TO LOAD ARCHIVE.<br>
         PLEASE CHECK GITHUB REPOSITORY SETTINGS.
       </div>`;
+
     return false;
   }
 }
 
-
-/* =================================
-   CATEGORY NAVIGATION
-================================= */
-
+/* OPEN CATEGORY */
 async function openCategory(key){
-  if(!categories[key])return;
+  if(!categories[key]) return;
 
-  currentCategory=key;
+  currentCategory = key;
 
-  document.getElementById("home").style.display="none";
-  document.getElementById("detail").style.display="block";
+  home.style.display = "none";
+  detail.style.display = "block";
 
-  document.getElementById("detail-number").textContent=categories[key].number;
-  document.getElementById("detail-title").textContent=categories[key].title;
-  document.getElementById("detail-description").textContent=categories[key].description;
+  document.getElementById("detail-number").textContent = categories[key].number;
+  document.getElementById("detail-title").textContent = categories[key].title;
+  document.getElementById("detail-description").textContent = categories[key].description;
 
-  document.getElementById("project-detail").style.display="none";
-  document.getElementById("archive-controls").style.display="block";
+  projectDetail.style.display = "none";
+  projectDetail.innerHTML = "";
+  archiveControls.style.display = "block";
+  profileExtra.innerHTML = "";
 
-  document.getElementById("profile-extra").innerHTML="";
+  history.pushState(null, "", "#" + key);
 
-  history.pushState(null,"","#"+key);
-
-  if(key==="profile"){
+  if(key === "profile"){
     renderProfile();
   }else{
+    yearSelector.style.display = "flex";
     await loadData();
     renderYears();
     renderWorks();
@@ -418,54 +574,47 @@ async function openCategory(key){
   window.scrollTo(0,0);
 }
 
-
-/* =================================
-   YEAR SELECTOR
-================================= */
-
+/* YEAR BUTTONS */
 function renderYears(){
-  const selector=document.getElementById("year-selector");
-  selector.innerHTML="";
+  yearSelector.innerHTML = "";
+  yearSelector.style.display = "flex";
 
-  years.forEach(year=>{
-    const button=document.createElement("button");
-    button.className="year-button"+(currentYear===year?" active":"");
-    button.textContent=year;
+  years.forEach(year => {
+    const button = document.createElement("button");
 
-    button.onclick=()=>{
-      currentYear=year;
+    button.type = "button";
+    button.className = "year-button" + (currentYear === year ? " active" : "");
+    button.textContent = year;
+
+    button.addEventListener("click", function(){
+      currentYear = year;
       renderYears();
       renderWorks();
-    };
+    });
 
-    selector.appendChild(button);
+    yearSelector.appendChild(button);
   });
 }
 
-
-/* =================================
-   PROJECT LIST
-================================= */
-
+/* PROJECT LIST */
 function renderWorks(){
-  const list=document.getElementById("work-list");
-  const count=document.getElementById("work-count");
+  const count = document.getElementById("work-count");
 
-  list.innerHTML="";
+  workList.innerHTML = "";
 
-  const entries=archiveData.entries
-    .filter(item=>
-      item.category===currentCategory &&
-      item.year===currentYear
+  const entries = archiveData.entries
+    .filter(item =>
+      item.category === currentCategory &&
+      item.year === currentYear
     )
-    .sort((a,b)=>
-      String(a.number).localeCompare(String(b.number))
+    .sort((a,b) =>
+      String(a.number || "").localeCompare(String(b.number || ""), undefined, {numeric:true})
     );
 
-  count.textContent=String(entries.length).padStart(2,"0")+" ITEMS";
+  count.textContent = String(entries.length).padStart(2,"0") + " ITEMS";
 
-  if(entries.length===0){
-    list.innerHTML=`
+  if(entries.length === 0){
+    workList.innerHTML = `
       <div class="empty-message">
         NO PROJECTS ADDED YET.<br>
         CONTENT WILL BE UPDATED.
@@ -473,137 +622,142 @@ function renderWorks(){
     return;
   }
 
-  entries.forEach(entry=>{
-    const item=document.createElement("div");
-    item.className="work-item";
+  entries.forEach(entry => {
+    const item = document.createElement("div");
+    item.className = "work-item";
 
-    const name=document.createElement("span");
-    name.className="work-name";
-    name.textContent=entry.title||"UNTITLED";
+    const name = document.createElement("span");
+    name.className = "work-name";
+    name.textContent = entry.title || "UNTITLED";
 
-    const meta=document.createElement("span");
-    meta.className="work-meta";
-    meta.textContent=`${entry.year} / ${entry.number}`;
+    const meta = document.createElement("span");
+    meta.className = "work-meta";
+    meta.textContent = `${entry.year || ""} / ${entry.number || ""}`;
 
     item.append(name,meta);
-    item.onclick=()=>openProject(entry);
+    item.addEventListener("click", () => openProject(entry));
 
-    list.appendChild(item);
+    workList.appendChild(item);
   });
 }
 
-
-/* =================================
-   PROJECT DETAIL
-================================= */
-
+/* PROJECT DETAIL */
 function openProject(entry){
-  currentEntry=entry;
+  archiveControls.style.display = "none";
+  projectDetail.style.display = "block";
+  projectDetail.innerHTML = "";
 
-  const container=document.getElementById("project-detail");
-  const controls=document.getElementById("archive-controls");
+  const heading = document.createElement("div");
+  heading.className = "work-heading";
 
-  controls.style.display="none";
-  container.style.display="block";
-  container.innerHTML="";
+  const headingLeft = document.createElement("span");
+  headingLeft.textContent = "PROJECT INFORMATION";
 
-  const heading=document.createElement("div");
-  heading.className="work-heading";
-  heading.innerHTML="<span>PROJECT INFORMATION</span><span>"+escapeHTML(entry.number)+"</span>";
+  const headingRight = document.createElement("span");
+  headingRight.textContent = entry.number || "";
 
-  const title=document.createElement("h2");
-  title.className="detail-title";
-  title.style.fontSize="clamp(30px,7vw,65px)";
-  title.style.margin="35px 0";
-  title.textContent=entry.title||"UNTITLED";
+  heading.append(headingLeft,headingRight);
 
-  const content=document.createElement("div");
-  content.className="project-content";
-  content.textContent=entry.text||"NO DESCRIPTION.";
+  const title = document.createElement("h2");
+  title.className = "detail-title";
+  title.style.fontSize = "clamp(30px,7vw,65px)";
+  title.style.margin = "35px 0";
+  title.textContent = entry.title || "UNTITLED";
 
-  container.append(heading,title,content);
+  const content = document.createElement("div");
+  content.className = "project-content";
+  content.textContent = entry.description || entry.text || "NO DESCRIPTION.";
 
-  const files=document.createElement("div");
-  files.className="project-files";
+  projectDetail.append(heading,title,content);
 
-  const attachments=entry.files||
-    (entry.fileUrl?[{
-      name:entry.fileName||"ATTACHMENT",
+  const files = document.createElement("div");
+  files.className = "project-files";
+
+  let attachments = entry.attachments || entry.files || [];
+
+  if(typeof attachments === "string"){
+    attachments = [attachments];
+  }
+
+  if(entry.fileUrl){
+    attachments = attachments.concat([{
+      name:entry.fileName || "ATTACHMENT",
       url:entry.fileUrl,
-      type:entry.fileType||""
-    }]:[]);
+      type:entry.fileType || ""
+    }]);
+  }
 
-  attachments.forEach(file=>{
-    if(!file.url)return;
+  attachments.forEach(file => {
+    const url = typeof file === "string" ? file : file.url;
+    const name = typeof file === "string" ? "OPEN FILE" : (file.name || "OPEN FILE");
+    const type = typeof file === "string" ? "" : (file.type || "");
 
-    const link=document.createElement("a");
-    link.href=file.url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="↗ "+(file.name||"OPEN FILE");
+    if(!url) return;
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "↗ " + name;
     files.appendChild(link);
 
-    if((file.type||"").startsWith("image/")){
-      const img=document.createElement("img");
-      img.className="project-image";
-      img.src=file.url;
-      img.alt=file.name||"Project image";
-      img.loading="lazy";
+    if(type.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp)$/i.test(url)){
+      const img = document.createElement("img");
+      img.className = "project-image";
+      img.src = url;
+      img.alt = name;
+      img.loading = "lazy";
       files.appendChild(img);
     }
   });
 
-  container.appendChild(files);
+  projectDetail.appendChild(files);
 
-  const back=document.createElement("button");
-  back.className="project-back";
-  back.textContent="← BACK TO PROJECTS";
-  back.onclick=()=>{
-    container.style.display="none";
-    controls.style.display="block";
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "project-back";
+  back.textContent = "← BACK TO PROJECTS";
+
+  back.addEventListener("click", function(){
+    projectDetail.style.display = "none";
+    archiveControls.style.display = "block";
     window.scrollTo(0,0);
-  };
+  });
 
-  container.appendChild(back);
+  projectDetail.appendChild(back);
   window.scrollTo(0,0);
 }
 
-
-/* =================================
-   PROFILE
-================================= */
-
+/* PROFILE */
 function renderProfile(){
-  const list=document.getElementById("work-list");
-  const count=document.getElementById("work-count");
-  const extra=document.getElementById("profile-extra");
+  const count = document.getElementById("work-count");
 
-  document.getElementById("archive-controls").style.display="block";
-  document.getElementById("year-selector").style.display="none";
+  archiveControls.style.display = "block";
+  yearSelector.style.display = "none";
+  workList.innerHTML = "";
+  profileExtra.innerHTML = "";
 
-  list.innerHTML="";
-  extra.innerHTML="";
+  const profileWorks = categories.profile.works;
 
-  const profileWorks=categories.profile.works;
-  count.textContent=String(profileWorks.length).padStart(2,"0")+" ITEMS";
+  count.textContent = String(profileWorks.length).padStart(2,"0") + " ITEMS";
 
-  profileWorks.forEach(work=>{
-    const item=document.createElement("div");
-    item.className="work-item";
+  profileWorks.forEach(work => {
+    const item = document.createElement("div");
+    item.className = "work-item";
 
-    const name=document.createElement("span");
-    name.className="work-name";
-    name.textContent=work.name;
+    const name = document.createElement("span");
+    name.className = "work-name";
+    name.textContent = work.name;
 
-    const meta=document.createElement("span");
-    meta.className="work-meta";
-    meta.textContent=work.type;
+    const meta = document.createElement("span");
+    meta.className = "work-meta";
+    meta.textContent = work.type;
 
     item.append(name,meta);
-    list.appendChild(item);
+    workList.appendChild(item);
   });
 
-  extra.innerHTML=`
+  profileExtra.innerHTML = `
     <div class="profile-block">
       <div class="profile-label">DESIGN PHILOSOPHY</div>
       <p class="profile-text">
@@ -615,70 +769,54 @@ function renderProfile(){
   `;
 }
 
+/* SUBMISSION */
+document.getElementById("submit-button").addEventListener("click", function(){
+  window.location.href = SUBMISSION_URL;
+});
 
-/* =================================
-   SUBMISSION
-================================= */
-
-function submitWork(){
-  window.open(SUBMISSION_URL,"_blank","noopener");
-}
-
-
-/* =================================
-   RETURN TO INDEX
-================================= */
-
+/* RETURN HOME */
 function goHome(){
-  document.getElementById("detail").style.display="none";
-  document.getElementById("home").style.display="flex";
-  history.pushState(null,"",window.location.pathname);
+  detail.style.display = "none";
+  home.style.display = "flex";
+  history.pushState(null, "", window.location.pathname);
   window.scrollTo(0,0);
 }
 
+document.getElementById("back-home").addEventListener("click", goHome);
 
-/* =================================
-   BROWSER NAVIGATION
-================================= */
-
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-window.addEventListener("popstate",()=>{
-  const key=location.hash.replace("#","");
+/* BROWSER BACK / FORWARD */
+window.addEventListener("popstate", function(){
+  const key = location.hash.replace("#","");
 
   if(categories[key]){
     openCategoryWithoutHistory(key);
   }else{
-    document.getElementById("detail").style.display="none";
-    document.getElementById("home").style.display="flex";
+    detail.style.display = "none";
+    home.style.display = "flex";
+    window.scrollTo(0,0);
   }
 });
 
 async function openCategoryWithoutHistory(key){
-  if(!categories[key])return;
+  if(!categories[key]) return;
 
-  currentCategory=key;
+  currentCategory = key;
 
-  document.getElementById("home").style.display="none";
-  document.getElementById("detail").style.display="block";
-  document.getElementById("detail-number").textContent=categories[key].number;
-  document.getElementById("detail-title").textContent=categories[key].title;
-  document.getElementById("detail-description").textContent=categories[key].description;
-  document.getElementById("project-detail").style.display="none";
-  document.getElementById("archive-controls").style.display="block";
+  home.style.display = "none";
+  detail.style.display = "block";
 
-  if(key==="profile"){
+  document.getElementById("detail-number").textContent = categories[key].number;
+  document.getElementById("detail-title").textContent = categories[key].title;
+  document.getElementById("detail-description").textContent = categories[key].description;
+
+  projectDetail.style.display = "none";
+  archiveControls.style.display = "block";
+  profileExtra.innerHTML = "";
+
+  if(key === "profile"){
     renderProfile();
   }else{
-    document.getElementById("year-selector").style.display="flex";
+    yearSelector.style.display = "flex";
     await loadData();
     renderYears();
     renderWorks();
@@ -687,10 +825,15 @@ async function openCategoryWithoutHistory(key){
   window.scrollTo(0,0);
 }
 
-window.addEventListener("DOMContentLoaded",()=>{
-  const key=location.hash.replace("#","");
-  if(categories[key])openCategoryWithoutHistory(key);
+/* INITIAL PAGE */
+window.addEventListener("DOMContentLoaded", function(){
+  const key = location.hash.replace("#","");
+
+  if(categories[key]){
+    openCategoryWithoutHistory(key);
+  }
 });
 </script>
+
 </body>
 </html>
