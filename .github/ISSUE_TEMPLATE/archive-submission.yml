@@ -1,0 +1,61 @@
+
+name: Archive Submission
+description: IN-KIM-OUT 디자인 아카이브 자료 제출
+title: "[ARCHIVE] "
+labels: ["archive-submission"]
+
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: 등록할 카테고리를 선택해 주세요.
+      options:
+        - ARCHIVE
+        - TECHNICAL
+        - MATERIAL
+        - RESEARCH
+        - PROFILE
+    validations:
+      required: true
+
+  - type: dropdown
+    id: year
+    attributes:
+      label: Year
+      description: 자료의 해당 연도를 선택해 주세요.
+      options:
+        - "~2023"
+        - "2024"
+        - "2025"
+        - "2026"
+        - "2027"
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: 자료의 제목을 입력해 주세요.
+      placeholder: 예) Experimental Pattern Study
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: 자료에 대한 설명을 입력해 주세요.
+      placeholder: 작업 의도, 제작 과정, 참고 사항 등을 적어 주세요.
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Attachments
+      description: 이미지나 파일을 첨부하거나 링크를 입력해 주세요.
+      placeholder: 파일을 이 칸에 끌어다 놓거나 링크를 붙여넣어 주세요.
+    validations:
+      required: false
