@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERSONAL ARCHIVE — Fashion Design</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+:root {
+  --paper: #eeeDE5;
+  --ink: #171714;
+  --line: #aaa99e;
+  --accent: #c8f34b;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Manrope','Noto Sans KR',sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+.mono { font-family: 'DM Mono', monospace; }
+header {
+  padding: 22px 5%;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 15px; font-weight: 800; letter-spacing: -.7px; }
+.top-info { font: 10px 'DM Mono', monospace; }
+.layout {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  min-height: 85vh;
+}
+aside {
+  padding: 35px 25px;
+  border-right: 1px solid var(--line);
+}
+.nav-title {
+  font: 10px 'DM Mono',monospace;
+  color: #77766d;
+  margin-bottom: 25px;
+}
+nav { display: flex; flex-direction: column; gap: 17px; }
+nav a {
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+nav a:hover { padding-left: 8px; color: #777; }
+.aside-bottom {
+  margin-top: 100px;
+  font: 9px/1.8 'DM Mono',monospace;
+  color: #77766d;
+}
+main { min-width: 0; }
+.hero {
+  padding: 55px 6% 60px;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: 2px;
+}
+.hero h1 {
+  font-size: clamp(60px, 12vw, 155px);
+  line-height: .79;
+  letter-spacing: -.095em;
+  font-weight: 800;
+  margin: 55px 0 30px;
+}
+.hero h1 span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  margin-left: 13%;
+}
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+.intro {
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 340px;
+}
+.stamp {
+  background: var(--accent);
+  padding: 13px 16px;
+  font: 10px 'DM Mono',monospace;
+  transform: rotate(-4deg);
+}
+.section {
+  padding: 40px 6%;
+  border-bottom: 1px solid var(--line);
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.section-heading h2 {
+  font-size: 24px;
+  letter-spacing: -1.5px;
+}
+.section-heading span {
+  font: 10px 'DM Mono',monospace;
+}
+.feature {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+}
+.visual {
+  min-height: 330px;
+  background: #d6d3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.visual::before {
+  content: "";
+  width: 48%;
+  height: 75%;
+  border: 1px solid #77766d;
+  transform: rotate(-12deg);
+  position: absolute;
+}
+.visual::after {
+  content: "FORM / STUDY";
+  position: absolute;
+  bottom: 17px;
+  left: 18px;
+  font: 10px 'DM Mono',monospace;
+}
+.visual-mark {
+  font-size: clamp(70px, 13vw, 150px);
+  font-weight: 800;
+  letter-spacing: -.1em;
+  z-index: 1;
+}
+.feature-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.feature-info h3 {
+  font-size: clamp(25px,4vw,42px);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.feature-info p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #66655e;
+  margin-top: 18px;
+}
+.number { font: 11px 'DM Mono',monospace; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+.card-visual {
+  aspect-ratio: 4/5;
+  background: #d9d6ca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  font-weight: 800;
+  color: #77766d;
+  overflow: hidden;
+}
+.card:nth-child(2) .card-visual { background: #c9c9bd; }
+.card:nth-child(3) .card-visual { background: #dedbd1; }
+.card h3 { font-size: 12px; margin-top: 12px; }
+.card p {
+  font: 9px 'DM Mono',monospace;
+  color: #77766d;
+  margin-top: 5px;
+}
+.research {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 50px 6%;
+}
+.research h2 {
+  font-size: clamp(38px,7vw,80px);
+  line-height: .95;
+  letter-spacing: -.07em;
+  margin: 35px 0;
+}
+.research p {
+  font-size: 12px;
+  line-height: 2;
+  max-width: 400px;
+  color: #c4c3b9;
+}
+footer {
+  padding: 25px 5%;
+  display: flex;
+  justify-content: space-between;
+  font: 9px 'DM Mono',monospace;
+}
+@media(max-width:700px) {
+  header { padding: 18px 5%; }
+  .top-info { font-size: 8px; }
+  .layout { display: block; }
+  aside {
+    padding: 14px 5%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-title,.aside-bottom { display: none; }
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 19px;
+  }
+  nav a { font-size: 10px; }
+  .hero { padding: 45px 5%; }
+  .hero h1 { margin: 65px 0 30px; }
+  .hero-bottom { align-items: start; }
+  .intro { font-size: 10px; }
+  .stamp { font-size: 8px; padding: 10px; }
+  .section { padding: 32px 5%; }
+  .feature { grid-template-columns: 1fr; }
+  .visual { min-height: 260px; }
+  .feature-info { min-height: 160px; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .card:last-child { display: none; }
+  .research { padding: 40px 5%; }
+  footer { font-size: 8px; }
+}
+</style>
+/* BLACK & WHITE ONLY */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --line: #000000;
+  --accent: #000000;
+}
+
+body {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+header,
+aside,
+.hero,
+.section,
+footer {
+  border-color: #000000;
+}
+
+.visual,
+.card-visual,
+.card:nth-child(2) .card-visual,
+.card:nth-child(3) .card-visual {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.visual::before {
+  border-color: #000000;
+}
+
+.visual::after,
+.nav-title,
+.aside-bottom,
+.feature-info p,
+.card p,
+.number {
+  color: #000000;
+}
+
+.stamp {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+.research {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+.research p {
+  color: #FFFFFF;
+}
+
+nav a:hover {
+  color: #000000;
+}
+
+.hero h1 span {
+  -webkit-text-stroke-color: #000000;
+}
+
+</head>
+<body>
+
+<header>
+  <div class="logo">PERSONAL ARCHIVE®</div>
+  <div class="top-info">FASHION / DESIGN / RESEARCH<br>EST. 2026 — KOREA</div>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="nav-title">CONTENTS / INDEX</div>
+  <nav>
+    <a href="#index">01 — INDEX</a>
+    <a href="#archive">02 — ARCHIVE</a>
+    <a href="#technical">03 — TECHNICAL</a>
+    <a href="#material">04 — MATERIAL</a>
+    <a href="#research">05 — RESEARCH</a>
+    <a href="#profile">06 — PROFILE</a>
+  </nav>
+  <div class="aside-bottom">
+    INDEPENDENT<br>
+    FASHION ARCHIVE<br><br>
+    ULSAN / KOREA<br>
+    © 2026
+  </div>
+</aside>
+
+<main>
+<section class="hero" id="index">
+  <div class="eyebrow">INDEPENDENT FASHION DESIGNER / PORTFOLIO NO.001</div>
+  <h1>PERSONAL<span>ARCHIVE.</span></h1>
+  <div class="hero-bottom">
+    <p class="intro">
+      옷을 만드는 과정과 구조, 소재에 대한 연구를 기록합니다.
+      <br>
+      An archive of form, construction and material.
+    </p>
+    <div class="stamp">FORM IN<br>PROGRESS ↗</div>
+  </div>
+</section>
+
+<section class="section" id="archive">
+  <div class="section-heading">
+    <h2>SELECTED ARCHIVE</h2>
+    <span>01 / COLLECTION</span>
+  </div>
+  <div class="feature">
+    <div class="visual">
+      <div class="visual-mark">A—01</div>
+    </div>
+    <div class="feature-info">
+      <div>
+        <div class="number">ARCHIVE NO.001 / 2026</div>
+        <h3>EXPERIMENT<br>WITH FORM.</h3>
+        <p>
+          형태와 실루엣에 대한 개인적인 실험.
+          절개, 비례, 구조를 중심으로 한 디자인 기록.
+        </p>
+      </div>
+      <div class="number">VIEW / IN DEVELOPMENT ↗</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="technical">
+  <div class="section-heading">
+    <h2>TECHNICAL STUDY</h2>
+    <span>02 / CONSTRUCTION</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-visual">01</div>
+      <h3>PATTERN MAKING</h3>
+      <p>FLAT PATTERN / STUDY</p>
+    </div>
+    <div class="card">
+      <div class="card-visual">02</div>
+      <h3>GARMENT STRUCTURE</h3>
+      <p>CONSTRUCTION / STUDY</p>
+    </div>
+    <div class="card">
+      <div class="card-visual">03</div>
+      <h3>TECHNICAL DRAWING</h3>
+      <p>FLATS / DETAILS</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="material">
+  <div class="section-heading">
+    <h2>MATERIAL RESEARCH</h2>
+    <span>03 / TEXTURE</span>
+  </div>
+  <div class="feature">
+    <div class="visual">
+      <div class="visual-mark">M—03</div>
+    </div>
+    <div class="feature-info">
+      <div>
+        <div class="number">TEXTILE / EXPERIMENT</div>
+        <h3>MATTER<br>& TEXTURE.</h3>
+        <p>
+          소재의 촉감, 표면, 두께와 색상.
+          원단이 옷의 형태에 미치는 영향을 연구합니다.
+        </p>
+      </div>
+      <div class="number">MATERIAL ARCHIVE ↗</div>
+    </div>
+  </div>
+</section>
+
+<section class="research" id="research">
+  <div class="eyebrow">04 / VISUAL RESEARCH</div>
+  <h2>QUESTION<br>THE FORM.</h2>
+  <p>
+    디자인은 관찰에서 시작됩니다.
+    옷의 구조와 해체, 문화와 기능의 관계를 탐구하고
+    새로운 형태로 재구성합니다.
+  </p>
+</section>
+
+<section class="section" id="profile">
+  <div class="section-heading">
+    <h2>PROFILE</h2>
+    <span>05 / ABOUT</span>
+  </div>
+  <div class="feature-info">
+    <h3>DESIGNER<br>IN PROGRESS.</h3>
+    <p>
+      Independent Fashion Design Archive.<br>
+      Fashion / Pattern / Construction / Research<br>
+      Korea
+    </p>
+  </div>
+</section>
+</main>
+</div>
+
+<footer>
+  <span>IN- KIM-OUT ARCHIVE®</span>
+  <span>ALL RIGHTS RESERVED / 2026</span>
+</footer>
+
+</body>
+</html>
