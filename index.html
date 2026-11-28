@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+
+<title>IN-KIM-OUT — DESIGN ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =================================
+   01 / DESIGN SYSTEM
+================================= */
+
+:root {
+  --bg: #000000;
+  --fg: #FFFFFF;
+  --line: #FFFFFF;
+  --sub: #888888;
+  --dim: #444444;
+
+  --font-main: 'IBM Plex Sans JP', sans-serif;
+  --font-eng: 'Manrope', 'IBM Plex Sans JP', sans-serif;
+  --font-code: 'IBM Plex Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-main);
+  font-weight: 400;
+  min-height: 100vh;
+  letter-spacing: -0.025em;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =================================
+   02 / HEADER
+================================= */
+
+header {
+  height: 66px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--font-eng);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.owner {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* =================================
+   03 / HOME INDEX
+================================= */
+
+#home {
+  min-height: calc(100vh - 120px);
+  padding: 7vh 8% 55px;
+  display: flex;
+  flex-direction: column;
+}
+
+.index-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--sub);
+  font: 10px var(--font-code);
+  letter-spacing: 0.04em;
+}
+
+.index-title {
+  font-family: var(--font-eng);
+  font-size: clamp(65px, 14vw, 170px);
+  line-height: 0.85;
+  font-weight: 800;
+  letter-spacing: -0.095em;
+  margin: 90px 0 85px;
+}
+
+.index-title span {
+  display: block;
+  margin-left: 12%;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg);
+}
+
+/* =================================
+   04 / CATEGORY LIST
+================================= */
+
+.category-list {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.category {
+  width: 100%;
+  min-height: 75px;
+  padding: 15px 3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: padding 0.2s ease;
+}
+
+.category:hover {
+  padding-left: 15px;
+}
+
+.category-left {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.category-number {
+  color: var(--sub);
+  font: 11px var(--font-code);
+}
+
+.category-name {
+  font-family: var(--font-eng);
+  font-size: clamp(18px, 3vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.category-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.category-code {
+  font: 10px var(--font-code);
+  color: var(--sub);
+}
+
+.category-arrow {
+  font: 18px var(--font-code);
+}
+
+/* =================================
+   05 / FOOTER
+================================= */
+
+footer {
+  min-height: 55px;
+  padding: 17px 5%;
+  border-top: 1px solid var(--line);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  color: var(--sub);
+  font: 9px var(--font-code);
+  letter-spacing: 0.02em;
+}
+
+/* =================================
+   06 / DETAIL PAGE
+================================= */
+
+#detail {
+  display: none;
+  min-height: calc(100vh - 120px);
+  padding: 42px 8% 90px;
+}
+
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 75px;
+}
+
+.back-button {
+  padding: 10px 14px;
+  border: 1px solid var(--fg);
+  background: transparent;
+  color: var(--fg);
+  font: 10px var(--font-code);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.detail-index {
+  color: var(--sub);
+  font: 10px var(--font-code);
+}
+
+.detail-number {
+  font: 11px var(--font-code);
+  color: var(--sub);
+  margin-bottom: 20px;
+}
+
+.detail-title {
+  font-family: var(--font-eng);
+  font-size: clamp(48px, 10vw, 115px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.09em;
+  overflow-wrap: anywhere;
+}
+
+.detail-description {
+  margin-top: 25px;
+  margin-bottom: 75px;
+  max-width: 500px;
+
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 2.1;
+  letter-spacing: 0;
+}
+
+/* =================================
+   07 / PROJECT LIST
+================================= */
+
+.work-heading {
+  padding: 14px 0;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+
+  display: flex;
+  justify-content: space-between;
+
+  font: 10px var(--font-code);
+}
+
+.work-item {
+  min-height: 67px;
+  padding: 15px 2px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  border-bottom: 1px solid var(--dim);
+}
+
+.work-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.work-meta {
+  font: 10px var(--font-code);
+  color: var(--sub);
+  text-align: right;
+}
+
+.empty-message {
+  padding: 35px 0;
+  color: var(--sub);
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* =================================
+   08 / PROFILE
+================================= */
+
+.profile-block {
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid var(--dim);
+}
+
+.profile-label {
+  color: var(--sub);
+  font: 10px var(--font-code);
+  margin-bottom: 15px;
+}
+
+.profile-text {
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+/* =================================
+   09 / MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+  header {
+    height: 58px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 11px;
+  }
+
+  .owner {
+    font-size: 10px;
+  }
+
+  #home {
+    padding: 7vh 6% 45px;
+  }
+
+  .index-meta {
+    font-size: 8px;
+  }
+
+  .index-title {
+    font-size: clamp(58px, 15.5vw, 95px);
+    margin: 75px 0 65px;
+  }
+
+  .category {
+    min-height: 68px;
+  }
+
+  .category-left {
+    gap: 17px;
+  }
+
+  .category-name {
+    font-size: 19px;
+  }
+
+  .category-code {
+    display: none;
+  }
+
+  #detail {
+    padding: 28px 6% 65px;
+  }
+
+  .detail-top {
+    margin-bottom: 60px;
+  }
+
+  .detail-title {
+    font-size: clamp(45px, 12vw, 76px);
+  }
+
+  .detail-description {
+    margin-bottom: 55px;
+  }
+
+  .work-name {
+    font-size: 12px;
+  }
+
+  footer {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+
+  .logo {
+    font-size: 10px;
+  }
+
+  .index-meta {
+    font-size: 7px;
+  }
+
+  .category-name {
+    font-size: 17px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header>
+  <div class="logo">IN-KIM-OUT-ARCHIVE</div>
+  <div class="owner">김민성</div>
+</header>
+
+
+<!-- =================================
+     HOME / INDEX
+================================= -->
+
+<main id="home">
+
+  <div class="index-meta">
+    <span>INDEPENDENT DESIGN ARCHIVE</span>
+    <span>SEOUL / KOREA — 2026</span>
+  </div>
+
+  <h1 class="index-title">
+    INDEX<span>ARCHIVE.</span>
+  </h1>
+
+  <nav class="category-list">
+
+    <button class="category" onclick="openCategory('archive')">
+      <span class="category-left">
+        <span class="category-number">01</span>
+        <span class="category-name">ARCHIVE</span>
+      </span>
+      <span class="category-right">
+        <span class="category-code">COLLECTION</span>
+        <span class="category-arrow">↗</span>
+      </span>
+    </button>
+
+    <button class="category" onclick="openCategory('technical')">
+      <span class="category-left">
+        <span class="category-number">02</span>
+        <span class="category-name">TECHNICAL</span>
+      </span>
+      <span class="category-right">
+        <span class="category-code">CONSTRUCTION</span>
+        <span class="category-arrow">↗</span>
+      </span>
+    </button>
+
+    <button class="category" onclick="openCategory('material')">
+      <span class="category-left">
+        <span class="category-number">03</span>
+        <span class="category-name">MATERIAL</span>
+      </span>
+      <span class="category-right">
+        <span class="category-code">TEXTILE</span>
+        <span class="category-arrow">↗</span>
+      </span>
+    </button>
+
+    <button class="category" onclick="openCategory('research')">
+      <span class="category-left">
+        <span class="category-number">04</span>
+        <span class="category-name">RESEARCH</span>
+      </span>
+      <span class="category-right">
+        <span class="category-code">REFERENCE</span>
+        <span class="category-arrow">↗</span>
+      </span>
+    </button>
+
+    <button class="category" onclick="openCategory('profile')">
+      <span class="category-left">
+        <span class="category-number">05</span>
+        <span class="category-name">PROFILE</span>
+      </span>
+      <span class="category-right">
+        <span class="category-code">INFORMATION</span>
+        <span class="category-arrow">↗</span>
+      </span>
+    </button>
+
+  </nav>
+
+</main>
+
+
+<!-- =================================
+     DETAIL PAGE
+================================= -->
+
+<main id="detail">
+
+  <div class="detail-top">
+    <button class="back-button" onclick="goHome()">
+      ← INDEX
+    </button>
+
+    <span class="detail-index">
+      IN-KIM-OUT / ARCHIVE
+    </span>
+  </div>
+
+  <div class="detail-number" id="detail-number">
+    CATEGORY / 01
+  </div>
+
+  <h1 class="detail-title" id="detail-title">
+    ARCHIVE
+  </h1>
+
+  <p class="detail-description" id="detail-description">
+    Collection and design archive.
+  </p>
+
+  <div class="work-heading">
+    <span>PROJECTS / WORKS</span>
+    <span id="work-count">00 ITEMS</span>
+  </div>
+
+  <div id="work-list"></div>
+
+  <div id="profile-extra"></div>
+
+</main>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+  <span>IN-KIM-OUT ARCHIVE®</span>
+  <span>ALL RIGHTS RESERVED / 2026</span>
+</footer>
+
+
+<!-- =================================
+     JAVASCRIPT / CATEGORY DATA
+================================= -->
+
+<script>
+
+/*
+  작업물을 추가하는 방법:
+
+  works 안에 아래 형식으로 추가하면 됩니다.
+
+  {
+    name: "PROJECT NAME",
+    type: "CATEGORY / 2026"
+  }
+
+*/
+
+const categories = {
+
+  archive: {
+    number: "CATEGORY / 01",
+    title: "ARCHIVE",
+    description: "완성된 의상과 디자인 프로젝트를 기록합니다.",
+    works: []
+  },
+
+  technical: {
+    number: "CATEGORY / 02",
+    title: "TECHNICAL",
+    description: "패턴 설계, 의복 구조, 봉제와 제작 기술에 대한 기록입니다.",
+    works: []
+  },
+
+  material: {
+    number: "CATEGORY / 03",
+    title: "MATERIAL",
+    description: "원단, 소재, 텍스처와 컬러에 대한 연구 자료입니다.",
+    works: []
+  },
+
+  research: {
+    number: "CATEGORY / 04",
+    title: "RESEARCH",
+    description: "패션 디자인에 대한 관찰, 레퍼런스와 아이디어를 정리합니다.",
+    works: []
+  },
+
+  profile: {
+    number: "CATEGORY / 05",
+    title: "PROFILE",
+    description: "디자이너의 소개와 활동 정보를 기록합니다.",
+    works: [
+      {
+        name: "KIM MINSEONG",
+        type: "DESIGNER"
+      },
+      {
+        name: "FASHION DESIGN",
+        type: "FIELD"
+      },
+      {
+        name: "KOREA",
+        type: "LOCATION"
+      }
+    ]
+  }
+
+};
+
+
+/* =================================
+   CATEGORY NAVIGATION
+================================= */
+
+function openCategory(key) {
+
+  const data = categories[key];
+
+  if (!data) return;
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("detail").style.display = "block";
+
+  document.getElementById("detail-number").textContent = data.number;
+  document.getElementById("detail-title").textContent = data.title;
+  document.getElementById("detail-description").textContent = data.description;
+
+  const list = document.getElementById("work-list");
+  const count = document.getElementById("work-count");
+  const profile = document.getElementById("profile-extra");
+
+  list.innerHTML = "";
+  profile.innerHTML = "";
+
+  count.textContent =
+    String(data.works.length).padStart(2, "0") + " ITEMS";
+
+  if (data.works.length === 0) {
+
+    list.innerHTML = `
+      <div class="empty-message">
+        NO PROJECTS ADDED YET.<br>
+        CONTENT WILL BE UPDATED.
+      </div>
+    `;
+
+  } else {
+
+    data.works.forEach((work, index) => {
+
+      const item = document.createElement("div");
+      item.className = "work-item";
+
+      const name = document.createElement("span");
+      name.className = "work-name";
+      name.textContent = work.name;
+
+      const meta = document.createElement("span");
+      meta.className = "work-meta";
+      meta.textContent =
+        work.type || "PROJECT";
+
+      item.appendChild(name);
+      item.appendChild(meta);
+      list.appendChild(item);
+
+    });
+
+  }
+
+  if (key === "profile") {
+
+    profile.innerHTML = `
+      <div class="profile-block">
+        <div class="profile-label">DESIGN PHILOSOPHY</div>
+        <p class="profile-text">
+          FORM / STRUCTURE / MATERIAL<br>
+          Exploring the relationship between
+          clothing, construction and identity.
+        </p>
+      </div>
+    `;
+
+  }
+
+  window.location.hash = key;
+  window.scrollTo(0, 0);
+}
+
+
+/* =================================
+   RETURN TO INDEX
+================================= */
+
+function goHome() {
+
+  document.getElementById("detail").style.display = "none";
+  document.getElementById("home").style.display = "flex";
+
+  history.pushState(null, "", window.location.pathname);
+  window.scrollTo(0, 0);
+
+}
+
+
+/* =================================
+   BROWSER BACK BUTTON
+================================= */
+
+window.addEventListener("popstate", function() {
+
+  const key = window.location.hash.replace("#", "");
+
+  if (categories[key]) {
+    openCategoryWithoutHistory(key);
+  } else {
+    document.getElementById("detail").style.display = "none";
+    document.getElementById("home").style.display = "flex";
+  }
+
+});
+
+
+function openCategoryWithoutHistory(key) {
+
+  const data = categories[key];
+
+  if (!data) return;
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("detail").style.display = "block";
+
+  document.getElementById("detail-number").textContent = data.number;
+  document.getElementById("detail-title").textContent = data.title;
+  document.getElementById("detail-description").textContent = data.description;
+
+  const list = document.getElementById("work-list");
+  const count = document.getElementById("work-count");
+  const profile = document.getElementById("profile-extra");
+
+  list.innerHTML = "";
+  profile.innerHTML = "";
+
+  count.textContent =
+    String(data.works.length).padStart(2, "0") + " ITEMS";
+
+  if (data.works.length === 0) {
+
+    list.innerHTML = `
+      <div class="empty-message">
+        NO PROJECTS ADDED YET.<br>
+        CONTENT WILL BE UPDATED.
+      </div>
+    `;
+
+  } else {
+
+    data.works.forEach(work => {
+
+      const item = document.createElement("div");
+      item.className = "work-item";
+
+      const name = document.createElement("span");
+      name.className = "work-name";
+      name.textContent = work.name;
+
+      const meta = document.createElement("span");
+      meta.className = "work-meta";
+      meta.textContent = work.type || "PROJECT";
+
+      item.appendChild(name);
+      item.appendChild(meta);
+      list.appendChild(item);
+
+    });
+
+  }
+
+  if (key === "profile") {
+
+    profile.innerHTML = `
+      <div class="profile-block">
+        <div class="profile-label">DESIGN PHILOSOPHY</div>
+        <p class="profile-text">
+          FORM / STRUCTURE / MATERIAL<br>
+          Exploring the relationship between
+          clothing, construction and identity.
+        </p>
+      </div>
+    `;
+
+  }
+
+  window.scrollTo(0, 0);
+}
+
+
+/* =================================
+   DIRECT URL ACCESS
+================================= */
+
+window.addEventListener("DOMContentLoaded", function() {
+
+  const key = window.location.hash.replace("#", "");
+
+  if (categories[key]) {
+    openCategoryWithoutHistory(key);
+  }
+
+});
+
+</script>
+
+</body>
+</html>
