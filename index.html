@@ -103,6 +103,72 @@ header {
   flex-shrink: 0;
 }
 
+/* PAGE TRANSITIONS */
+
+#home,
+#detail {
+  transition:
+    opacity .35s ease,
+    transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+#home {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#home.page-exit {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+#detail {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+#detail.page-enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#detail.page-exit {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+#home.page-enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PROJECT TRANSITION */
+
+#project-detail {
+  display: none;
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+#project-detail.project-enter {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity .35s ease,
+    transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+#project-detail.project-exit {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
+}
+
 /* HOME */
 
 #home {
@@ -194,7 +260,7 @@ header {
 
 .detail-top {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   margin-bottom: 35px;
 }
@@ -212,11 +278,6 @@ header {
 .back-button:hover {
   color: var(--fg);
   border-color: var(--fg);
-}
-
-.detail-index {
-  color: var(--sub);
-  font: 10px var(--mono);
 }
 
 /* CATEGORY NUMBER */
@@ -586,11 +647,6 @@ header {
 
 /* PROJECT DETAIL */
 
-#project-detail {
-  display: none;
-  margin-top: 20px;
-}
-
 .project-content {
   padding: 25px 0;
   border-top: 1px solid var(--dim);
@@ -787,6 +843,16 @@ footer {
   }
 }
 
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+  #home,
+  #detail,
+  #project-detail {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 
@@ -850,7 +916,6 @@ footer {
     <button type="button" class="back-button" id="back-home">
       ← INDEX
     </button>
-    <span class="detail-index"></span>
   </div>
 
   <div class="detail-number" id="detail-number"></div>
@@ -964,6 +1029,8 @@ let currentCategory = null;
 let currentYear = "2026";
 let archiveData = { entries: [] };
 
+let transitionTimer = null;
+
 
 /* ELEMENTS */
 
@@ -978,6 +1045,28 @@ const projectDetail = document.getElementById("project-detail");
 
 const profileExtra = document.getElementById("profile-extra");
 const submitArea = document.getElementById("submit-area");
+
+
+/* ANIMATION HELPERS */
+
+function animateIn(element, className) {
+
+  element.classList.remove(className);
+
+  void element.offsetWidth;
+
+  element.classList.add(className);
+
+}
+
+function clearTransitionTimer() {
+
+  if (transitionTimer) {
+    clearTimeout(transitionTimer);
+    transitionTimer = null;
+  }
+
+}
 
 
 /* CATEGORY BUTTON EVENTS */
@@ -1044,10 +1133,14 @@ async function openCategory(key, updateHistory = true) {
 
   if (!categories[key]) return;
 
+  clearTransitionTimer();
+
   currentCategory = key;
 
-  home.style.display = "none";
+  home.classList.add("page-exit");
+
   detail.style.display = "block";
+  detail.classList.remove("page-exit");
 
   detail.classList.toggle("contact-mode", key === "contact");
 
@@ -1061,6 +1154,7 @@ async function openCategory(key, updateHistory = true) {
     categories[key].description;
 
   projectDetail.style.display = "none";
+  projectDetail.classList.remove("project-enter", "project-exit");
   projectDetail.innerHTML = "";
 
   archiveControls.style.display = "block";
@@ -1085,16 +1179,33 @@ async function openCategory(key, updateHistory = true) {
       history.pushState(null, "", "#" + key);
     }
 
-    await loadData();
+    loadData().then(() => {
 
-    renderYears();
-    renderWorks();
+      if (currentCategory !== key) return;
+
+      renderYears();
+      renderWorks();
+
+    });
 
   }
 
   if (key === "contact" && updateHistory) {
     history.pushState(null, "", "#contact");
   }
+
+  requestAnimationFrame(() => {
+    animateIn(detail, "page-enter");
+  });
+
+  transitionTimer = setTimeout(() => {
+
+    home.style.display = "none";
+    home.classList.remove("page-exit");
+
+    transitionTimer = null;
+
+  }, 350);
 
   window.scrollTo(0, 0);
 
@@ -1205,6 +1316,8 @@ function openProject(entry) {
   archiveControls.style.display = "none";
 
   projectDetail.style.display = "block";
+  projectDetail.classList.remove("project-exit");
+
   projectDetail.innerHTML = "";
 
   const heading = document.createElement("div");
@@ -1296,14 +1409,27 @@ function openProject(entry) {
 
   back.addEventListener("click", function() {
 
-    projectDetail.style.display = "none";
-    archiveControls.style.display = "block";
+    projectDetail.classList.remove("project-enter");
+    projectDetail.classList.add("project-exit");
 
-    window.scrollTo(0, 0);
+    setTimeout(() => {
+
+      projectDetail.style.display = "none";
+      projectDetail.classList.remove("project-exit");
+
+      archiveControls.style.display = "block";
+
+      window.scrollTo(0, 0);
+
+    }, 250);
 
   });
 
   projectDetail.appendChild(back);
+
+  requestAnimationFrame(() => {
+    animateIn(projectDetail, "project-enter");
+  });
 
   window.scrollTo(0, 0);
 
@@ -1504,19 +1630,39 @@ document.getElementById("submit-button").addEventListener("click", function() {
 
 /* RETURN HOME */
 
-function goHome() {
+function goHome(updateHistory = true) {
 
-  detail.style.display = "none";
-  detail.classList.remove("contact-mode");
-  home.style.display = "flex";
+  clearTransitionTimer();
 
-  history.pushState(null, "", window.location.pathname);
+  detail.classList.remove("page-enter");
+  detail.classList.add("page-exit");
+
+  setTimeout(() => {
+
+    detail.style.display = "none";
+
+    detail.classList.remove("page-exit");
+    detail.classList.remove("contact-mode");
+
+    home.style.display = "flex";
+
+    requestAnimationFrame(() => {
+      animateIn(home, "page-enter");
+    });
+
+  }, 350);
+
+  if (updateHistory) {
+    history.pushState(null, "", window.location.pathname);
+  }
 
   window.scrollTo(0, 0);
 
 }
 
-document.getElementById("back-home").addEventListener("click", goHome);
+document.getElementById("back-home").addEventListener("click", function() {
+  goHome();
+});
 
 
 /* BROWSER BACK / FORWARD */
@@ -1531,11 +1677,7 @@ window.addEventListener("popstate", function() {
 
   } else {
 
-    detail.style.display = "none";
-    detail.classList.remove("contact-mode");
-    home.style.display = "flex";
-
-    window.scrollTo(0, 0);
+    goHome(false);
 
   }
 
