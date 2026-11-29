@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -14,7 +13,7 @@
 
 <style>
 
-/* POULER FONT */
+/* FONT */
 
 @font-face {
   font-family: 'Pouler';
@@ -24,7 +23,7 @@
   font-display: swap;
 }
 
-/* COLOR SETTINGS */
+/* COLOR */
 
 :root {
   --bg: #191919;
@@ -117,18 +116,14 @@ header {
   width: 100%;
   min-height: 135px;
   padding: 20px 2px;
-
   display: flex;
   justify-content: flex-start;
   align-items: center;
-
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--line);
-
   text-align: left;
   cursor: pointer;
-
   transition: padding .25s, background .25s;
 }
 
@@ -142,8 +137,6 @@ header {
   align-items: center;
 }
 
-/* POULER CATEGORY LETTERING */
-
 .category-name {
   display: inline-block;
   font-family: var(--display);
@@ -154,22 +147,17 @@ header {
   color: var(--fg);
 }
 
-/* SUPERSCRIPT NUMBERS */
-
 .category-number {
   display: inline-block;
   position: relative;
   top: -.85em;
   margin-left: .28em;
-
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
   vertical-align: top;
 }
-
-/* NUMBER COLORS */
 
 .category:nth-child(1) .category-number {
   color: var(--orange);
@@ -191,7 +179,7 @@ header {
   color: var(--blue);
 }
 
-/* COMMON DETAIL */
+/* DETAIL */
 
 #detail {
   display: none;
@@ -203,37 +191,22 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 75px;
-}
-
-/* CONTACT 화면에서는 ABOUT가 바로 시작되도록 여백 축소 */
-
-#detail.contact-mode {
-  padding-top: 28px;
-}
-
-#detail.contact-mode .detail-top {
-  margin-bottom: 25px;
-}
-
-#detail.contact-mode #detail-number,
-#detail.contact-mode #detail-title,
-#detail.contact-mode #detail-description {
-  display: none;
+  margin-bottom: 35px;
 }
 
 .back-button {
-  padding: 10px 14px;
-  border: 1px solid var(--fg);
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   background: transparent;
-  color: var(--fg);
+  color: var(--sub);
   font: 10px var(--mono);
   cursor: pointer;
 }
 
 .back-button:hover {
-  background: var(--fg);
-  color: var(--bg);
+  color: var(--fg);
+  border-color: var(--fg);
 }
 
 .detail-index {
@@ -241,27 +214,50 @@ header {
   font: 10px var(--mono);
 }
 
+/* CATEGORY NUMBER */
+
 .detail-number {
-  font: 11px var(--mono);
-  color: var(--sub);
-  margin-bottom: 20px;
+  font: 10px var(--mono);
+  color: var(--orange);
+  margin-bottom: 15px;
+  letter-spacing: .04em;
 }
 
+/* CATEGORY TITLE */
+
 .detail-title {
-  font-family: var(--eng);
-  font-size: clamp(48px, 10vw, 115px);
-  line-height: .95;
-  font-weight: 800;
-  letter-spacing: -.09em;
+  font-family: var(--display);
+  font-size: clamp(48px, 9vw, 105px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -.025em;
   overflow-wrap: anywhere;
 }
 
+/* CATEGORY DESCRIPTION */
+
 .detail-description {
-  margin: 25px 0 55px;
+  margin: 22px 0 50px;
   max-width: 500px;
   color: var(--sub);
   font-size: 12px;
-  line-height: 2.1;
+  line-height: 2;
+}
+
+/* CONTACT DETAIL LAYOUT */
+
+#detail.contact-mode {
+  padding-top: 28px;
+}
+
+#detail.contact-mode .detail-top {
+  margin-bottom: 22px;
+}
+
+#detail.contact-mode #detail-number,
+#detail.contact-mode #detail-title,
+#detail.contact-mode #detail-description {
+  display: none;
 }
 
 /* YEAR SELECTOR */
@@ -289,7 +285,7 @@ header {
   border-color: var(--fg);
 }
 
-/* PROJECT LIST */
+/* PROJECT HEADING */
 
 .work-heading {
   padding: 14px 0;
@@ -298,11 +294,14 @@ header {
   display: flex;
   justify-content: space-between;
   font: 10px var(--mono);
+  color: var(--fg);
 }
+
+/* PROJECT LIST */
 
 .work-item {
   min-height: 67px;
-  padding: 15px 2px;
+  padding: 18px 2px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -316,8 +315,8 @@ header {
 }
 
 .work-name {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .work-meta {
@@ -327,7 +326,7 @@ header {
 }
 
 .empty-message {
-  padding: 35px 0;
+  padding: 30px 0;
   color: var(--sub);
   font: 10px var(--mono);
   line-height: 2;
@@ -339,7 +338,7 @@ header {
   font: 11px var(--mono);
 }
 
-/* CONTACT — TECHNICAL DESIGN ARCHIVE */
+/* CONTACT */
 
 #profile-extra {
   display: none;
@@ -352,37 +351,33 @@ header {
   color: var(--fg);
 }
 
-/* ABOUT TITLE */
+/* ABOUT */
 
 .profile-heading {
   position: relative;
-  padding: 40px 0 32px;
+  padding: 25px 0 35px;
   border-top: 1px solid var(--fg);
   border-bottom: 1px solid var(--fg);
   overflow: hidden;
 }
 
-.profile-heading-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--sub);
-  font: 9px var(--mono);
-  letter-spacing: .08em;
+.profile-heading-top,
+.profile-jp {
+  display: none;
 }
 
 .profile-about {
-  font-family: var(--eng);
+  font-family: var(--display);
   font-size: clamp(65px, 13vw, 150px);
-  font-weight: 800;
-  letter-spacing: -.105em;
-  line-height: .95;
-  margin: 50px 0 24px;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1;
+  margin: 15px 0 20px;
 }
 
 .profile-about span {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--fg);
+  color: var(--orange);
+  -webkit-text-stroke: 0;
 }
 
 .profile-heading-bottom {
@@ -398,74 +393,38 @@ header {
   letter-spacing: -.02em;
 }
 
-.profile-heading-bottom .profile-jp {
-  color: var(--sub);
-  font: 9px var(--mono);
-  text-align: right;
-}
-
-/* IDENTITY */
+/* HIDE DUPLICATE IDENTITY */
 
 .profile-identity {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  border-bottom: 1px solid var(--fg);
+  display: none;
 }
 
-.profile-identity-label {
-  padding: 28px 15px 28px 0;
-  border-right: 1px solid var(--line);
-  color: var(--sub);
-  font: 10px var(--mono);
-  letter-spacing: .08em;
-}
-
-.profile-identity-content {
-  padding: 27px 0 27px 25px;
-}
-
-.profile-brand {
-  font-family: var(--eng);
-  font-size: clamp(24px, 5vw, 43px);
-  font-weight: 800;
-  letter-spacing: -.07em;
-}
-
-.profile-korean {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--sub);
-}
-
-/* SECTIONS */
+/* CONTACT SECTIONS */
 
 .profile-section {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  border-bottom: 1px solid var(--fg);
+  grid-template-columns: 180px 1fr;
+  border-bottom: 1px solid var(--line);
 }
 
 .profile-section-label {
-  padding: 30px 15px 30px 0;
+  padding: 28px 15px 28px 0;
   border-right: 1px solid var(--line);
 }
 
 .profile-section-index {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--sub);
-  font: 10px var(--mono);
+  display: none;
 }
 
 .profile-section-title {
-  font-family: var(--eng);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .03em;
+  font-family: var(--display);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -.02em;
 }
 
 .profile-section-content {
-  padding: 30px 0 30px 25px;
+  padding: 25px 0 25px 25px;
   min-width: 0;
 }
 
@@ -576,24 +535,14 @@ header {
 /* CONTACT FOOTER */
 
 .profile-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 0;
-  color: var(--sub);
-  font: 9px var(--mono);
-  letter-spacing: .05em;
-}
-
-.profile-bottom span:last-child {
-  text-align: right;
+  display: none;
 }
 
 /* SUBMISSION */
 
 .submit-area {
-  margin-top: 65px;
-  padding-top: 25px;
+  margin-top: 55px;
+  padding-top: 20px;
   border-top: 1px solid var(--dim);
 }
 
@@ -605,12 +554,13 @@ header {
 
 .submit-button {
   width: 100%;
-  padding: 18px;
+  padding: 18px 2px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: transparent;
-  border: 1px solid var(--fg);
+  border: 0;
+  border-bottom: 1px solid var(--fg);
   color: var(--fg);
   cursor: pointer;
   font: 11px var(--mono);
@@ -618,8 +568,8 @@ header {
 }
 
 .submit-button:hover {
-  background: var(--fg);
-  color: var(--bg);
+  color: var(--orange);
+  border-color: var(--orange);
 }
 
 .submit-note {
@@ -633,7 +583,7 @@ header {
 
 #project-detail {
   display: none;
-  margin-top: 35px;
+  margin-top: 20px;
 }
 
 .project-content {
@@ -729,7 +679,16 @@ footer {
   }
 
   .detail-top {
-    margin-bottom: 60px;
+    margin-bottom: 28px;
+  }
+
+  .detail-title {
+    font-size: clamp(45px, 12vw, 76px);
+  }
+
+  .detail-description {
+    margin: 18px 0 38px;
+    font-size: 11px;
   }
 
   #detail.contact-mode {
@@ -737,39 +696,36 @@ footer {
   }
 
   #detail.contact-mode .detail-top {
-    margin-bottom: 20px;
-  }
-
-  .detail-title {
-    font-size: clamp(45px, 12vw, 76px);
+    margin-bottom: 18px;
   }
 
   .profile-heading {
-    padding-top: 28px;
+    padding-top: 20px;
   }
 
   .profile-about {
     font-size: clamp(65px, 15vw, 100px);
-    margin: 45px 0 25px;
+    margin: 20px 0;
   }
 
   .profile-heading-bottom p {
     font-size: 11px;
   }
 
-  .profile-identity,
   .profile-section {
     grid-template-columns: 1fr;
   }
 
-  .profile-identity-label,
   .profile-section-label {
     border-right: 0;
     border-bottom: 1px solid var(--dim);
-    padding: 19px 0 12px;
+    padding: 18px 0 12px;
   }
 
-  .profile-identity-content,
+  .profile-section-title {
+    font-size: 22px;
+  }
+
   .profile-section-content {
     padding: 20px 0 24px;
   }
@@ -781,10 +737,6 @@ footer {
   .education-row,
   .exhibition-row {
     grid-template-columns: 90px 1fr;
-  }
-
-  .profile-bottom {
-    font-size: 8px;
   }
 
   footer {
@@ -830,31 +782,36 @@ footer {
 
     <button type="button" class="category" data-category="archive">
       <span class="category-left">
-        <span class="category-name">ARCHIVE</span><sup class="category-number">01</sup>
+        <span class="category-name">ARCHIVE</span>
+        <sup class="category-number">01</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="technical">
       <span class="category-left">
-        <span class="category-name">TECHNICAL</span><sup class="category-number">02</sup>
+        <span class="category-name">TECHNICAL</span>
+        <sup class="category-number">02</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="material">
       <span class="category-left">
-        <span class="category-name">MATERIAL</span><sup class="category-number">03</sup>
+        <span class="category-name">MATERIAL</span>
+        <sup class="category-number">03</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="research">
       <span class="category-left">
-        <span class="category-name">RESEARCH</span><sup class="category-number">04</sup>
+        <span class="category-name">RESEARCH</span>
+        <sup class="category-number">04</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="contact">
       <span class="category-left">
-        <span class="category-name">CONTACT</span><sup class="category-number">05</sup>
+        <span class="category-name">CONTACT</span>
+        <sup class="category-number">05</sup>
       </span>
     </button>
 
@@ -870,7 +827,7 @@ footer {
     <button type="button" class="back-button" id="back-home">
       ← INDEX
     </button>
-    <span class="detail-index">IN-KIM-OUT / ARCHIVE</span>
+    <span class="detail-index"></span>
   </div>
 
   <div class="detail-number" id="detail-number"></div>
@@ -879,9 +836,10 @@ footer {
 
   <p class="detail-description" id="detail-description"></p>
 
-  <!-- NORMAL ARCHIVE CONTROLS -->
+  <!-- ARCHIVE CONTROLS -->
 
   <div id="archive-controls">
+
     <div class="year-selector" id="year-selector"></div>
 
     <div class="work-heading">
@@ -890,6 +848,7 @@ footer {
     </div>
 
     <div id="work-list"></div>
+
   </div>
 
   <!-- PROJECT DETAIL -->
@@ -900,9 +859,10 @@ footer {
 
   <div id="profile-extra"></div>
 
-  <!-- SUBMISSION: CONTACT에서는 숨김 -->
+  <!-- SUBMISSION -->
 
   <div class="submit-area" id="submit-area">
+
     <div class="submit-label">CONTRIBUTE / SUBMISSION</div>
 
     <button type="button" class="submit-button" id="submit-button">
@@ -914,6 +874,7 @@ footer {
       SUBMISSIONS REQUIRE A GITHUB ACCOUNT.<br>
       ALL SUBMISSIONS ARE REVIEWED AUTOMATICALLY.
     </p>
+
   </div>
 
 </main>
@@ -1065,8 +1026,6 @@ async function openCategory(key, updateHistory = true) {
   home.style.display = "none";
   detail.style.display = "block";
 
-  /* CONTACT일 때 전용 화면 스타일 적용 */
-
   detail.classList.toggle("contact-mode", key === "contact");
 
   document.getElementById("detail-number").textContent =
@@ -1084,11 +1043,6 @@ async function openCategory(key, updateHistory = true) {
   archiveControls.style.display = "block";
   profileExtra.style.display = "none";
   profileExtra.innerHTML = "";
-
-  /*
-    CONTACT 전용 처리
-    연도 선택 / 프로젝트 목록 / 자료 제출 영역 숨김
-  */
 
   if (key === "contact") {
 
@@ -1244,7 +1198,7 @@ function openProject(entry) {
   const title = document.createElement("h2");
   title.className = "detail-title";
   title.style.fontSize = "clamp(30px,7vw,65px)";
-  title.style.margin = "35px 0";
+  title.style.margin = "25px 0";
   title.textContent = entry.title || "UNTITLED";
 
   const content = document.createElement("div");
@@ -1343,8 +1297,6 @@ function renderProfile() {
 
     <div class="profile-page">
 
-      <!-- ABOUT -->
-
       <section class="profile-heading">
 
         <div class="profile-heading-top">
@@ -1372,9 +1324,6 @@ function renderProfile() {
 
       </section>
 
-
-      <!-- IDENTITY -->
-
       <section class="profile-identity">
 
         <div class="profile-identity-label">
@@ -1394,9 +1343,6 @@ function renderProfile() {
         </div>
 
       </section>
-
-
-      <!-- CONTACT -->
 
       <section class="profile-section">
 
@@ -1443,9 +1389,6 @@ function renderProfile() {
 
       </section>
 
-
-      <!-- EDUCATION -->
-
       <section class="profile-section">
 
         <div class="profile-section-label">
@@ -1483,9 +1426,6 @@ function renderProfile() {
 
       </section>
 
-
-      <!-- EXHIBITION -->
-
       <section class="profile-section">
 
         <div class="profile-section-label">
@@ -1517,9 +1457,6 @@ function renderProfile() {
         </div>
 
       </section>
-
-
-      <!-- CONTACT END -->
 
       <div class="profile-bottom">
         <span>IN-KIM-OUT / CONTACT</span>
