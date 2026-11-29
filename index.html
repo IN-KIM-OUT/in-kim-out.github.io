@@ -4,24 +4,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#191919">
 
-<title>IN-KIM-OUT — DESIGN ARCHIVE</title>
+<title>MINSEONGKIM ARCHIVE</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
+/* POULER FONT */
+
+@font-face {
+  font-family: 'Pouler';
+  src: url('./assets/fonts/Pouler.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* COLOR SETTINGS */
+
 :root {
-  --bg: #080808;
-  --fg: #f5f5f2;
-  --line: #454545;
-  --sub: #858585;
-  --dim: #292929;
+  --bg: #191919;
+  --fg: #F4F4F0;
+  --line: #777773;
+  --sub: #999995;
+  --dim: #444440;
+
+  --orange: #D88B56;
+  --blue: #7899C4;
+  --gray: #92928D;
+
   --mono: 'IBM Plex Mono', monospace;
   --main: 'IBM Plex Sans JP', sans-serif;
   --eng: 'Manrope', sans-serif;
+  --display: 'Pouler', sans-serif;
 }
 
 * {
@@ -30,7 +49,9 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--bg);
@@ -41,9 +62,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button, a { font: inherit; }
-button { color: inherit; }
-a { color: inherit; text-decoration: none; }
+button, a {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 /* HEADER */
 
@@ -73,91 +103,92 @@ header {
 
 #home {
   min-height: calc(100vh - 120px);
-  padding: 7vh 8% 60px;
+  padding: 5vh 8% 70px;
   display: flex;
   flex-direction: column;
 }
 
-.index-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  color: var(--sub);
-  font: 9px var(--mono);
-}
-
-.index-title {
-  font-family: var(--eng);
-  font-size: clamp(65px, 14vw, 170px);
-  line-height: .85;
-  font-weight: 800;
-  letter-spacing: -.095em;
-  margin: 90px 0 85px;
-}
-
-.index-title span {
-  display: block;
-  margin-left: 12%;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--fg);
-}
-
 .category-list {
   width: 100%;
-  border-top: 1px solid var(--fg);
+  border-top: 1px solid var(--line);
 }
 
 .category {
   width: 100%;
-  min-height: 75px;
-  padding: 15px 3px;
+  min-height: 135px;
+  padding: 20px 2px;
+
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--line);
+
   text-align: left;
   cursor: pointer;
+
   transition: padding .25s, background .25s;
 }
 
 .category:hover {
   padding-left: 16px;
-  background: #111;
+  background: rgba(255,255,255,.025);
 }
 
 .category-left {
   display: flex;
-  align-items: baseline;
-  gap: 24px;
+  align-items: center;
 }
 
-.category-number {
-  color: var(--sub);
-  font: 11px var(--mono);
-}
+/* POULER CATEGORY LETTERING */
 
 .category-name {
-  font-family: var(--eng);
-  font-size: clamp(18px, 3vw, 25px);
-  font-weight: 700;
-  letter-spacing: -.06em;
+  display: inline-block;
+  font-family: var(--display);
+  font-size: clamp(48px, 8.5vw, 105px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.025em;
+  color: var(--fg);
 }
 
-.category-right {
-  display: flex;
-  align-items: center;
-  gap: 22px;
+/* SUPERSCRIPT NUMBERS */
+
+.category-number {
+  display: inline-block;
+  position: relative;
+  top: -.85em;
+  margin-left: .28em;
+
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: top;
 }
 
-.category-code {
-  color: var(--sub);
-  font: 9px var(--mono);
+/* NUMBER COLORS */
+
+.category:nth-child(1) .category-number {
+  color: var(--orange);
 }
 
-.category-arrow {
-  font: 18px var(--mono);
+.category:nth-child(2) .category-number {
+  color: var(--blue);
+}
+
+.category:nth-child(3) .category-number {
+  color: var(--gray);
+}
+
+.category:nth-child(4) .category-number {
+  color: var(--orange);
+}
+
+.category:nth-child(5) .category-number {
+  color: var(--blue);
 }
 
 /* COMMON DETAIL */
@@ -176,6 +207,7 @@ header {
 }
 
 /* CONTACT 화면에서는 ABOUT가 바로 시작되도록 여백 축소 */
+
 #detail.contact-mode {
   padding-top: 28px;
 }
@@ -279,7 +311,9 @@ header {
   cursor: pointer;
 }
 
-.work-item:hover .work-name { opacity: .6; }
+.work-item:hover .work-name {
+  opacity: .6;
+}
 
 .work-name {
   font-size: 13px;
@@ -452,8 +486,14 @@ header {
   border-bottom: 1px solid var(--dim);
 }
 
-.contact-row:first-child { padding-top: 0; }
-.contact-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.contact-row:first-child {
+  padding-top: 0;
+}
+
+.contact-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
 
 .contact-label {
   color: var(--sub);
@@ -472,7 +512,9 @@ header {
   transition: opacity .2s;
 }
 
-.contact-value a:hover { opacity: .55; }
+.contact-value a:hover {
+  opacity: .55;
+}
 
 /* EDUCATION */
 
@@ -493,7 +535,9 @@ header {
 }
 
 .education-row:first-child,
-.exhibition-row:first-child { padding-top: 0; }
+.exhibition-row:first-child {
+  padding-top: 0;
+}
 
 .education-row:last-child,
 .exhibition-row:last-child {
@@ -615,7 +659,9 @@ header {
   overflow-wrap: anywhere;
 }
 
-.project-files a:hover { border-color: var(--fg); }
+.project-files a:hover {
+  border-color: var(--fg);
+}
 
 .project-image {
   width: 100%;
@@ -650,28 +696,41 @@ footer {
 /* MOBILE */
 
 @media(max-width:650px) {
+
   header {
     height: 58px;
     padding: 0 6%;
   }
 
-  .logo { font-size: 11px; }
-
-  #home { padding: 7vh 6% 45px; }
-
-  .index-title {
-    font-size: clamp(58px, 15.5vw, 95px);
-    margin: 75px 0 65px;
+  .logo {
+    font-size: 11px;
   }
 
-  .category { min-height: 68px; }
-  .category-left { gap: 17px; }
-  .category-name { font-size: 19px; }
-  .category-code { display: none; }
+  #home {
+    padding: 4vh 6% 45px;
+  }
 
-  #detail { padding: 28px 6% 65px; }
+  .category {
+    min-height: 105px;
+    padding: 17px 2px;
+  }
 
-  .detail-top { margin-bottom: 60px; }
+  .category-name {
+    font-size: clamp(42px, 10vw, 68px);
+  }
+
+  .category-number {
+    font-size: 10px;
+    top: -.8em;
+  }
+
+  #detail {
+    padding: 28px 6% 65px;
+  }
+
+  .detail-top {
+    margin-bottom: 60px;
+  }
 
   #detail.contact-mode {
     padding-top: 20px;
@@ -685,14 +744,18 @@ footer {
     font-size: clamp(45px, 12vw, 76px);
   }
 
-  .profile-heading { padding-top: 28px; }
+  .profile-heading {
+    padding-top: 28px;
+  }
 
   .profile-about {
     font-size: clamp(65px, 15vw, 100px);
     margin: 45px 0 25px;
   }
 
-  .profile-heading-bottom p { font-size: 11px; }
+  .profile-heading-bottom p {
+    font-size: 11px;
+  }
 
   .profile-identity,
   .profile-section {
@@ -720,24 +783,42 @@ footer {
     grid-template-columns: 90px 1fr;
   }
 
-  .profile-bottom { font-size: 8px; }
+  .profile-bottom {
+    font-size: 8px;
+  }
 
-  footer { font-size: 8px; }
+  footer {
+    font-size: 8px;
+  }
 }
 
 @media(max-width:380px) {
-  .contact-row { grid-template-columns: 95px 1fr; }
-  .contact-value { font-size: 11px; }
+
+  .contact-row {
+    grid-template-columns: 95px 1fr;
+  }
+
+  .contact-value {
+    font-size: 11px;
+  }
+
   .education-row,
-  .exhibition-row { grid-template-columns: 80px 1fr; }
+  .exhibition-row {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .category-name {
+    font-size: 10vw;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">IN-KIM-OUT-ARCHIVE</div>
+  <div class="logo">MINSEONGKIM ARCHIVE</div>
   <div class="owner">KIM MINSEONG</div>
 </header>
 
@@ -745,74 +826,40 @@ footer {
 
 <main id="home">
 
-  <div class="index-meta">
-    <span>INDEPENDENT DESIGN ARCHIVE</span>
-    <span>SEOUL / KOREA — 2026</span>
-  </div>
-
-  <h1 class="index-title">
-    INDEX
-    <span>ARCHIVE.</span>
-  </h1>
-
   <nav class="category-list" id="category-list">
 
     <button type="button" class="category" data-category="archive">
       <span class="category-left">
-        <span class="category-number">01</span>
-        <span class="category-name">ARCHIVE</span>
-      </span>
-      <span class="category-right">
-        <span class="category-code">COLLECTION</span>
-        <span class="category-arrow">↗</span>
+        <span class="category-name">ARCHIVE</span><sup class="category-number">01</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="technical">
       <span class="category-left">
-        <span class="category-number">02</span>
-        <span class="category-name">TECHNICAL</span>
-      </span>
-      <span class="category-right">
-        <span class="category-code">CONSTRUCTION</span>
-        <span class="category-arrow">↗</span>
+        <span class="category-name">TECHNICAL</span><sup class="category-number">02</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="material">
       <span class="category-left">
-        <span class="category-number">03</span>
-        <span class="category-name">MATERIAL</span>
-      </span>
-      <span class="category-right">
-        <span class="category-code">TEXTILE</span>
-        <span class="category-arrow">↗</span>
+        <span class="category-name">MATERIAL</span><sup class="category-number">03</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="research">
       <span class="category-left">
-        <span class="category-number">04</span>
-        <span class="category-name">RESEARCH</span>
-      </span>
-      <span class="category-right">
-        <span class="category-code">REFERENCE</span>
-        <span class="category-arrow">↗</span>
+        <span class="category-name">RESEARCH</span><sup class="category-number">04</sup>
       </span>
     </button>
 
     <button type="button" class="category" data-category="contact">
       <span class="category-left">
-        <span class="category-number">05</span>
-        <span class="category-name">CONTACT</span>
-      </span>
-      <span class="category-right">
-        <span class="category-code">INFORMATION</span>
-        <span class="category-arrow">↗</span>
+        <span class="category-name">CONTACT</span><sup class="category-number">05</sup>
       </span>
     </button>
 
   </nav>
+
 </main>
 
 <!-- DETAIL -->
@@ -1019,6 +1066,7 @@ async function openCategory(key, updateHistory = true) {
   detail.style.display = "block";
 
   /* CONTACT일 때 전용 화면 스타일 적용 */
+
   detail.classList.toggle("contact-mode", key === "contact");
 
   document.getElementById("detail-number").textContent =
