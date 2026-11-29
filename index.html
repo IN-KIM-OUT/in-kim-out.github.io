@@ -314,13 +314,21 @@ header {
   display: none;
 }
 
-/* YEAR SELECTOR */
+/* YEAR SELECTOR - STICKY */
 
 .year-selector {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
+
+  padding: 12px 0;
   margin-bottom: 35px;
+
+  background: var(--bg);
 }
 
 .year-button {
@@ -330,6 +338,7 @@ header {
   padding: 9px 13px;
   font: 10px var(--mono);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .year-button.active,
