@@ -1,839 +1,540 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#141413">
+
 <title>IN-KIM-OUT — DESIGN ARCHIVE</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#000;
-  --fg:#fff;
-  --line:#fff;
-  --sub:#888;
-  --dim:#444;
-  --font-main:'IBM Plex Sans JP',sans-serif;
-  --font-eng:'Manrope','IBM Plex Sans JP',sans-serif;
-  --font-code:'IBM Plex Mono',monospace;
+  --bg: #141413;          /* 1번 사진: 다크 차콜 배경 */
+  --fg: #f4f4f2;          /* 1번 사진: 선명한 오프화이트 텍스트 */
+  --accent: #a6633c;      /* 1번 사진: 위첨자 번호 브라운/테라코타 포인트 */
+  --line: #333331;        /* 구분선 */
+  --sub: #9e9e9a;         /* 보조 텍스트 */
+  --dim: #262624;
+  --mono: 'IBM Plex Mono', monospace;
+  --main: 'IBM Plex Sans JP', sans-serif;
+  --eng: 'Manrope', sans-serif;
+  --display: 'Anton', 'Oswald', sans-serif; /* 1번 사진: 좁고 굵은 수직형 서체 */
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  background:var(--bg);
-  color:var(--fg);
-  font-family:var(--font-main);
-  min-height:100vh;
-  letter-spacing:-.025em;
-  -webkit-font-smoothing:antialiased;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}
+html { scroll-behavior: smooth; }
 
-header{
-  height:66px;
-  padding:0 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--main);
+  min-height: 100vh;
+  letter-spacing: -.02em;
+  -webkit-font-smoothing: antialiased;
 }
 
-.logo{
-  font-family:var(--font-eng);
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:-.7px;
+button, a { font: inherit; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* HEADER */
+
+header {
+  height: 65px;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
 }
 
-.owner{font-size:11px;letter-spacing:.08em}
-
-#home{
-  min-height:calc(100vh - 120px);
-  padding:7vh 8% 55px;
-  display:flex;
-  flex-direction:column;
+.logo {
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
-.index-meta{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  color:var(--sub);
-  font:10px var(--font-code);
+.owner {
+  font: 10px var(--mono);
+  color: var(--sub);
+  letter-spacing: .1em;
 }
 
-.index-title{
-  font-family:var(--font-eng);
-  font-size:clamp(65px,14vw,170px);
-  line-height:.85;
-  font-weight:800;
-  letter-spacing:-.095em;
-  margin:90px 0 85px;
+/* HOME */
+
+#home {
+  min-height: calc(100vh - 120px);
+  padding: 5vh 6% 60px;
+  display: flex;
+  flex-direction: column;
 }
 
-.index-title span{
-  display:block;
-  margin-left:12%;
-  color:transparent;
-  -webkit-text-stroke:1px var(--fg);
+.index-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--sub);
+  font: 10px var(--mono);
+  letter-spacing: .05em;
 }
 
-.category-list{
-  width:100%;
-  border-top:1px solid var(--line);
+.index-title {
+  font-family: var(--display);
+  font-size: clamp(72px, 16vw, 185px);
+  line-height: .88;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  margin: 55px 0 60px;
 }
 
-.category{
-  width:100%;
-  min-height:75px;
-  padding:15px 3px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:transparent;
-  border:0;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-  cursor:pointer;
-  transition:padding .2s;
-  touch-action:manipulation;
+.index-title span {
+  display: block;
+  margin-left: 8%;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
 }
 
-.category:hover{padding-left:15px}
-.category:active{opacity:.65}
+/* 1번 사진 스타일 카테고리 리스트 */
 
-.category-left{
-  display:flex;
-  align-items:baseline;
-  gap:24px;
+.category-list {
+  width: 100%;
+  border-top: 1px solid var(--line);
 }
 
-.category-number{color:var(--sub);font:11px var(--font-code)}
-
-.category-name{
-  font-family:var(--font-eng);
-  font-size:clamp(18px,3vw,25px);
-  font-weight:700;
-  letter-spacing:-.06em;
+.category {
+  width: 100%;
+  padding: 18px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  transition: padding .25s ease, background .25s ease;
 }
 
-.category-right{
-  display:flex;
-  align-items:center;
-  gap:22px;
+.category:hover {
+  padding-left: 14px;
+  background: rgba(255, 255, 255, 0.03);
 }
 
-.category-code{font:10px var(--font-code);color:var(--sub)}
-.category-arrow{font:18px var(--font-code)}
-
-footer{
-  min-height:55px;
-  padding:17px 5%;
-  border-top:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  color:var(--sub);
-  font:9px var(--font-code);
+.category-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
 }
 
-#detail{
-  display:none;
-  min-height:calc(100vh - 120px);
-  padding:42px 8% 90px;
+.category-name {
+  order: 1;
+  font-family: var(--display);
+  font-size: clamp(44px, 7.5vw, 78px);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: .01em;
+  text-transform: uppercase;
 }
 
-.detail-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:75px;
+.category-number {
+  order: 2;
+  color: var(--accent);
+  font: 600 13px var(--mono);
+  margin-top: 4px;
 }
 
-.back-button{
-  padding:10px 14px;
-  border:1px solid var(--fg);
-  background:transparent;
-  color:var(--fg);
-  font:10px var(--font-code);
-  cursor:pointer;
+.category-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
-.back-button:hover{background:var(--fg);color:var(--bg)}
-
-.detail-index{color:var(--sub);font:10px var(--font-code)}
-.detail-number{font:11px var(--font-code);color:var(--sub);margin-bottom:20px}
-
-.detail-title{
-  font-family:var(--font-eng);
-  font-size:clamp(48px,10vw,115px);
-  line-height:.95;
-  font-weight:800;
-  letter-spacing:-.09em;
-  overflow-wrap:anywhere;
+.category-code {
+  color: var(--sub);
+  font: 10px var(--mono);
 }
 
-.detail-description{
-  margin:25px 0 55px;
-  max-width:500px;
-  color:var(--sub);
-  font-size:12px;
-  line-height:2.1;
-  letter-spacing:0;
+.category-arrow {
+  font: 20px var(--mono);
+  color: var(--sub);
 }
 
-.year-selector{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:35px;
+/* COMMON DETAIL */
+
+#detail {
+  position: relative;
+  display: none;
+  min-height: calc(100vh - 120px);
+  padding: 42px 6% 90px;
 }
 
-.year-button{
-  background:transparent;
-  border:1px solid var(--dim);
-  color:var(--sub);
-  padding:9px 13px;
-  font:10px var(--font-code);
-  cursor:pointer;
+/* CONTACT 모드 진입 시 2번 패턴 도면 이미지 배경 */
+#detail.contact-mode {
+  padding-top: 28px;
+  background-color: #0e0e0d;
 }
 
-.year-button.active,.year-button:hover{
-  background:var(--fg);
-  color:var(--bg);
-  border-color:var(--fg);
+#detail.contact-mode::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(16, 16, 15, 0.78), rgba(16, 16, 15, 0.86)), url('pattern-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: grayscale(100%) contrast(1.1);
+  z-index: 0;
+  pointer-events: none;
 }
 
-.work-heading{
-  padding:14px 0;
-  border-top:1px solid var(--fg);
-  border-bottom:1px solid var(--fg);
-  display:flex;
-  justify-content:space-between;
-  font:10px var(--font-code);
+#detail.contact-mode > * {
+  position: relative;
+  z-index: 1;
 }
 
-.work-item{
-  min-height:67px;
-  padding:15px 2px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  border-bottom:1px solid var(--dim);
-  cursor:pointer;
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 65px;
 }
 
-.work-item:hover .work-name{opacity:.65}
-.work-name{font-size:13px;font-weight:600;letter-spacing:0}
-.work-meta{font:10px var(--font-code);color:var(--sub);text-align:right}
-
-.empty-message{
-  padding:35px 0;
-  color:var(--sub);
-  font-size:11px;
-  line-height:2;
+#detail.contact-mode .detail-top {
+  margin-bottom: 25px;
 }
 
-.profile-block{
-  margin-top:55px;
-  padding-top:25px;
-  border-top:1px solid var(--dim);
+#detail.contact-mode #detail-number,
+#detail.contact-mode #detail-title,
+#detail.contact-mode #detail-description {
+  display: none;
 }
 
-.profile-label{
-  color:var(--sub);
-  font:10px var(--font-code);
-  margin-bottom:15px;
+.back-button {
+  padding: 10px 16px;
+  border: 1px solid var(--fg);
+  background: rgba(20, 20, 19, 0.65);
+  color: var(--fg);
+  font: 10px var(--mono);
+  letter-spacing: .05em;
+  cursor: pointer;
+  transition: all .2s;
 }
 
-.profile-text{font-size:13px;line-height:2.2}
-
-.submit-area{
-  margin-top:65px;
-  padding-top:25px;
-  border-top:1px solid var(--dim);
+.back-button:hover {
+  background: var(--fg);
+  color: var(--bg);
 }
 
-.submit-label{
-  font:10px var(--font-code);
-  color:var(--sub);
-  margin-bottom:15px;
+.detail-index {
+  color: var(--accent);
+  font: 600 11px var(--mono);
 }
 
-.submit-button{
-  width:100%;
-  padding:18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:transparent;
-  border:1px solid var(--fg);
-  color:var(--fg);
-  cursor:pointer;
-  text-align:left;
-  font:11px var(--font-code);
-  transition:.2s;
+.detail-number {
+  font: 600 12px var(--mono);
+  color: var(--accent);
+  margin-bottom: 14px;
 }
 
-.submit-button:hover{background:var(--fg);color:var(--bg)}
-.submit-note{font-size:10px;color:var(--sub);line-height:1.9;margin-top:12px}
-
-#project-detail{display:none;margin-top:35px}
-
-.project-content{
-  padding:25px 0;
-  border-top:1px solid var(--dim);
-  font-size:13px;
-  line-height:2.2;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+.detail-title {
+  font-family: var(--display);
+  font-size: clamp(54px, 11vw, 125px);
+  line-height: .92;
+  font-weight: 400;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
-.project-files{display:flex;flex-direction:column;gap:12px;margin-top:20px}
-
-.project-files a{
-  padding:15px;
-  border:1px solid var(--dim);
-  font:10px var(--font-code);
-  overflow-wrap:anywhere;
+.detail-description {
+  margin: 25px 0 55px;
+  max-width: 520px;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.9;
 }
 
-.project-files a:hover{border-color:var(--fg)}
+/* YEAR SELECTOR */
 
-.project-image{
-  width:100%;
-  max-width:700px;
-  margin-top:20px;
-  display:block;
+.year-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 35px;
 }
 
-.project-back{
-  margin-top:25px;
-  background:transparent;
-  border:1px solid var(--fg);
-  padding:10px 14px;
-  font:10px var(--font-code);
-  cursor:pointer;
+.year-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--sub);
+  padding: 9px 14px;
+  font: 10px var(--mono);
+  cursor: pointer;
+  transition: all .2s;
 }
 
-.status-message{padding:30px 0;color:var(--sub);font:11px var(--font-code)}
-
-@media(max-width:600px){
-  header{height:58px;padding:0 5%}
-  .logo{font-size:11px}
-  .owner{font-size:10px}
-  #home{padding:7vh 6% 45px}
-  .index-meta{font-size:8px}
-  .index-title{font-size:clamp(58px,15.5vw,95px);margin:75px 0 65px}
-  .category{min-height:68px}
-  .category-left{gap:17px}
-  .category-name{font-size:19px}
-  .category-code{display:none}
-  #detail{padding:28px 6% 65px}
-  .detail-top{margin-bottom:60px}
-  .detail-title{font-size:clamp(45px,12vw,76px)}
-  .detail-description{margin-bottom:45px}
-  .work-name{font-size:12px}
-  footer{font-size:8px}
-}
-
-@media(max-width:350px){
-  .logo{font-size:10px}
-  .index-meta{font-size:7px}
-  .category-name{font-size:17px}
-  footer{flex-direction:column;align-items:flex-start}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">IN-KIM-OUT-ARCHIVE®</div>
-  <div class="owner">김민성</div>
-</header>
-
-<main id="home">
-  <div class="index-meta">
-    <span>INDEPENDENT DESIGN ARCHIVE</span>
-    <span>ULSAN / KOREA — 2026</span>
-  </div>
-
-  <h1 class="index-title">INKIMOUT<span>ARCHIVE.</span></h1>
-
-  <nav class="category-list" id="category-list">
-    <button type="button" class="category" data-category="archive">
-      <span class="category-left"><span class="category-number">01</span><span class="category-name">ARCHIVE</span></span>
-      <span class="category-right"><span class="category-code">COLLECTION</span><span class="category-arrow">↗</span></span>
-    </button>
-
-    <button type="button" class="category" data-category="technical">
-      <span class="category-left"><span class="category-number">02</span><span class="category-name">TECHNICAL</span></span>
-      <span class="category-right"><span class="category-code">CONSTRUCTION</span><span class="category-arrow">↗</span></span>
-    </button>
-
-    <button type="button" class="category" data-category="material">
-      <span class="category-left"><span class="category-number">03</span><span class="category-name">MATERIAL</span></span>
-      <span class="category-right"><span class="category-code">TEXTILE</span><span class="category-arrow">↗</span></span>
-    </button>
-
-    <button type="button" class="category" data-category="research">
-      <span class="category-left"><span class="category-number">04</span><span class="category-name">RESEARCH</span></span>
-      <span class="category-right"><span class="category-code">REFERENCE</span><span class="category-arrow">↗</span></span>
-    </button>
-
-    <button type="button" class="category" data-category="profile">
-      <span class="category-left"><span class="category-number">05</span><span class="category-name">PROFILE</span></span>
-      <span class="category-right"><span class="category-code">INFORMATION</span><span class="category-arrow">↗</span></span>
-    </button>
-  </nav>
-</main>
-
-<main id="detail">
-  <div class="detail-top">
-    <button type="button" class="back-button" id="back-home">← INDEX</button>
-    <span class="detail-index">PERSONAL / ARCHIVE</span>
-  </div>
-
-  <div class="detail-number" id="detail-number"></div>
-  <h1 class="detail-title" id="detail-title"></h1>
-  <p class="detail-description" id="detail-description"></p>
-
-  <div id="archive-controls">
-    <div class="year-selector" id="year-selector"></div>
-    <div class="work-heading">
-      <span>PROJECTS / WORKS</span>
-      <span id="work-count">00 ITEMS</span>
-    </div>
-    <div id="work-list"></div>
-  </div>
-
-  <div id="project-detail"></div>
-  <div id="profile-extra"></div>
-
-  <div class="submit-area" id="submit-area">
-    <div class="submit-label">CONTRIBUTE / SUBMISSION</div>
-    <button type="button" class="submit-button" id="submit-button">
-      <span>SUBMIT YOUR WORK</span><span>↗</span>
-    </button>
-    <p class="submit-note">
-      SUBMISSIONS REQUIRE A GITHUB ACCOUNT.<br>
-      ALL SUBMISSIONS ARE REVIEWED AUTOMATICALLY.
-    </p>
-  </div>
-</main>
-
-<footer>
-  <span>IN-KIM-OUT ARCHIVE®</span>
-  <span>ALL RIGHTS RESERVED / 2026</span>
-</footer>
-
-<script>
-/* GITHUB SETTINGS */
-const GITHUB_OWNER = "in-kim-out";
-const GITHUB_REPO = "in-kim-out.github.io";
-const GITHUB_BRANCH = "main";
-
-const DATA_URL =
-  `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/data/archive.json`;
-
-const SUBMISSION_URL =
-  `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/issues/new?template=archive-submission.yml`;
-
-/* CATEGORY DATA */
-const categories = {
-  archive:{
-    number:"CATEGORY / 01",
-    title:"ARCHIVE",
-    description:"완성된 의상과 디자인 프로젝트를 기록합니다."
-  },
-  technical:{
-    number:"CATEGORY / 02",
-    title:"TECHNICAL",
-    description:"패턴 설계, 의복 구조, 봉제와 제작 기술에 대한 기록입니다."
-  },
-  material:{
-    number:"CATEGORY / 03",
-    title:"MATERIAL",
-    description:"원단, 소재, 텍스처와 컬러에 대한 연구 자료입니다."
-  },
-  research:{
-    number:"CATEGORY / 04",
-    title:"RESEARCH",
-    description:"패션 디자인에 대한 관찰, 레퍼런스와 아이디어를 정리합니다."
-  },
-  profile:{
-    number:"CATEGORY / 05",
-    title:"PROFILE",
-    description:"디자이너의 소개와 활동 정보를 기록합니다.",
-    works:[
-      {name:"KIM MINSEONG",type:"DESIGNER"},
-      {name:"FASHION DESIGN",type:"FIELD"},
-      {name:"KOREA",type:"LOCATION"}
-    ]
-  }
-};
-
-const years = ["~2023","2024","2025","2026","2027"];
-
-let currentCategory = null;
-let currentYear = "2026";
-let archiveData = {entries:[]};
-
-/* ELEMENTS */
-const home = document.getElementById("home");
-const detail = document.getElementById("detail");
-const workList = document.getElementById("work-list");
-const yearSelector = document.getElementById("year-selector");
-const archiveControls = document.getElementById("archive-controls");
-const projectDetail = document.getElementById("project-detail");
-const profileExtra = document.getElementById("profile-extra");
-
-/* CATEGORY BUTTON EVENTS */
-document.getElementById("category-list").addEventListener("click", function(event){
-  const button = event.target.closest("[data-category]");
-  if(!button) return;
-
-  const key = button.dataset.category;
-  openCategory(key);
-});
-
-/* LOAD ARCHIVE DATA */
-async function loadData(){
-  workList.innerHTML = '<div class="status-message">LOADING ARCHIVE...</div>';
-
-  try{
-    const response = await fetch(DATA_URL + "?t=" + Date.now());
-
-    if(!response.ok){
-      throw new Error("DATA NOT FOUND");
-    }
-
-    const data = await response.json();
-
-    archiveData = data;
-    if(!Array.isArray(archiveData.entries)){
-      archiveData.entries = [];
-    }
-
-    return true;
-
-  }catch(error){
-    archiveData = {entries:[]};
-
-    workList.innerHTML = `
-      <div class="status-message">
-        UNABLE TO LOAD ARCHIVE.<br>
-        PLEASE CHECK GITHUB REPOSITORY SETTINGS.
-      </div>`;
-
-    return false;
-  }
-}
-
-/* OPEN CATEGORY */
-async function openCategory(key){
-  if(!categories[key]) return;
-
-  currentCategory = key;
-
-  home.style.display = "none";
-  detail.style.display = "block";
-
-  document.getElementById("detail-number").textContent = categories[key].number;
-  document.getElementById("detail-title").textContent = categories[key].title;
-  document.getElementById("detail-description").textContent = categories[key].description;
-
-  projectDetail.style.display = "none";
-  projectDetail.innerHTML = "";
-  archiveControls.style.display = "block";
-  profileExtra.innerHTML = "";
-
-  history.pushState(null, "", "#" + key);
-
-  if(key === "profile"){
-    renderProfile();
-  }else{
-    yearSelector.style.display = "flex";
-    await loadData();
-    renderYears();
-    renderWorks();
-  }
-
-  window.scrollTo(0,0);
-}
-
-/* YEAR BUTTONS */
-function renderYears(){
-  yearSelector.innerHTML = "";
-  yearSelector.style.display = "flex";
-
-  years.forEach(year => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "year-button" + (currentYear === year ? " active" : "");
-    button.textContent = year;
-
-    button.addEventListener("click", function(){
-      currentYear = year;
-      renderYears();
-      renderWorks();
-    });
-
-    yearSelector.appendChild(button);
-  });
+.year-button.active,
+.year-button:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
 }
 
 /* PROJECT LIST */
-function renderWorks(){
-  const count = document.getElementById("work-count");
 
-  workList.innerHTML = "";
-
-  const entries = archiveData.entries
-    .filter(item =>
-      item.category === currentCategory &&
-      item.year === currentYear
-    )
-    .sort((a,b) =>
-      String(a.number || "").localeCompare(String(b.number || ""), undefined, {numeric:true})
-    );
-
-  count.textContent = String(entries.length).padStart(2,"0") + " ITEMS";
-
-  if(entries.length === 0){
-    workList.innerHTML = `
-      <div class="empty-message">
-        NO PROJECTS ADDED YET.<br>
-        CONTENT WILL BE UPDATED.
-      </div>`;
-    return;
-  }
-
-  entries.forEach(entry => {
-    const item = document.createElement("div");
-    item.className = "work-item";
-
-    const name = document.createElement("span");
-    name.className = "work-name";
-    name.textContent = entry.title || "UNTITLED";
-
-    const meta = document.createElement("span");
-    meta.className = "work-meta";
-    meta.textContent = `${entry.year || ""} / ${entry.number || ""}`;
-
-    item.append(name,meta);
-    item.addEventListener("click", () => openProject(entry));
-
-    workList.appendChild(item);
-  });
+.work-heading {
+  padding: 14px 0;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+  display: flex;
+  justify-content: space-between;
+  font: 10px var(--mono);
 }
 
-/* PROJECT DETAIL */
-function openProject(entry){
-  archiveControls.style.display = "none";
-  projectDetail.style.display = "block";
-  projectDetail.innerHTML = "";
-
-  const heading = document.createElement("div");
-  heading.className = "work-heading";
-
-  const headingLeft = document.createElement("span");
-  headingLeft.textContent = "PROJECT INFORMATION";
-
-  const headingRight = document.createElement("span");
-  headingRight.textContent = entry.number || "";
-
-  heading.append(headingLeft,headingRight);
-
-  const title = document.createElement("h2");
-  title.className = "detail-title";
-  title.style.fontSize = "clamp(30px,7vw,65px)";
-  title.style.margin = "35px 0";
-  title.textContent = entry.title || "UNTITLED";
-
-  const content = document.createElement("div");
-  content.className = "project-content";
-  content.textContent = entry.description || entry.text || "NO DESCRIPTION.";
-
-  projectDetail.append(heading,title,content);
-
-  const files = document.createElement("div");
-  files.className = "project-files";
-
-  let attachments = entry.attachments || entry.files || [];
-
-  if(typeof attachments === "string"){
-    attachments = [attachments];
-  }
-
-  if(entry.fileUrl){
-    attachments = attachments.concat([{
-      name:entry.fileName || "ATTACHMENT",
-      url:entry.fileUrl,
-      type:entry.fileType || ""
-    }]);
-  }
-
-  attachments.forEach(file => {
-    const url = typeof file === "string" ? file : file.url;
-    const name = typeof file === "string" ? "OPEN FILE" : (file.name || "OPEN FILE");
-    const type = typeof file === "string" ? "" : (file.type || "");
-
-    if(!url) return;
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "↗ " + name;
-    files.appendChild(link);
-
-    if(type.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp)$/i.test(url)){
-      const img = document.createElement("img");
-      img.className = "project-image";
-      img.src = url;
-      img.alt = name;
-      img.loading = "lazy";
-      files.appendChild(img);
-    }
-  });
-
-  projectDetail.appendChild(files);
-
-  const back = document.createElement("button");
-  back.type = "button";
-  back.className = "project-back";
-  back.textContent = "← BACK TO PROJECTS";
-
-  back.addEventListener("click", function(){
-    projectDetail.style.display = "none";
-    archiveControls.style.display = "block";
-    window.scrollTo(0,0);
-  });
-
-  projectDetail.appendChild(back);
-  window.scrollTo(0,0);
+.work-item {
+  min-height: 67px;
+  padding: 15px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
 }
 
-/* PROFILE */
-function renderProfile(){
-  const count = document.getElementById("work-count");
+.work-item:hover .work-name { opacity: .6; }
 
-  archiveControls.style.display = "block";
-  yearSelector.style.display = "none";
-  workList.innerHTML = "";
-  profileExtra.innerHTML = "";
-
-  const profileWorks = categories.profile.works;
-
-  count.textContent = String(profileWorks.length).padStart(2,"0") + " ITEMS";
-
-  profileWorks.forEach(work => {
-    const item = document.createElement("div");
-    item.className = "work-item";
-
-    const name = document.createElement("span");
-    name.className = "work-name";
-    name.textContent = work.name;
-
-    const meta = document.createElement("span");
-    meta.className = "work-meta";
-    meta.textContent = work.type;
-
-    item.append(name,meta);
-    workList.appendChild(item);
-  });
-
-  profileExtra.innerHTML = `
-    <div class="profile-block">
-      <div class="profile-label">DESIGN PHILOSOPHY</div>
-      <p class="profile-text">
-        FORM / STRUCTURE / MATERIAL<br>
-        Exploring the relationship between
-        clothing, construction and identity.
-      </p>
-    </div>
-  `;
+.work-name {
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* SUBMISSION */
-document.getElementById("submit-button").addEventListener("click", function(){
-  window.location.href = SUBMISSION_URL;
-});
-
-/* RETURN HOME */
-function goHome(){
-  detail.style.display = "none";
-  home.style.display = "flex";
-  history.pushState(null, "", window.location.pathname);
-  window.scrollTo(0,0);
+.work-meta {
+  font: 10px var(--mono);
+  color: var(--sub);
+  text-align: right;
 }
 
-document.getElementById("back-home").addEventListener("click", goHome);
-
-/* BROWSER BACK / FORWARD */
-window.addEventListener("popstate", function(){
-  const key = location.hash.replace("#","");
-
-  if(categories[key]){
-    openCategoryWithoutHistory(key);
-  }else{
-    detail.style.display = "none";
-    home.style.display = "flex";
-    window.scrollTo(0,0);
-  }
-});
-
-async function openCategoryWithoutHistory(key){
-  if(!categories[key]) return;
-
-  currentCategory = key;
-
-  home.style.display = "none";
-  detail.style.display = "block";
-
-  document.getElementById("detail-number").textContent = categories[key].number;
-  document.getElementById("detail-title").textContent = categories[key].title;
-  document.getElementById("detail-description").textContent = categories[key].description;
-
-  projectDetail.style.display = "none";
-  archiveControls.style.display = "block";
-  profileExtra.innerHTML = "";
-
-  if(key === "profile"){
-    renderProfile();
-  }else{
-    yearSelector.style.display = "flex";
-    await loadData();
-    renderYears();
-    renderWorks();
-  }
-
-  window.scrollTo(0,0);
+.empty-message, .status-message {
+  padding: 35px 0;
+  color: var(--sub);
+  font: 11px var(--mono);
+  line-height: 2;
 }
 
-/* INITIAL PAGE */
-window.addEventListener("DOMContentLoaded", function(){
-  const key = location.hash.replace("#","");
+/* CONTACT — TECHNICAL DESIGN ARCHIVE */
 
-  if(categories[key]){
-    openCategoryWithoutHistory(key);
+#profile-extra {
+  display: none;
+  width: 100%;
+  margin-top: 0;
+}
+
+.profile-page {
+  width: 100%;
+  color: var(--fg);
+}
+
+.profile-heading {
+  position: relative;
+  padding: 40px 0 32px;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+  overflow: hidden;
+}
+
+.profile-heading-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--sub);
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+}
+
+.profile-about {
+  font-family: var(--display);
+  font-size: clamp(68px, 14vw, 155px);
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: .92;
+  text-transform: uppercase;
+  margin: 45px 0 24px;
+}
+
+.profile-about span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+
+.profile-heading-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+
+.profile-heading-bottom p {
+  font-size: 12px;
+  line-height: 2;
+  letter-spacing: -.02em;
+}
+
+.profile-heading-bottom .profile-jp {
+  color: var(--sub);
+  font: 9px var(--mono);
+  text-align: right;
+}
+
+/* IDENTITY & SECTIONS */
+
+.profile-identity,
+.profile-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  border-bottom: 1px solid var(--fg);
+}
+
+.profile-identity-label,
+.profile-section-label {
+  padding: 28px 15px 28px 0;
+  border-right: 1px solid var(--line);
+}
+
+.profile-identity-label,
+.profile-section-index {
+  color: var(--accent);
+  font: 600 10px var(--mono);
+  letter-spacing: .08em;
+}
+
+.profile-section-index {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.profile-section-title {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.profile-identity-content,
+.profile-section-content {
+  padding: 28px 0 28px 25px;
+  min-width: 0;
+}
+
+.profile-brand {
+  font-family: var(--display);
+  font-size: clamp(28px, 5.5vw, 48px);
+  font-weight: 400;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+
+.profile-korean {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* CONTACT INFORMATION */
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-row:first-child { padding-top: 0; }
+.contact-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.contact-label {
+  color: var(--sub);
+  font: 9px var(--mono);
+  letter-spacing: .04em;
+}
+
+.contact-value {
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.contact-value a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+  height: 55px;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font: 9px var(--mono);
+  position: relative;
+  z-index: 2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .profile-identity,
+  .profile-section {
+    grid-template-columns: 1fr;
   }
-});
-</script>
+  .profile-identity-label,
+  .profile-section-label {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .profile-identity-content,
+  .profile-section-content {
+    padding: 20px 0;
+  }
+  .contact-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+</style>
+</head>
+<body>
 
-</body>
-</html>
+<header>
+  <div class="logo" onclick="goHome()">IN-KIM-OUT</div>
+  <div class="owner">DESIGN ARCHIVE SYSTEM</div>
+</header>
+
+<!-- HOME VIEW -->
+
