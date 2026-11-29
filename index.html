@@ -50,7 +50,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -107,41 +107,36 @@ header {
 
 #home,
 #detail {
-  transition:
-    opacity .35s ease,
-    transform .4s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .2s ease;
 }
 
 #home {
   opacity: 1;
-  transform: translateY(0);
 }
 
 #home.page-exit {
   opacity: 0;
-  transform: translateY(-12px);
   pointer-events: none;
 }
 
 #detail {
   opacity: 0;
-  transform: translateY(16px);
+  pointer-events: none;
 }
 
 #detail.page-enter {
   opacity: 1;
-  transform: translateY(0);
+  pointer-events: auto;
 }
 
 #detail.page-exit {
   opacity: 0;
-  transform: translateY(-10px);
   pointer-events: none;
 }
 
 #home.page-enter {
   opacity: 1;
-  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* PROJECT TRANSITION */
@@ -150,23 +145,16 @@ header {
   display: none;
   margin-top: 20px;
   opacity: 0;
-  transform: translateY(12px);
 }
 
 #project-detail.project-enter {
   opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity .35s ease,
-    transform .4s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .2s ease;
 }
 
 #project-detail.project-exit {
   opacity: 0;
-  transform: translateY(-8px);
-  transition:
-    opacity .25s ease,
-    transform .25s ease;
+  transition: opacity .15s ease;
 }
 
 /* HOME */
@@ -195,7 +183,7 @@ header {
   border-bottom: 1px solid var(--line);
   text-align: left;
   cursor: pointer;
-  transition: padding .25s, background .25s;
+  transition: padding .2s ease, background .2s ease;
 }
 
 .category:hover {
@@ -630,7 +618,7 @@ header {
   color: var(--fg);
   cursor: pointer;
   font: 11px var(--mono);
-  transition: .2s;
+  transition: color .2s, border-color .2s;
 }
 
 .submit-button:hover {
@@ -848,7 +836,10 @@ footer {
 @media(prefers-reduced-motion: reduce) {
   #home,
   #detail,
-  #project-detail {
+  #project-detail,
+  .category,
+  .submit-button,
+  .contact-value a {
     transition: none !important;
   }
 }
@@ -1027,9 +1018,14 @@ const years = ["~2023", "2024", "2025", "2026", "2027"];
 
 let currentCategory = null;
 let currentYear = "2026";
+
 let archiveData = { entries: [] };
+let archiveDataLoaded = false;
+let archiveLoadPromise = null;
 
 let transitionTimer = null;
+let projectTransitionTimer = null;
+let navigationToken = 0;
 
 
 /* ELEMENTS */
@@ -1053,9 +1049,11 @@ function animateIn(element, className) {
 
   element.classList.remove(className);
 
-  void element.offsetWidth;
+  requestAnimationFrame(() => {
 
-  element.classList.add(className);
+    element.classList.add(className);
+
+  });
 
 }
 
@@ -1065,6 +1063,21 @@ function clearTransitionTimer() {
     clearTimeout(transitionTimer);
     transitionTimer = null;
   }
+
+}
+
+function clearProjectTimer() {
+
+  if (projectTransitionTimer) {
+    clearTimeout(projectTransitionTimer);
+    projectTransitionTimer = null;
+  }
+
+}
+
+function scrollToTop() {
+
+  window.scrollTo(0, 0);
 
 }
 
@@ -1084,56 +1097,77 @@ document.getElementById("category-list").addEventListener("click", function(even
 });
 
 
-/* LOAD ARCHIVE DATA */
+/* LOAD ARCHIVE DATA - CACHE */
 
 async function loadData() {
+
+  if (archiveDataLoaded) {
+    return true;
+  }
+
+  if (archiveLoadPromise) {
+    return archiveLoadPromise;
+  }
 
   workList.innerHTML =
     '<div class="status-message">LOADING ARCHIVE...</div>';
 
-  try {
+  archiveLoadPromise = (async () => {
 
-    const response = await fetch(DATA_URL + "?t=" + Date.now());
+    try {
 
-    if (!response.ok) {
-      throw new Error("DATA NOT FOUND");
+      const response = await fetch(DATA_URL);
+
+      if (!response.ok) {
+        throw new Error("DATA NOT FOUND");
+      }
+
+      const data = await response.json();
+
+      archiveData = data;
+
+      if (!Array.isArray(archiveData.entries)) {
+        archiveData.entries = [];
+      }
+
+      archiveDataLoaded = true;
+
+      return true;
+
+    } catch (error) {
+
+      archiveData = { entries: [] };
+
+      workList.innerHTML = `
+        <div class="status-message">
+          UNABLE TO LOAD ARCHIVE.<br>
+          PLEASE CHECK GITHUB REPOSITORY SETTINGS.
+        </div>
+      `;
+
+      archiveLoadPromise = null;
+
+      return false;
+
     }
 
-    const data = await response.json();
+  })();
 
-    archiveData = data;
-
-    if (!Array.isArray(archiveData.entries)) {
-      archiveData.entries = [];
-    }
-
-    return true;
-
-  } catch (error) {
-
-    archiveData = { entries: [] };
-
-    workList.innerHTML = `
-      <div class="status-message">
-        UNABLE TO LOAD ARCHIVE.<br>
-        PLEASE CHECK GITHUB REPOSITORY SETTINGS.
-      </div>
-    `;
-
-    return false;
-
-  }
+  return archiveLoadPromise;
 
 }
 
 
 /* OPEN CATEGORY */
 
-async function openCategory(key, updateHistory = true) {
+function openCategory(key, updateHistory = true) {
 
   if (!categories[key]) return;
 
   clearTransitionTimer();
+  clearProjectTimer();
+
+  const token = ++navigationToken;
 
   currentCategory = key;
 
@@ -1141,6 +1175,8 @@ async function openCategory(key, updateHistory = true) {
 
   detail.style.display = "block";
   detail.classList.remove("page-exit");
+
+  detail.classList.remove("page-enter");
 
   detail.classList.toggle("contact-mode", key === "contact");
 
@@ -1179,12 +1215,15 @@ async function openCategory(key, updateHistory = true) {
       history.pushState(null, "", "#" + key);
     }
 
-    loadData().then(() => {
+    loadData().then(success => {
 
+      if (token !== navigationToken) return;
       if (currentCategory !== key) return;
 
-      renderYears();
-      renderWorks();
+      if (success) {
+        renderYears();
+        renderWorks();
+      }
 
     });
 
@@ -1195,19 +1234,25 @@ async function openCategory(key, updateHistory = true) {
   }
 
   requestAnimationFrame(() => {
-    animateIn(detail, "page-enter");
+
+    if (token !== navigationToken) return;
+
+    detail.classList.add("page-enter");
+
   });
 
   transitionTimer = setTimeout(() => {
+
+    if (token !== navigationToken) return;
 
     home.style.display = "none";
     home.classList.remove("page-exit");
 
     transitionTimer = null;
 
-  }, 350);
+  }, 200);
 
-  window.scrollTo(0, 0);
+  scrollToTop();
 
 }
 
@@ -1283,6 +1328,8 @@ function renderWorks() {
 
   }
 
+  const fragment = document.createDocumentFragment();
+
   entries.forEach(entry => {
 
     const item = document.createElement("div");
@@ -1302,9 +1349,11 @@ function renderWorks() {
 
     item.addEventListener("click", () => openProject(entry));
 
-    workList.appendChild(item);
+    fragment.appendChild(item);
 
   });
+
+  workList.appendChild(fragment);
 
 }
 
@@ -1313,10 +1362,12 @@ function renderWorks() {
 
 function openProject(entry) {
 
+  clearProjectTimer();
+
   archiveControls.style.display = "none";
 
   projectDetail.style.display = "block";
-  projectDetail.classList.remove("project-exit");
+  projectDetail.classList.remove("project-exit", "project-enter");
 
   projectDetail.innerHTML = "";
 
@@ -1392,6 +1443,7 @@ function openProject(entry) {
       img.src = url;
       img.alt = name;
       img.loading = "lazy";
+      img.decoding = "async";
 
       files.appendChild(img);
 
@@ -1409,29 +1461,35 @@ function openProject(entry) {
 
   back.addEventListener("click", function() {
 
+    clearProjectTimer();
+
     projectDetail.classList.remove("project-enter");
     projectDetail.classList.add("project-exit");
 
-    setTimeout(() => {
+    projectTransitionTimer = setTimeout(() => {
 
       projectDetail.style.display = "none";
       projectDetail.classList.remove("project-exit");
 
       archiveControls.style.display = "block";
 
-      window.scrollTo(0, 0);
+      projectTransitionTimer = null;
 
-    }, 250);
+      scrollToTop();
+
+    }, 150);
 
   });
 
   projectDetail.appendChild(back);
 
   requestAnimationFrame(() => {
-    animateIn(projectDetail, "project-enter");
+
+    projectDetail.classList.add("project-enter");
+
   });
 
-  window.scrollTo(0, 0);
+  scrollToTop();
 
 }
 
@@ -1633,11 +1691,22 @@ document.getElementById("submit-button").addEventListener("click", function() {
 function goHome(updateHistory = true) {
 
   clearTransitionTimer();
+  clearProjectTimer();
+
+  const token = ++navigationToken;
 
   detail.classList.remove("page-enter");
   detail.classList.add("page-exit");
 
-  setTimeout(() => {
+  if (updateHistory) {
+    history.pushState(null, "", window.location.pathname);
+  }
+
+  scrollToTop();
+
+  transitionTimer = setTimeout(() => {
+
+    if (token !== navigationToken) return;
 
     detail.style.display = "none";
 
@@ -1645,18 +1714,19 @@ function goHome(updateHistory = true) {
     detail.classList.remove("contact-mode");
 
     home.style.display = "flex";
+    home.classList.remove("page-exit");
 
     requestAnimationFrame(() => {
-      animateIn(home, "page-enter");
+
+      if (token !== navigationToken) return;
+
+      home.classList.add("page-enter");
+
     });
 
-  }, 350);
+    transitionTimer = null;
 
-  if (updateHistory) {
-    history.pushState(null, "", window.location.pathname);
-  }
-
-  window.scrollTo(0, 0);
+  }, 200);
 
 }
 
