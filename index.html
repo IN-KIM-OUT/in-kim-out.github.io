@@ -88,6 +88,22 @@ header {
   white-space: nowrap;
 }
 
+/* LOGO HOME BUTTON */
+
+.logo-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: opacity .2s ease;
+}
+
+.logo-button:hover {
+  opacity: .6;
+}
+
 .owner {
   font: 10px var(--mono);
   color: var(--sub);
@@ -688,13 +704,42 @@ header {
 /* PROJECT DETAIL */
 
 .project-content {
-  padding: 25px 0;
-  border-top: 1px solid var(--dim);
+  width: 100%;
+  padding: clamp(20px, 3vw, 35px);
+  margin-top: 0;
+  background: #242422;
+  border: 1px solid #494944;
+  color: #D2D2CC;
   font-size: 13px;
   line-height: 2.2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* PROJECT REPRESENTATIVE IMAGE FRAME */
+
+.project-image-frame {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 0 30px;
+  padding: clamp(10px, 2vw, 22px);
+  background: #101010;
+  border: 1px solid #494944;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* ADDITIONAL ATTACHMENTS */
 
 .project-files {
   display: flex;
@@ -714,13 +759,8 @@ header {
   border-color: var(--fg);
 }
 
-.project-image {
-  width: 100%;
-  max-width: 900px;
-  max-height: 85vh;
-  object-fit: contain;
-  margin-top: 20px;
-  display: block;
+.project-files .project-image-frame {
+  margin: 10px 0;
 }
 
 .project-back {
@@ -853,7 +893,6 @@ footer {
     padding: 12px;
   }
 
-  /* 모바일에서도 이미지 비율에 맞춰 자동 조정 */
   .work-thumb {
     height: auto;
     min-height: 0;
@@ -878,6 +917,20 @@ footer {
   .work-name { font-size: 16px; }
 
   .work-meta { font-size: 9px; }
+
+  .project-image-frame {
+    padding: 8px;
+    margin-bottom: 22px;
+  }
+
+  .project-image {
+    max-height: 68svh;
+  }
+
+  .project-content {
+    padding: 20px;
+    font-size: 12px;
+  }
 
   footer { font-size: 8px; }
 }
@@ -912,6 +965,10 @@ footer {
   .work-no-image {
     min-height: 200px;
   }
+
+  .project-content {
+    padding: 16px;
+  }
 }
 
 /* REDUCED MOTION */
@@ -924,7 +981,8 @@ footer {
   .submit-button,
   .contact-value a,
   .work-thumb img,
-  .work-card {
+  .work-card,
+  .logo-button {
     transition: none !important;
   }
 }
@@ -934,7 +992,9 @@ footer {
 <body>
 
 <header>
-  <div class="logo">MINSEONGKIM ARCHIVE</div>
+  <button type="button" class="logo logo-button" id="logo-home">
+    MINSEONGKIM ARCHIVE
+  </button>
   <div class="owner">KIM MINSEONG</div>
 </header>
 
@@ -1635,21 +1695,16 @@ function openProject(entry) {
   title.style.margin = "25px 0";
   title.textContent = entry.title || "UNTITLED";
 
-  const content = document.createElement("div");
-  content.className = "project-content";
+  projectDetail.append(heading, title);
 
-  const description =
-    getDescriptionText(entry.description || entry.text || "");
-
-  content.textContent = description || "NO DESCRIPTION.";
-
-  projectDetail.append(heading, title, content);
-
-  /* REPRESENTATIVE IMAGE */
+  /* REPRESENTATIVE IMAGE - FIXED BELOW TITLE */
 
   const representativeImage = getRepresentativeImage(entry);
 
   if (representativeImage) {
+
+    const imageFrame = document.createElement("div");
+    imageFrame.className = "project-image-frame";
 
     const image = document.createElement("img");
 
@@ -1659,9 +1714,26 @@ function openProject(entry) {
     image.loading = "lazy";
     image.decoding = "async";
 
-    projectDetail.appendChild(image);
+    image.onerror = function() {
+      imageFrame.style.display = "none";
+    };
+
+    imageFrame.appendChild(image);
+    projectDetail.appendChild(imageFrame);
 
   }
+
+  /* DESCRIPTION BOX */
+
+  const content = document.createElement("div");
+  content.className = "project-content";
+
+  const description =
+    getDescriptionText(entry.description || entry.text || "");
+
+  content.textContent = description || "NO DESCRIPTION.";
+
+  projectDetail.appendChild(content);
 
   /* ADDITIONAL ATTACHMENTS */
 
@@ -1720,6 +1792,9 @@ function openProject(entry) {
       url.includes("user-images.githubusercontent.com/")
     ) {
 
+      const imageFrame = document.createElement("div");
+      imageFrame.className = "project-image-frame";
+
       const img = document.createElement("img");
 
       img.className = "project-image";
@@ -1728,7 +1803,12 @@ function openProject(entry) {
       img.loading = "lazy";
       img.decoding = "async";
 
-      files.appendChild(img);
+      img.onerror = function() {
+        imageFrame.style.display = "none";
+      };
+
+      imageFrame.appendChild(img);
+      files.appendChild(imageFrame);
 
     }
 
@@ -2002,6 +2082,13 @@ function goHome(updateHistory = true) {
 }
 
 document.getElementById("back-home").addEventListener("click", function() {
+  goHome();
+});
+
+
+/* LOGO - RETURN TO MAIN MENU */
+
+document.getElementById("logo-home").addEventListener("click", function() {
   goHome();
 });
 
