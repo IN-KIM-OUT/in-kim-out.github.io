@@ -47,13 +47,53 @@ jobs:
             const year = field('Year');
             const title = field('Title');
             const description = field('Description');
-            const representativeImage = extractUrls(field('Representative Image'))[0] || '';
+
+            const representativeImage =
+              extractUrls(field('Representative Image'))[0] || '';
+
             const attachments = extractUrls(field('Attachments'));
+
+            // 액자에 표시할 날짜
+            const rawDisplayDate = field('Display Date');
+
+            let displayDate = '';
+
+            if (rawDisplayDate) {
+              const dateMatch = rawDisplayDate.match(
+                /^(\d{4})-(\d{2})-(\d{2})$/
+              );
+
+              if (!dateMatch) {
+                core.setFailed(
+                  'Display Date는 YYYY-MM-DD 형식으로 입력해 주세요.'
+                );
+                return;
+              }
+
+              const [, y, m, d] = dateMatch;
+              const parsedDate = new Date(
+                Date.UTC(Number(y), Number(m) - 1, Number(d))
+              );
+
+              if (
+                parsedDate.getUTCFullYear() !== Number(y) ||
+                parsedDate.getUTCMonth() !== Number(m) - 1 ||
+                parsedDate.getUTCDate() !== Number(d)
+              ) {
+                core.setFailed('Display Date에 올바른 날짜를 입력해 주세요.');
+                return;
+              }
+
+              displayDate = `${y}.${m}.${d}`;
+            }
 
             const allowedCategories = [
               'ARCHIVE', 'TECHNICAL', 'MATERIAL', 'RESEARCH', 'PROFILE'
             ];
-            const allowedYears = ['~2023', '2024', '2025', '2026', '2027'];
+
+            const allowedYears = [
+              '~2023', '2024', '2025', '2026', '2027'
+            ];
 
             if (!allowedCategories.includes(category)) {
               core.setFailed('Category 값이 올바르지 않습니다.');
@@ -71,11 +111,14 @@ jobs:
             }
 
             if (!representativeImage) {
-              core.setFailed('Representative Image에 사진을 첨부해 주세요.');
+              core.setFailed(
+                'Representative Image에 사진을 첨부해 주세요.'
+              );
               return;
             }
 
             const path = 'data/archive.json';
+
             let data = { entries: [] };
             let sha;
 
@@ -86,17 +129,25 @@ jobs:
               });
 
               sha = existing.data.sha;
+
               data = JSON.parse(
-                Buffer.from(existing.data.content, 'base64').toString('utf8')
+                Buffer.from(
+                  existing.data.content,
+                  'base64'
+                ).toString('utf8')
               );
+
             } catch (error) {
               if (error.status !== 404) throw error;
             }
 
-            if (!Array.isArray(data.entries)) data.entries = [];
+            if (!Array.isArray(data.entries)) {
+              data.entries = [];
+            }
 
             const count = data.entries.filter(entry =>
-              entry.category === category && entry.year === year
+              entry.category === category &&
+              entry.year === year
             ).length;
 
             const number = String(count + 1).padStart(3, '0');
@@ -110,6 +161,12 @@ jobs:
               description,
               thumbnail: representativeImage,
               attachments,
+
+              // 사용자가 입력한 액자 표시 날짜
+              // 입력하지 않으면 빈 문자열
+              displayDate,
+
+              // 실제 GitHub 등록 날짜는 별도로 보존
               createdAt: new Date().toISOString()
             };
 
