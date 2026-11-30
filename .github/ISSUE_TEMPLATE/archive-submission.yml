@@ -46,16 +46,25 @@ body:
     id: description
     attributes:
       label: Description
-      description: 자료에 대한 설명을 입력해 주세요.
-      placeholder: 작업 의도, 제작 과정, 참고 사항 등을 적어 주세요.
+      description: 작업 의도, 제작 과정, 참고 사항 등을 적어 주세요.
+      placeholder: 작업에 대한 설명을 입력해 주세요.
     validations:
       required: false
+
+  - type: textarea
+    id: representative_image
+    attributes:
+      label: Representative Image
+      description: 게시물 목록에 표시할 대표 사진을 첨부해 주세요.
+      placeholder: 대표 사진을 이곳에 끌어다 놓거나 붙여넣어 주세요.
+    validations:
+      required: true
 
   - type: textarea
     id: attachments
     attributes:
       label: Attachments
-      description: 이미지나 파일을 첨부하거나 링크를 입력해 주세요.
-      placeholder: 파일을 이 칸에 끌어다 놓거나 링크를 붙여넣어 주세요.
+      description: 추가로 보여줄 사진이나 파일을 첨부해 주세요.
+      placeholder: 추가 사진이나 파일을 이곳에 첨부해 주세요.
     validations:
       required: false
