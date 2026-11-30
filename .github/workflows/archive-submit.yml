@@ -34,11 +34,21 @@ jobs:
               return match ? match[1].trim() : '';
             }
 
+            function extractUrls(value) {
+              return [...value.matchAll(/https?:\/\/[^\s)]+/g)]
+                .map(match => match[0].replace(/[.,]+$/, ''))
+                .filter(url =>
+                  url.includes('github.com/user-attachments/assets/') ||
+                  url.includes('user-images.githubusercontent.com/')
+                );
+            }
+
             const category = field('Category');
             const year = field('Year');
             const title = field('Title');
             const description = field('Description');
-            const attachmentText = field('Attachments');
+            const representativeImage = extractUrls(field('Representative Image'))[0] || '';
+            const attachments = extractUrls(field('Attachments'));
 
             const allowedCategories = [
               'ARCHIVE', 'TECHNICAL', 'MATERIAL', 'RESEARCH', 'PROFILE'
@@ -60,9 +70,10 @@ jobs:
               return;
             }
 
-            const urls = [
-              ...attachmentText.matchAll(/https?:\/\/[^\s)]+/g)
-            ].map(match => match[0].replace(/[.,]+$/, ''));
+            if (!representativeImage) {
+              core.setFailed('Representative Image에 사진을 첨부해 주세요.');
+              return;
+            }
 
             const path = 'data/archive.json';
             let data = { entries: [] };
@@ -97,7 +108,8 @@ jobs:
               number,
               title,
               description,
-              attachments: urls,
+              thumbnail: representativeImage,
+              attachments,
               createdAt: new Date().toISOString()
             };
 
