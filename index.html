@@ -342,11 +342,9 @@ header {
   width: 100%;
   min-width: 0;
   cursor: pointer;
-
   background: #101010;
   border: 1px solid #494944;
   padding: clamp(12px, 2.2vw, 25px);
-
   transition:
     border-color .25s ease,
     background .25s ease;
@@ -364,11 +362,9 @@ header {
   min-height: 300px;
   overflow: hidden;
   background: #191919;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: clamp(8px, 1.5vw, 18px);
 }
 
@@ -401,7 +397,6 @@ header {
   margin-top: 20px;
   padding: 18px 2px 4px;
   border-top: 1px solid #494944;
-
   display: flex;
   flex-direction: column;
   gap: 13px;
@@ -423,7 +418,6 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-
   color: var(--sub);
   font: 10px var(--mono);
   letter-spacing: .04em;
@@ -1110,7 +1104,7 @@ function isSafeImageUrl(url) {
 
     return (
       parsed.protocol === "https:" ||
-      parsed.protocol === "http:"
+      parsed.protocol === "http"
     );
 
   } catch (error) {
@@ -1199,6 +1193,30 @@ function getDescriptionText(description) {
 
 function formatEntryDate(entry) {
 
+  // 사용자가 직접 지정한 날짜가 있으면 우선 표시
+  if (entry.displayDate) {
+
+    // 2024-08-15 형식을 2024.08.15 형식으로 변환
+    const normalizedDate = String(entry.displayDate).trim();
+
+    const dateMatch = normalizedDate.match(
+      /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/
+    );
+
+    if (dateMatch) {
+
+      const year = dateMatch[1];
+      const month = String(dateMatch[2]).padStart(2, "0");
+      const day = String(dateMatch[3]).padStart(2, "0");
+
+      return `${year}.${month}.${day}`;
+
+    }
+
+    return normalizedDate;
+  }
+
+  // 직접 지정한 날짜가 없으면 실제 등록일 표시
   if (entry.createdAt) {
 
     const date = new Date(entry.createdAt);
@@ -1215,7 +1233,8 @@ function formatEntryDate(entry) {
 
   }
 
-  return entry.year || "DATE UNAVAILABLE";
+  // 등록일도 없으면 연도 숫자만 표시
+  return entry.year || "";
 
 }
 
@@ -1546,7 +1565,9 @@ function renderWorks() {
 
     const date = document.createElement("span");
     date.className = "work-date";
-    date.textContent = "DATE · " + formatEntryDate(entry);
+
+    // DATE 문구 없이 날짜 숫자만 표시
+    date.textContent = formatEntryDate(entry);
 
     const number = document.createElement("span");
     number.className = "work-number";
