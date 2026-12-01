@@ -2571,11 +2571,13 @@ window.addEventListener("DOMContentLoaded", function() {
   }
 
 
-  /* 관리자 버튼 */
 
+/* 관리자 버튼 */
 
+const headerActions = document.createElement("div");
+headerActions.className = "admin-header-actions";
 
-document.querySelector("footer").prepend(headerActions);
+detail.appendChild(headerActions);
 
 
   /* CONTACT 화면에서만 관리자 버튼 표시 */
