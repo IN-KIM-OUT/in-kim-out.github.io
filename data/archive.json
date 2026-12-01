@@ -91,6 +91,54 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134522832-5EXBN43F-IMG_0237.jpg"
+    },
+    {
+      "category": "archive",
+      "year": "~2023",
+      "number": "06",
+      "title": "포토샵 연습",
+      "displayDate": "2022.08.21",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "BFD792C7-B4CD-4073-8228-C9C094F7A15F.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134705425-pe6XQZKF-BFD792C7-B4CD-4073-8228-C9C094F7A15F.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796134705425-pe6XQZKF-BFD792C7-B4CD-4073-8228-C9C094F7A15F.jpg"
+        },
+        {
+          "name": "IMG_0273.png",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134708660-ElxBYiXN-IMG_0273.png",
+          "type": "image/png",
+          "path": "uploads/1796134708660-ElxBYiXN-IMG_0273.png"
+        },
+        {
+          "name": "21D602EA-3379-4CE4-882F-3244A4E0617C.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134710579-iD_L81pj-21D602EA-3379-4CE4-882F-3244A4E0617C.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796134710579-iD_L81pj-21D602EA-3379-4CE4-882F-3244A4E0617C.jpg"
+        },
+        {
+          "name": "IMG_0281.png",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134712845-uTibS9jL-IMG_0281.png",
+          "type": "image/png",
+          "path": "uploads/1796134712845-uTibS9jL-IMG_0281.png"
+        },
+        {
+          "name": "B7D635FA-48FB-48CB-AD63-17CB60DBEB55.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134716140-uCQrYWI4-B7D635FA-48FB-48CB-AD63-17CB60DBEB55.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796134716140-uCQrYWI4-B7D635FA-48FB-48CB-AD63-17CB60DBEB55.jpg"
+        },
+        {
+          "name": "74D36749-D036-4853-88E4-F17AE88CCA2C.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134721163-yJVGmx67-74D36749-D036-4853-88E4-F17AE88CCA2C.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796134721163-yJVGmx67-74D36749-D036-4853-88E4-F17AE88CCA2C.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134705425-pe6XQZKF-BFD792C7-B4CD-4073-8228-C9C094F7A15F.jpg"
     }
   ]
 }
