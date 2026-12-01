@@ -2026,13 +2026,13 @@ function getCategoryEntries(category = currentCategory, year = currentYear) {
       String(item.category || "").toLowerCase() === category &&
       String(item.year) === String(year)
     )
-    .sort((a, b) =>
-      String(a.number || "").localeCompare(
-        String(b.number || ""),
-        undefined,
-        { numeric: true }
-      )
-    );
+ .sort((a, b) =>
+  String(b.number || "").localeCompare(
+    String(a.number || ""),
+    undefined,
+    { numeric: true }
+  )
+);
 
 }
 
