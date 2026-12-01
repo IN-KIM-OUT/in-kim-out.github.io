@@ -16,7 +16,7 @@
         }
       ],
       "createdAt": "2026-11-29T16:08:18.076Z",
-      "displayDate": "2022.04.10",
+      "displayDate": "2022.04.14",
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796122223996-uCjhUIdJ-IMG_1370.jpg",
       "videoUrl": ""
     },
@@ -55,6 +55,24 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796133058744-i72t7v36-IMG_2279.png"
+    },
+    {
+      "category": "archive",
+      "year": "~2023",
+      "number": "04",
+      "title": "Green&Orange",
+      "displayDate": "2022.04.14",
+      "description": "",
+      "videoUrl": "https://youtube.com/shorts/pIrJFkjjxNU?si=a47P6p1LGbDiDSn2",
+      "attachments": [
+        {
+          "name": "IMG_2281.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796133981073-m_EMyweG-IMG_2281.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796133981073-m_EMyweG-IMG_2281.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796133981073-m_EMyweG-IMG_2281.jpg"
     }
   ]
 }
