@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -797,47 +796,6 @@ header {
 
 .profile-bottom { display: none; }
 
-/* SUBMISSION */
-
-.submit-area {
-  margin-top: 55px;
-  padding-top: 20px;
-  border-top: 1px solid var(--dim);
-}
-
-.submit-label {
-  font: 10px var(--mono);
-  color: var(--sub);
-  margin-bottom: 15px;
-}
-
-.submit-button {
-  width: 100%;
-  padding: 18px 2px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--fg);
-  color: var(--fg);
-  cursor: pointer;
-  font: 11px var(--mono);
-  transition: color .2s, border-color .2s;
-}
-
-.submit-button:hover {
-  color: var(--orange);
-  border-color: var(--orange);
-}
-
-.submit-note {
-  font-size: 10px;
-  color: var(--sub);
-  line-height: 1.9;
-  margin-top: 12px;
-}
-
 /* PROJECT DETAIL */
 
 .project-content {
@@ -1144,10 +1102,10 @@ footer {
     font-size: 11px;
   }
 
-#detail.contact-mode {
-  padding-top: 20px;
-  padding-bottom: 0;
-}
+  #detail.contact-mode {
+    padding-top: 20px;
+    padding-bottom: 0;
+  }
 
   #detail.contact-mode .detail-top {
     margin-bottom: 18px;
@@ -1243,8 +1201,6 @@ footer {
   footer { font-size: 8px; }
 
   .admin-header-actions {
-    right: 14px;
-    bottom: 14px;
     gap: 5px;
   }
 
@@ -1311,7 +1267,6 @@ footer {
   #detail,
   #project-detail,
   .category,
-  .submit-button,
   .contact-value a,
   .work-thumb img,
   .work-card,
@@ -1411,22 +1366,6 @@ footer {
 
   <div id="profile-extra"></div>
 
-  <div class="submit-area" id="submit-area">
-
-    <div class="submit-label">CONTRIBUTE / SUBMISSION</div>
-
-    <button type="button" class="submit-button" id="submit-button">
-      <span>SUBMIT YOUR WORK</span>
-      <span>↗</span>
-    </button>
-
-    <p class="submit-note">
-      SUBMISSIONS REQUIRE A GITHUB ACCOUNT.<br>
-      ALL SUBMISSIONS ARE REVIEWED AUTOMATICALLY.
-    </p>
-
-  </div>
-
 </main>
 
 <footer>
@@ -1444,9 +1383,6 @@ const GITHUB_BRANCH = "main";
 
 const DATA_URL =
   `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/data/archive.json`;
-
-const SUBMISSION_URL =
-  `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/issues/new?template=archive-submission.yml`;
 
 
 /* CATEGORY DATA */
@@ -1511,7 +1447,6 @@ const archiveControls = document.getElementById("archive-controls");
 const projectDetail = document.getElementById("project-detail");
 
 const profileExtra = document.getElementById("profile-extra");
-const submitArea = document.getElementById("submit-area");
 
 
 /* SAFE IMAGE URL */
@@ -1535,6 +1470,34 @@ function isSafeImageUrl(url) {
 }
 
 
+/* DESCRIPTION CACHE */
+
+const descriptionCache = new Map();
+const imageCache = new Map();
+
+function getDescriptionText(description) {
+
+  if (!description) return "";
+
+  if (typeof description !== "string") {
+    return String(description);
+  }
+
+  if (descriptionCache.has(description)) {
+    return descriptionCache.get(description);
+  }
+
+  const parser = new DOMParser();
+  const parsed = parser.parseFromString(description, "text/html");
+  const result = parsed.body.textContent.trim();
+
+  descriptionCache.set(description, result);
+
+  return result;
+
+}
+
+
 /* GET IMAGE URL FROM OLD DESCRIPTION */
 
 function getLegacyDescriptionImages(description) {
@@ -1543,12 +1506,20 @@ function getLegacyDescriptionImages(description) {
     return [];
   }
 
+  if (imageCache.has(description)) {
+    return imageCache.get(description);
+  }
+
   const parser = new DOMParser();
   const parsed = parser.parseFromString(description, "text/html");
 
-  return Array.from(parsed.querySelectorAll("img"))
+  const result = Array.from(parsed.querySelectorAll("img"))
     .map(img => img.getAttribute("src"))
     .filter(isSafeImageUrl);
+
+  imageCache.set(description, result);
+
+  return result;
 
 }
 
@@ -1557,12 +1528,15 @@ function getLegacyDescriptionImages(description) {
 
 function getRepresentativeImage(entry) {
 
+  if (!entry || typeof entry !== "object") return "";
+
   if (isSafeImageUrl(entry.thumbnail)) {
     return entry.thumbnail;
   }
 
-  const legacyImages =
-    getLegacyDescriptionImages(entry.description || entry.text || "");
+  const description = entry.description || entry.text || "";
+
+  const legacyImages = getLegacyDescriptionImages(description);
 
   if (legacyImages.length > 0) {
     return legacyImages[0];
@@ -1576,7 +1550,7 @@ function getRepresentativeImage(entry) {
 
   for (const file of attachments) {
 
-    const url = typeof file === "string" ? file : file.url;
+    const url = typeof file === "string" ? file : file?.url;
 
     if (
       isSafeImageUrl(url) &&
@@ -1588,24 +1562,6 @@ function getRepresentativeImage(entry) {
   }
 
   return "";
-
-}
-
-
-/* GET DESCRIPTION TEXT */
-
-function getDescriptionText(description) {
-
-  if (!description) return "";
-
-  if (typeof description !== "string") {
-    return String(description);
-  }
-
-  const parser = new DOMParser();
-  const parsed = parser.parseFromString(description, "text/html");
-
-  return parsed.body.textContent.trim();
 
 }
 
@@ -1737,8 +1693,6 @@ document.getElementById("category-list").addEventListener("click", function(even
   openCategory(button.dataset.category);
 
 });
-
-
 /* LOAD ARCHIVE DATA */
 
 async function loadData() {
@@ -1765,7 +1719,9 @@ async function loadData() {
 
       const data = await response.json();
 
-      archiveData = data;
+      archiveData = data && typeof data === "object"
+        ? data
+        : { entries: [] };
 
       if (!Array.isArray(archiveData.entries)) {
         archiveData.entries = [];
@@ -1840,15 +1796,12 @@ function openCategory(key, updateHistory = true) {
   if (key === "contact") {
 
     archiveControls.style.display = "none";
-    submitArea.style.display = "none";
 
     renderProfile();
 
   } else {
 
     archiveControls.style.display = "block";
-    submitArea.style.display = "block";
-
     yearSelector.style.display = "flex";
 
     if (updateHistory) {
@@ -1904,6 +1857,8 @@ function renderYears() {
   yearSelector.innerHTML = "";
   yearSelector.style.display = "flex";
 
+  const fragment = document.createDocumentFragment();
+
   years.forEach(year => {
 
     const button = document.createElement("button");
@@ -1917,6 +1872,8 @@ function renderYears() {
 
     button.addEventListener("click", function() {
 
+      if (currentYear === year) return;
+
       currentYear = year;
 
       renderYears();
@@ -1924,9 +1881,31 @@ function renderYears() {
 
     });
 
-    yearSelector.appendChild(button);
+    fragment.appendChild(button);
 
   });
+
+  yearSelector.appendChild(fragment);
+
+}
+
+
+/* FILTER AND SORT PROJECTS */
+
+function getCategoryEntries(category = currentCategory, year = currentYear) {
+
+  return archiveData.entries
+    .filter(item =>
+      String(item.category || "").toLowerCase() === category &&
+      String(item.year) === String(year)
+    )
+    .sort((a, b) =>
+      String(a.number || "").localeCompare(
+        String(b.number || ""),
+        undefined,
+        { numeric: true }
+      )
+    );
 
 }
 
@@ -1939,18 +1918,7 @@ function renderWorks() {
 
   workList.innerHTML = "";
 
-  const entries = archiveData.entries
-    .filter(item =>
-      String(item.category || "").toLowerCase() === currentCategory &&
-      item.year === currentYear
-    )
-    .sort((a, b) =>
-      String(a.number || "").localeCompare(
-        String(b.number || ""),
-        undefined,
-        { numeric: true }
-      )
-    );
+  const entries = getCategoryEntries();
 
   count.textContent =
     String(entries.length).padStart(2, "0") + " ITEMS";
@@ -1970,6 +1938,8 @@ function renderWorks() {
 
   const grid = document.createElement("div");
   grid.className = "work-grid";
+
+  const fragment = document.createDocumentFragment();
 
   entries.forEach(entry => {
 
@@ -2058,10 +2028,11 @@ function renderWorks() {
 
     card.addEventListener("click", () => openProject(entry));
 
-    grid.appendChild(card);
+    fragment.appendChild(card);
 
   });
 
+  grid.appendChild(fragment);
   workList.appendChild(grid);
 
 }
@@ -2440,13 +2411,6 @@ function renderProfile() {
 }
 
 
-/* SUBMISSION */
-
-document.getElementById("submit-button").addEventListener("click", function() {
-  window.location.href = SUBMISSION_URL;
-});
-
-
 /* RETURN HOME */
 
 function goHome(updateHistory = true) {
@@ -2574,13 +2538,12 @@ window.addEventListener("DOMContentLoaded", function() {
   }
 
 
+  /* 관리자 버튼 */
 
-/* 관리자 버튼 */
+  const headerActions = document.createElement("div");
+  headerActions.className = "admin-header-actions";
 
-const headerActions = document.createElement("div");
-headerActions.className = "admin-header-actions";
-
-detail.appendChild(headerActions);
+  detail.appendChild(headerActions);
 
 
   /* CONTACT 화면에서만 관리자 버튼 표시 */
@@ -2676,11 +2639,6 @@ detail.appendChild(headerActions);
 
   window.addEventListener("popstate", updateAdminButtonVisibility);
 
-  document.addEventListener(
-    "DOMContentLoaded",
-    updateAdminButtonVisibility
-  );
-
 
   /* API 요청 */
 
@@ -2746,17 +2704,11 @@ detail.appendChild(headerActions);
 
       renderAdminHeader();
 
-      if (typeof loadData === "function") {
+      await loadData();
 
-        await loadData();
-
-        if (currentCategory && currentCategory !== "contact") {
-
-          renderYears();
-          renderWorks();
-
-        }
-
+      if (currentCategory && currentCategory !== "contact") {
+        renderYears();
+        renderWorks();
       }
 
     } catch (error) {
@@ -3173,9 +3125,7 @@ detail.appendChild(headerActions);
         : [];
 
       if (!attachments.length && Array.isArray(original.files)) {
-
         attachments = [...original.files];
-
       }
 
       const selectedFiles = Array.from(
@@ -3237,9 +3187,7 @@ detail.appendChild(headerActions);
         const index = archiveData.entries.indexOf(editingEntry);
 
         if (index < 0) {
-
           throw new Error("수정할 게시물을 찾을 수 없습니다.");
-
         }
 
         updatedEntries = [...archiveData.entries];
@@ -3263,9 +3211,7 @@ detail.appendChild(headerActions);
         },
 
         body: JSON.stringify({
-
           entries: updatedEntries
-
         })
 
       });
@@ -3376,9 +3322,7 @@ detail.appendChild(headerActions);
         },
 
         body: JSON.stringify({
-
           entries: updatedEntries
-
         })
 
       });
@@ -3429,29 +3373,14 @@ detail.appendChild(headerActions);
     addButton.textContent = "+ NEW PROJECT";
 
     addButton.addEventListener("click", () => {
-
       openAdminEditor();
-
     });
 
     toolbar.append(label, addButton);
 
     workList.prepend(toolbar);
 
-    const entries = archiveData.entries
-
-      .filter(item =>
-        String(item.category || "").toLowerCase() === currentCategory &&
-        String(item.year) === String(currentYear)
-      )
-
-      .sort((a, b) =>
-        String(a.number || "").localeCompare(
-          String(b.number || ""),
-          undefined,
-          { numeric: true }
-        )
-      );
+    const entries = getCategoryEntries();
 
     const cards = workList.querySelectorAll(
       ".work-card:not(.skeleton-card)"
@@ -3499,7 +3428,7 @@ detail.appendChild(headerActions);
   };
 
 
-  /* 초기 관리자 확인 */
+  /* INITIAL ADMIN CHECK */
 
   checkAdmin();
 
