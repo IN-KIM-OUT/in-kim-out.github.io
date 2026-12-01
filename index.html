@@ -2361,5 +2361,887 @@ window.addEventListener("DOMContentLoaded", function() {
 
 </script>
 
+<script>
+/* =========================================
+   IN-KIM-OUT ADMIN SYSTEM
+   기존 사이트의 마지막 script 아래에 추가
+========================================= */
+
+(() => {
+  "use strict";
+
+  const ADMIN_WORKER =
+    "https://in-kim-out-admin.j29275123.workers.dev";
+
+  const TOKEN_KEY = "in_kim_out_admin_session";
+  const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
+
+  let adminToken = "";
+  let adminUser = null;
+  let editingEntry = null;
+  let adminReady = false;
+
+  /* 관리자 로그인 토큰 확인 */
+
+  const hashParams = new URLSearchParams(
+    window.location.hash.replace(/^#/, "")
+  );
+
+  const receivedToken = hashParams.get("admin_token");
+
+  if (receivedToken) {
+    sessionStorage.setItem(TOKEN_KEY, receivedToken);
+    adminToken = receivedToken;
+
+    history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search
+    );
+  } else {
+    adminToken = sessionStorage.getItem(TOKEN_KEY) || "";
+  }
+
+  /* 관리자 디자인 */
+
+  const adminStyle = document.createElement("style");
+
+  adminStyle.textContent = `
+    .admin-header-actions {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:8px;
+      flex-shrink:0;
+    }
+
+    .admin-button {
+      padding:9px 12px;
+      background:transparent;
+      border:1px solid #777773;
+      color:#F4F4F0;
+      font:10px 'IBM Plex Mono',monospace;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .admin-button:hover {
+      background:#F4F4F0;
+      color:#191919;
+      border-color:#F4F4F0;
+    }
+
+    .admin-button.primary {
+      background:#D88B56;
+      border-color:#D88B56;
+      color:#191919;
+    }
+
+    .admin-button.danger {
+      border-color:#a65b5b;
+      color:#e49b9b;
+    }
+
+    .admin-label {
+      color:#D88B56;
+      font:9px 'IBM Plex Mono',monospace;
+      letter-spacing:.08em;
+    }
+
+    .admin-toolbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:18px 0;
+      border-bottom:1px solid #494944;
+    }
+
+    .admin-card-actions {
+      display:flex;
+      gap:8px;
+      margin-top:15px;
+      padding-top:14px;
+      border-top:1px solid #494944;
+    }
+
+    .admin-card-actions button {
+      flex:1;
+      padding:11px;
+      background:transparent;
+      border:1px solid #494944;
+      color:#F4F4F0;
+      font:10px 'IBM Plex Mono',monospace;
+      cursor:pointer;
+    }
+
+    .admin-card-actions button:hover {
+      border-color:#D88B56;
+      color:#D88B56;
+    }
+
+    .admin-modal-backdrop {
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(0,0,0,.78);
+      overflow-y:auto;
+    }
+
+    .admin-modal-backdrop.open {
+      display:flex;
+    }
+
+    .admin-modal {
+      width:100%;
+      max-width:620px;
+      max-height:90vh;
+      overflow-y:auto;
+      padding:25px;
+      background:#191919;
+      border:1px solid #777773;
+      color:#F4F4F0;
+    }
+
+    .admin-modal-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding-bottom:20px;
+      margin-bottom:22px;
+      border-bottom:1px solid #777773;
+    }
+
+    .admin-modal-heading h2 {
+      font:20px 'Manrope',sans-serif;
+    }
+
+    .admin-form-group {
+      margin-bottom:18px;
+    }
+
+    .admin-form-group label {
+      display:block;
+      margin-bottom:8px;
+      color:#999995;
+      font:10px 'IBM Plex Mono',monospace;
+    }
+
+    .admin-form-group input,
+    .admin-form-group select,
+    .admin-form-group textarea {
+      width:100%;
+      padding:13px;
+      background:#242422;
+      border:1px solid #494944;
+      border-radius:0;
+      outline:none;
+      color:#F4F4F0;
+      font:13px 'IBM Plex Sans JP',sans-serif;
+    }
+
+    .admin-form-group input:focus,
+    .admin-form-group select:focus,
+    .admin-form-group textarea:focus {
+      border-color:#D88B56;
+    }
+
+    .admin-form-group textarea {
+      min-height:150px;
+      resize:vertical;
+      line-height:1.8;
+    }
+
+    .admin-form-row {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .admin-upload-note {
+      margin-top:8px;
+      color:#999995;
+      font:10px 'IBM Plex Mono',monospace;
+      line-height:1.8;
+    }
+
+    .admin-modal-actions {
+      display:flex;
+      gap:10px;
+      margin-top:25px;
+    }
+
+    .admin-modal-actions button {
+      flex:1;
+      padding:14px;
+    }
+
+    .admin-status {
+      margin-top:15px;
+      color:#D88B56;
+      font:11px 'IBM Plex Mono',monospace;
+      line-height:1.8;
+      white-space:pre-wrap;
+    }
+
+    @media(max-width:650px) {
+      .admin-header-actions {
+        gap:5px;
+      }
+
+      .admin-button {
+        padding:7px 8px;
+        font-size:8px;
+      }
+
+      .admin-label {
+        display:none;
+      }
+
+      .admin-modal {
+        padding:18px;
+      }
+
+      .admin-form-row {
+        grid-template-columns:1fr;
+        gap:0;
+      }
+    }
+  `;
+
+  document.head.appendChild(adminStyle);
+
+  /* 관리자 버튼 */
+
+  const header = document.querySelector("header");
+
+  const headerActions = document.createElement("div");
+  headerActions.className = "admin-header-actions";
+
+  header.appendChild(headerActions);
+
+  function renderAdminHeader() {
+    headerActions.innerHTML = "";
+
+    if (adminReady) {
+      const label = document.createElement("span");
+      label.className = "admin-label";
+      label.textContent = "ADMIN MODE";
+
+      const logout = document.createElement("button");
+      logout.type = "button";
+      logout.className = "admin-button";
+      logout.textContent = "LOG OUT";
+
+      logout.addEventListener("click", () => {
+        sessionStorage.removeItem(TOKEN_KEY);
+        adminToken = "";
+        adminUser = null;
+        adminReady = false;
+        location.reload();
+      });
+
+      headerActions.append(label, logout);
+    } else {
+      const login = document.createElement("button");
+      login.type = "button";
+      login.className = "admin-button";
+      login.textContent = "ADMIN LOGIN";
+
+      login.addEventListener("click", () => {
+        window.location.href = ADMIN_WORKER + "/auth/login";
+      });
+
+      headerActions.appendChild(login);
+    }
+  }
+
+  renderAdminHeader();
+
+  /* API 요청 */
+
+  async function adminRequest(path, options = {}) {
+    const response = await fetch(ADMIN_WORKER + path, {
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        "Authorization": "Bearer " + adminToken
+      }
+    });
+
+    let result = {};
+
+    try {
+      result = await response.json();
+    } catch (error) {
+      throw new Error("서버 응답을 읽을 수 없습니다.");
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || result.message || "요청에 실패했습니다."
+      );
+    }
+
+    return result;
+  }
+
+  /* 관리자 인증 */
+
+  async function checkAdmin() {
+    if (!adminToken) return;
+
+    try {
+      const result = await adminRequest("/api/me");
+
+      if (result.login !== "IN-KIM-OUT") {
+        throw new Error("관리자 계정이 아닙니다.");
+      }
+
+      adminUser = result;
+      adminReady = true;
+
+      renderAdminHeader();
+
+      if (typeof loadData === "function") {
+        await loadData();
+
+        if (currentCategory && currentCategory !== "contact") {
+          renderYears();
+          renderWorks();
+        }
+      }
+
+    } catch (error) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      adminToken = "";
+      adminReady = false;
+      renderAdminHeader();
+    }
+  }
+
+  /* 게시물 편집창 */
+
+  const modal = document.createElement("div");
+  modal.className = "admin-modal-backdrop";
+
+  modal.innerHTML = `
+    <div class="admin-modal">
+      <div class="admin-modal-heading">
+        <h2 id="admin-modal-title">NEW PROJECT</h2>
+        <button type="button" class="admin-button" id="admin-close">
+          CLOSE ×
+        </button>
+      </div>
+
+      <form id="admin-form">
+
+        <div class="admin-form-group">
+          <label for="admin-category">CATEGORY</label>
+          <select id="admin-category" required>
+            <option value="archive">ARCHIVE</option>
+            <option value="technical">TECHNICAL</option>
+            <option value="material">MATERIAL</option>
+            <option value="research">RESEARCH</option>
+          </select>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="admin-year">YEAR</label>
+            <select id="admin-year" required>
+              <option value="~2023">~2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="admin-number">PROJECT NUMBER</label>
+            <input id="admin-number" type="text"
+              placeholder="01" required>
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="admin-title">PROJECT TITLE</label>
+          <input id="admin-title" type="text"
+            placeholder="Project title" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="admin-date">DATE</label>
+          <input id="admin-date" type="text"
+            placeholder="2026.12.01">
+        </div>
+
+        <div class="admin-form-group">
+          <label for="admin-description">DESCRIPTION</label>
+          <textarea id="admin-description"
+            placeholder="프로젝트 설명을 입력하세요."></textarea>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="admin-images">IMAGE UPLOAD</label>
+          <input id="admin-images" type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            multiple>
+          <p class="admin-upload-note">
+            JPG / PNG / WEBP / GIF<br>
+            이미지 1개당 최대 4MB
+          </p>
+        </div>
+
+        <div class="admin-modal-actions">
+          <button type="button" class="admin-button"
+            id="admin-cancel">CANCEL</button>
+          <button type="submit" class="admin-button primary"
+            id="admin-save">SAVE PROJECT</button>
+        </div>
+
+        <div class="admin-status" id="admin-status"></div>
+
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const adminForm = modal.querySelector("#admin-form");
+
+  function closeAdminModal() {
+    modal.classList.remove("open");
+    adminForm.reset();
+    editingEntry = null;
+    modal.querySelector("#admin-status").textContent = "";
+  }
+
+  modal.querySelector("#admin-close").addEventListener(
+    "click",
+    closeAdminModal
+  );
+
+  modal.querySelector("#admin-cancel").addEventListener(
+    "click",
+    closeAdminModal
+  );
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeAdminModal();
+  });
+
+  /* 게시물 번호 자동 생성 */
+
+  function getNextNumber(category, year) {
+    const numbers = archiveData.entries
+      .filter(entry =>
+        String(entry.category || "").toLowerCase() === category &&
+        String(entry.year) === String(year)
+      )
+      .map(entry => Number(entry.number))
+      .filter(number => Number.isFinite(number));
+
+    return String(
+      (numbers.length ? Math.max(...numbers) : 0) + 1
+    ).padStart(2, "0");
+  }
+
+  /* 편집창 열기 */
+
+  function openAdminEditor(entry = null) {
+    if (!adminReady) return;
+
+    editingEntry = entry;
+
+    modal.querySelector("#admin-modal-title").textContent =
+      entry ? "EDIT PROJECT" : "NEW PROJECT";
+
+    modal.querySelector("#admin-category").value =
+      entry?.category || currentCategory || "archive";
+
+    modal.querySelector("#admin-year").value =
+      String(entry?.year || currentYear || "2026");
+
+    modal.querySelector("#admin-number").value =
+      entry?.number || getNextNumber(
+        modal.querySelector("#admin-category").value,
+        modal.querySelector("#admin-year").value
+      );
+
+    modal.querySelector("#admin-title").value =
+      entry?.title || "";
+
+    modal.querySelector("#admin-date").value =
+      entry?.displayDate || "";
+
+    modal.querySelector("#admin-description").value =
+      getDescriptionText(entry?.description || entry?.text || "");
+
+    modal.querySelector("#admin-images").value = "";
+
+    modal.classList.add("open");
+  }
+
+  /* 이미지 파일을 Base64로 변환 */
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const result = String(reader.result);
+        resolve(result.split(",")[1]);
+      };
+
+      reader.onerror = () => reject(
+        new Error("이미지를 읽을 수 없습니다.")
+      );
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* 이미지 업로드 */
+
+  async function uploadImage(file) {
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      throw new Error(
+        file.name + " : 지원하지 않는 이미지 형식입니다."
+      );
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      throw new Error(
+        file.name + " : 4MB를 초과했습니다."
+      );
+    }
+
+    const base64 = await fileToBase64(file);
+
+    return adminRequest("/api/upload", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        fileName: file.name,
+        mimeType: file.type,
+        base64
+      })
+    });
+  }
+
+  /* 게시물 저장 */
+
+  adminForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!adminReady) {
+      alert("관리자 로그인이 필요합니다.");
+      return;
+    }
+
+    const saveButton = modal.querySelector("#admin-save");
+    const status = modal.querySelector("#admin-status");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "SAVING...";
+    status.textContent = "게시물을 저장하고 있습니다.";
+
+    try {
+      const category =
+        modal.querySelector("#admin-category").value;
+
+      const year =
+        modal.querySelector("#admin-year").value;
+
+      const number =
+        modal.querySelector("#admin-number").value.trim();
+
+      const title =
+        modal.querySelector("#admin-title").value.trim();
+
+      const displayDate =
+        modal.querySelector("#admin-date").value.trim();
+
+      const description =
+        modal.querySelector("#admin-description").value;
+
+      if (!title || !number) {
+        throw new Error("제목과 번호를 입력해 주세요.");
+      }
+
+      const original = editingEntry
+        ? { ...editingEntry }
+        : {};
+
+      let attachments = Array.isArray(original.attachments)
+        ? [...original.attachments]
+        : [];
+
+      if (!attachments.length && Array.isArray(original.files)) {
+        attachments = [...original.files];
+      }
+
+      const selectedFiles = Array.from(
+        modal.querySelector("#admin-images").files || []
+      );
+
+      for (let i = 0; i < selectedFiles.length; i++) {
+        status.textContent =
+          `이미지 업로드 중 (${i + 1}/${selectedFiles.length})`;
+
+        const uploaded = await uploadImage(selectedFiles[i]);
+
+        attachments.push({
+          name: uploaded.name || selectedFiles[i].name,
+          url: uploaded.url,
+          type: uploaded.type || selectedFiles[i].type,
+          path: uploaded.path
+        });
+      }
+
+      const entry = {
+        ...original,
+        category,
+        year,
+        number,
+        title,
+        displayDate,
+        description,
+        attachments
+      };
+
+      const firstImage = attachments.find(file => {
+        const url = typeof file === "string" ? file : file.url;
+        return isSafeImageUrl(url);
+      });
+
+      if (firstImage) {
+        entry.thumbnail = typeof firstImage === "string"
+          ? firstImage
+          : firstImage.url;
+      }
+
+      let updatedEntries;
+
+      if (editingEntry) {
+        const index = archiveData.entries.indexOf(editingEntry);
+
+        if (index < 0) {
+          throw new Error("수정할 게시물을 찾을 수 없습니다.");
+        }
+
+        updatedEntries = [...archiveData.entries];
+        updatedEntries[index] = entry;
+      } else {
+        updatedEntries = [...archiveData.entries, entry];
+      }
+
+      status.textContent = "GitHub 저장소에 반영 중...";
+
+      await adminRequest("/api/archive", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          entries: updatedEntries
+        })
+      });
+
+      archiveData.entries = updatedEntries;
+      archiveDataLoaded = true;
+
+      closeAdminModal();
+
+      currentCategory = category;
+      currentYear = year;
+
+      if (typeof openCategory === "function") {
+        openCategory(category);
+      }
+
+      alert("게시물이 저장되었습니다.");
+
+    } catch (error) {
+      status.textContent = "저장 실패: " + error.message;
+      alert("저장에 실패했습니다.\n" + error.message);
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "SAVE PROJECT";
+    }
+  });
+
+  /* 이미지 파일 삭제 */
+
+  async function deleteUploadedImages(entry) {
+    let attachments = entry.attachments || entry.files || [];
+
+    if (typeof attachments === "string") {
+      attachments = [attachments];
+    }
+
+    const paths = attachments
+      .filter(file => typeof file === "object" && file.path)
+      .map(file => file.path)
+      .filter(path =>
+        typeof path === "string" &&
+        path.startsWith("uploads/") &&
+        !path.includes("..")
+      );
+
+    for (const path of paths) {
+      try {
+        await adminRequest("/api/image", {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ path })
+        });
+      } catch (error) {
+        console.warn("이미지 삭제 실패:", path, error);
+      }
+    }
+  }
+
+  /* 게시물 삭제 */
+
+  async function deleteEntry(entry) {
+    if (!adminReady) return;
+
+    const confirmed = confirm(
+      "이 게시물을 삭제할까요?\n삭제 후에는 복구하기 어렵습니다."
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const updatedEntries = archiveData.entries.filter(
+        item => item !== entry
+      );
+
+      await adminRequest("/api/archive", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          entries: updatedEntries
+        })
+      });
+
+      archiveData.entries = updatedEntries;
+
+      await deleteUploadedImages(entry);
+
+      renderWorks();
+
+      alert("게시물이 삭제되었습니다.");
+
+    } catch (error) {
+      alert("삭제에 실패했습니다.\n" + error.message);
+    }
+  }
+
+  /* 기존 renderWorks 기능 유지 + 관리자 버튼 추가 */
+
+  const originalRenderWorks = renderWorks;
+
+  renderWorks = function() {
+    originalRenderWorks();
+
+    if (!adminReady || !currentCategory ||
+        currentCategory === "contact") {
+      return;
+    }
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "admin-toolbar";
+
+    const label = document.createElement("span");
+    label.className = "admin-label";
+    label.textContent = "ADMIN / CONTENT MANAGEMENT";
+
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.className = "admin-button primary";
+    addButton.textContent = "+ NEW PROJECT";
+
+    addButton.addEventListener("click", () => {
+      openAdminEditor();
+    });
+
+    toolbar.append(label, addButton);
+    workList.prepend(toolbar);
+
+    const entries = archiveData.entries
+      .filter(item =>
+        String(item.category || "").toLowerCase() === currentCategory &&
+        String(item.year) === String(currentYear)
+      )
+      .sort((a, b) =>
+        String(a.number || "").localeCompare(
+          String(b.number || ""),
+          undefined,
+          { numeric: true }
+        )
+      );
+
+    const cards = workList.querySelectorAll(".work-card:not(.skeleton-card)");
+
+    cards.forEach((card, index) => {
+      const entry = entries[index];
+      if (!entry) return;
+
+      const actions = document.createElement("div");
+      actions.className = "admin-card-actions";
+
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "EDIT";
+
+      editButton.addEventListener("click", event => {
+        event.stopPropagation();
+        openAdminEditor(entry);
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.textContent = "DELETE";
+
+      deleteButton.addEventListener("click", event => {
+        event.stopPropagation();
+        deleteEntry(entry);
+      });
+
+      actions.append(editButton, deleteButton);
+      card.appendChild(actions);
+    });
+  };
+
+  /* 초기 관리자 확인 */
+
+  checkAdmin();
+
+})();
+</script>
+#
+
 </body>
 </html>
