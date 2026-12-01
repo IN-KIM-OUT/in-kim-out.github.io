@@ -18,6 +18,24 @@
       "createdAt": "2026-11-29T16:08:18.076Z",
       "displayDate": "2022.04.14",
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796122223996-uCjhUIdJ-IMG_1370.jpg"
+    },
+    {
+      "category": "archive",
+      "year": "~2023",
+      "number": "02",
+      "title": "FASSIONIS AD (1)",
+      "displayDate": "2022.04.11",
+      "description": "-fake ad \n",
+      "videoUrl": "https://youtu.be/Zs9-IF2uqbY?si=Ey8kD0STMh3jrWDw",
+      "attachments": [
+        {
+          "name": "IMG_2280.png",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796132959786-bnYb5m0h-IMG_2280.png",
+          "type": "image/png",
+          "path": "uploads/1796132959786-bnYb5m0h-IMG_2280.png"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796132959786-bnYb5m0h-IMG_2280.png"
     }
   ]
 }
