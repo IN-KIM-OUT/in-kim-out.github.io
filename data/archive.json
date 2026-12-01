@@ -73,6 +73,24 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796133981073-m_EMyweG-IMG_2281.jpg"
+    },
+    {
+      "category": "archive",
+      "year": "~2023",
+      "number": "05",
+      "title": "파이로그래피 기법",
+      "displayDate": "2022.07.12",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_0237.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134522832-5EXBN43F-IMG_0237.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796134522832-5EXBN43F-IMG_0237.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134522832-5EXBN43F-IMG_0237.jpg"
     }
   ]
 }
