@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -616,6 +617,28 @@ header {
   opacity: 1;
 }
 
+/* PROJECT VIDEO */
+
+.project-video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 0 30px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid #494944;
+}
+
+.project-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
 /* CONTACT */
 
 #profile-extra {
@@ -1193,6 +1216,10 @@ footer {
     max-height: 68svh;
   }
 
+  .project-video-frame {
+    margin-bottom: 22px;
+  }
+
   .project-content {
     padding: 20px;
     font-size: 12px;
@@ -1470,6 +1497,104 @@ function isSafeImageUrl(url) {
 }
 
 
+/* SAFE VIDEO URL
+   YouTube / Vimeo만 허용 */
+
+function getVideoEmbedUrl(input) {
+
+  if (typeof input !== "string" || !input.trim()) {
+    return "";
+  }
+
+  let parsed;
+
+  try {
+    parsed = new URL(input.trim());
+  } catch (error) {
+    return "";
+  }
+
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    return "";
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+
+  /* YOUTUBE */
+
+  const youtubeHosts = [
+    "youtube.com",
+    "m.youtube.com",
+    "youtu.be",
+    "youtube-nocookie.com"
+  ];
+
+  if (youtubeHosts.includes(host)) {
+
+    let videoId = "";
+
+    if (host === "youtu.be") {
+
+      videoId = parsed.pathname.split("/").filter(Boolean)[0] || "";
+
+    } else {
+
+      const pathParts = parsed.pathname.split("/").filter(Boolean);
+
+      if (parsed.pathname === "/watch") {
+        videoId = parsed.searchParams.get("v") || "";
+      } else if (
+        ["embed", "shorts", "live"].includes(pathParts[0])
+      ) {
+        videoId = pathParts[1] || "";
+      }
+
+    }
+
+    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+      return "";
+    }
+
+    return "https://www.youtube-nocookie.com/embed/" + videoId;
+
+  }
+
+  /* VIMEO */
+
+  if (
+    host === "vimeo.com" ||
+    host === "player.vimeo.com"
+  ) {
+
+    const pathParts = parsed.pathname.split("/").filter(Boolean);
+
+    let videoId = "";
+
+    if (host === "player.vimeo.com") {
+
+      if (pathParts[0] === "video") {
+        videoId = pathParts[1] || "";
+      }
+
+    } else {
+
+      videoId = pathParts[0] || "";
+
+    }
+
+    if (!/^\d+$/.test(videoId)) {
+      return "";
+    }
+
+    return "https://player.vimeo.com/video/" + videoId;
+
+  }
+
+  return "";
+
+}
+
+
 /* DESCRIPTION CACHE */
 
 const descriptionCache = new Map();
@@ -1693,6 +1818,8 @@ document.getElementById("category-list").addEventListener("click", function(even
   openCategory(button.dataset.category);
 
 });
+
+
 /* LOAD ARCHIVE DATA */
 
 async function loadData() {
@@ -2121,6 +2248,30 @@ function openProject(entry) {
     );
 
     projectDetail.appendChild(imageFrame);
+
+  }
+
+  /* VIDEO PLAYER */
+
+  const videoEmbedUrl = getVideoEmbedUrl(entry.videoUrl);
+
+  if (videoEmbedUrl) {
+
+    const videoFrame = document.createElement("div");
+    videoFrame.className = "project-video-frame";
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src = videoEmbedUrl;
+    iframe.title = (entry.title || "PROJECT") + " VIDEO";
+    iframe.loading = "lazy";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+
+    videoFrame.appendChild(iframe);
+    projectDetail.appendChild(videoFrame);
 
   }
 
@@ -2830,6 +2981,27 @@ window.addEventListener("DOMContentLoaded", function() {
 
         </div>
 
+        <!-- VIDEO URL -->
+
+        <div class="admin-form-group">
+
+          <label for="admin-video-url">VIDEO URL</label>
+
+          <input
+            id="admin-video-url"
+            type="url"
+            inputmode="url"
+            placeholder="YouTube 또는 Vimeo URL"
+            autocomplete="url"
+          >
+
+          <p class="admin-upload-note">
+            YouTube / Vimeo 링크를 입력하세요.<br>
+            영상이 필요 없다면 비워 두세요.
+          </p>
+
+        </div>
+
         <div class="admin-form-group">
 
           <label for="admin-images">IMAGE UPLOAD</label>
@@ -2969,6 +3141,11 @@ window.addEventListener("DOMContentLoaded", function() {
 
     modal.querySelector("#admin-description").value =
       getDescriptionText(entry?.description || entry?.text || "");
+
+    /* 기존 영상 URL 불러오기 */
+
+    modal.querySelector("#admin-video-url").value =
+      entry?.videoUrl || "";
 
     modal.querySelector("#admin-images").value = "";
 
@@ -3110,9 +3287,22 @@ window.addEventListener("DOMContentLoaded", function() {
       const description =
         modal.querySelector("#admin-description").value;
 
+      const videoUrl =
+        modal.querySelector("#admin-video-url").value.trim();
+
       if (!title || !number) {
 
         throw new Error("제목과 번호를 입력해 주세요.");
+
+      }
+
+      /* 영상 주소 검증 */
+
+      if (videoUrl && !getVideoEmbedUrl(videoUrl)) {
+
+        throw new Error(
+          "올바른 YouTube 또는 Vimeo 영상 주소를 입력해 주세요."
+        );
 
       }
 
@@ -3160,6 +3350,7 @@ window.addEventListener("DOMContentLoaded", function() {
         title,
         displayDate,
         description,
+        videoUrl,
         attachments
 
       };
