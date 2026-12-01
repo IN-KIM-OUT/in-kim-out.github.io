@@ -900,14 +900,14 @@ footer {
 /* ADMIN BUTTON */
 
 .admin-header-actions {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9998;
+  position: static;
+  width: 100%;
   display: none;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
+  box-sizing: border-box;
+  padding: 0 0 16px;
 }
 
 .admin-button {
@@ -2573,21 +2573,10 @@ window.addEventListener("DOMContentLoaded", function() {
 
   /* 관리자 버튼 */
 
-  
-const headerActions = document.createElement("div");
-headerActions.className = "admin-header-actions";
 
-headerActions.style.cssText = `
-  position: fixed;
-  right: 20px;
-  bottom: 80px;
-  z-index: 9998;
-  display: none;
-  align-items: center;
-  gap: 8px;
-`;
 
-document.body.appendChild(headerActions);
+document.querySelector("footer").prepend(headerActions);
+
 
   /* CONTACT 화면에서만 관리자 버튼 표시 */
 
