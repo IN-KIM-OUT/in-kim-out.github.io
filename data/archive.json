@@ -51,7 +51,15 @@
       "displayDate": "2022.04.11",
       "description": "-Fake ad",
       "videoUrl": "https://youtu.be/WFB6Q4-qnNo?si=yzzpn-hFXRhrb16b",
-      "attachments": []
+      "attachments": [
+        {
+          "name": "IMG_2279.png",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796132629978-1PdpUBzH-IMG_2279.png",
+          "type": "image/png",
+          "path": "uploads/1796132629978-1PdpUBzH-IMG_2279.png"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796132629978-1PdpUBzH-IMG_2279.png"
     }
   ]
 }
