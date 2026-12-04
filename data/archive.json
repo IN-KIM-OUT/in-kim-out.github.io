@@ -247,10 +247,18 @@
       "year": "~2023",
       "number": "10",
       "title": "Smile man-AI활용(2)",
-      "displayDate": "",
+      "displayDate": "2022.05.15",
       "description": "",
       "videoUrl": "https://youtube.com/shorts/q22jdmVokVA?si=seZRR5pWWMjtJV4S",
-      "attachments": []
+      "attachments": [
+        {
+          "name": "IMG_2291.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796357640236-PI7kC52m-IMG_2291.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796357640236-PI7kC52m-IMG_2291.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796357640236-PI7kC52m-IMG_2291.jpg"
     }
   ]
 }
