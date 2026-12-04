@@ -223,6 +223,24 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796356957921-W_EGTqa9-IMG_2297.jpg"
+    },
+    {
+      "category": "archive",
+      "year": "~2023",
+      "number": "09",
+      "title": "Smile man-AI활용",
+      "displayDate": "",
+      "description": "",
+      "videoUrl": "https://youtube.com/shorts/yukAdarqqg0?si=6Tw_Lh7xZ3AI2-Tt",
+      "attachments": [
+        {
+          "name": "IMG_2291.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796357155835-r5uLwiex-IMG_2291.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796357155835-r5uLwiex-IMG_2291.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796357155835-r5uLwiex-IMG_2291.jpg"
     }
   ]
 }
