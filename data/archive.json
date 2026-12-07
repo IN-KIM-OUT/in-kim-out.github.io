@@ -367,6 +367,24 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796625352459-Xcy7fgaD-IMG_2409.jpg"
+    },
+    {
+      "category": "technical",
+      "year": "2023",
+      "number": "02",
+      "title": "직선재봉기초 응용",
+      "displayDate": "2023.03.12",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2426.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796631723166-30zdm6M7-IMG_2426.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796631723166-30zdm6M7-IMG_2426.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796631723166-30zdm6M7-IMG_2426.jpg"
     }
   ]
 }
