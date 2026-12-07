@@ -331,6 +331,24 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796530698013-jMWtz7GQ-IMG_2504.jpg"
+    },
+    {
+      "category": "research",
+      "year": "2023",
+      "number": "01",
+      "title": "SAMPLE",
+      "displayDate": "2023.02.23",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2150.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796622721637-3VkQ-7mx-IMG_2150.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796622721637-3VkQ-7mx-IMG_2150.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796622721637-3VkQ-7mx-IMG_2150.jpg"
     }
   ]
 }
