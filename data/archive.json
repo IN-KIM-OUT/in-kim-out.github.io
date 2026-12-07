@@ -349,6 +349,24 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796622721637-3VkQ-7mx-IMG_2150.jpg"
+    },
+    {
+      "category": "technical",
+      "year": "2023",
+      "number": "01",
+      "title": "직선박기",
+      "displayDate": "2023.03.10",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2409.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796625352459-Xcy7fgaD-IMG_2409.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796625352459-Xcy7fgaD-IMG_2409.jpg"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796625352459-Xcy7fgaD-IMG_2409.jpg"
     }
   ]
 }
