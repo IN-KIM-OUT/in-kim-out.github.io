@@ -360,6 +360,7 @@ header {
   background: #101010;
   border: 1px solid #494944;
   padding: clamp(12px, 2.2vw, 25px);
+  scroll-margin-top: 90px;
   transition: border-color .25s ease, background .25s ease;
 }
 
@@ -1999,14 +2000,24 @@ function renderYears() {
 
     button.addEventListener("click", function() {
 
-      if (currentYear === year) return;
+  currentYear = year;
 
-      currentYear = year;
+  renderYears();
 
-      renderYears();
-      renderWorks();
+  const target = Array.from(
+    workList.querySelectorAll(".work-card")
+  ).find(card => card.dataset.year === String(year));
 
+  if (target) {
+
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
+
+  }
+
+});
 
     fragment.appendChild(button);
 
@@ -2019,20 +2030,21 @@ function renderYears() {
 
 /* FILTER AND SORT PROJECTS */
 
-function getCategoryEntries(category = currentCategory, year = currentYear) {
+/* FILTER AND SORT PROJECTS */
+
+function getCategoryEntries(category = currentCategory) {
 
   return archiveData.entries
     .filter(item =>
-      String(item.category || "").toLowerCase() === category &&
-      String(item.year) === String(year)
+      String(item.category || "").toLowerCase() === category
     )
- .sort((a, b) =>
-  String(b.number || "").localeCompare(
-    String(a.number || ""),
-    undefined,
-    { numeric: true }
-  )
-);
+    .sort((a, b) =>
+      String(b.number || "").localeCompare(
+        String(a.number || ""),
+        undefined,
+        { numeric: true }
+      )
+    );
 
 }
 
@@ -2071,7 +2083,8 @@ function renderWorks() {
   entries.forEach(entry => {
 
     const card = document.createElement("article");
-    card.className = "work-card";
+card.className = "work-card";
+card.dataset.year = String(entry.year || "");
 
     const thumb = document.createElement("div");
     thumb.className = "work-thumb";
