@@ -226,7 +226,7 @@
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796356957921-W_EGTqa9-IMG_2297.jpg"
     },
     {
-      "category": "archive",
+      "category": "technical",
       "year": "~2022",
       "number": "08",
       "title": "Smile man-AI활용",
@@ -241,7 +241,8 @@
           "path": "uploads/1796357155835-r5uLwiex-IMG_2291.jpg"
         }
       ],
-      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796357155835-r5uLwiex-IMG_2291.jpg"
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796357155835-r5uLwiex-IMG_2291.jpg",
+      "spec": []
     },
     {
       "category": "archive",
