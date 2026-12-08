@@ -1287,6 +1287,153 @@ footer {
   }
 }
 
+
+/* ===== GARMENT SYSTEM ===== */
+
+:root {
+  --stitch: repeating-linear-gradient(90deg, #777773 0 7px, transparent 7px 12px);
+}
+
+/* 1. STITCH LINES (구분선 -> 박음질) */
+
+header, footer { border: 0; position: relative; }
+
+header::after, footer::before,
+.category::after, .profile-section::after, .work-info::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--stitch);
+  pointer-events: none;
+}
+
+header::after { bottom: 0; }
+footer::before { top: 0; }
+
+.category-list { border-top: 0; }
+.category { border-bottom: 0; position: relative; }
+.category::after { bottom: 0; }
+.category:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: var(--stitch);
+}
+
+.profile-section { border-bottom: 0; position: relative; }
+.profile-section::after { bottom: 0; }
+
+.work-info { border-top: 0; position: relative; }
+.work-info::before { top: 0; }
+
+/* 2. HANG TAG (라벨 -> 행택) */
+
+.detail-number {
+  display: inline-block;
+  position: relative;
+  padding: 8px 16px 8px 30px;
+  border: 1px solid var(--orange);
+  border-radius: 3px 12px 12px 3px;
+  letter-spacing: .12em;
+  margin-bottom: 22px;
+}
+
+.detail-number:empty { display: none; }
+
+.detail-number::before {
+  content: "";
+  position: absolute;
+  left: 10px; top: 50%;
+  width: 7px; height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  border: 1px solid var(--orange);
+  background: var(--bg);
+}
+
+/* 3. MEASURING TAPE (연도 버튼 -> 줄자) */
+
+.year-selector {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0;
+  padding: 0;
+  margin-bottom: 30px;
+  background:
+    repeating-linear-gradient(90deg, #555551 0 1px, transparent 1px 10px) top / 100% 7px no-repeat,
+    var(--bg);
+  border-bottom: 1px solid var(--dim);
+  scrollbar-width: none;
+}
+
+.year-selector::-webkit-scrollbar { display: none; }
+
+.year-button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 24px 18px 10px;
+  letter-spacing: .06em;
+}
+
+.year-button::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 1px; height: 15px;
+  background: var(--sub);
+}
+
+.year-button.active,
+.year-button:hover {
+  background: transparent;
+  border: 0;
+  color: var(--orange);
+}
+
+.year-button.active::before,
+.year-button:hover::before {
+  width: 2px; height: 24px;
+  background: var(--orange);
+}
+
+/* 4. UNEVEN CARDS (균일한 카드 -> 어긋난 배치) */
+
+.work-grid { gap: 64px; }
+
+.work-card {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.work-card:hover { background: transparent; }
+
+.work-grid .work-card:nth-child(3n+2) { width: 86%; margin-left: auto; }
+.work-grid .work-card:nth-child(3n)   { width: 72%; }
+
+.work-thumb {
+  padding: clamp(6px, 1.2vw, 12px);
+  transition: box-shadow .25s ease;
+}
+
+.work-card:hover .work-thumb {
+  box-shadow: 0 0 0 1px var(--accent, var(--orange));
+}
+
+/* 5. PER-PROJECT ACCENT (작업마다 포인트 컬러) */
+
+.work-number { color: var(--accent, var(--orange)); }
+.work-card:hover .work-name { color: var(--accent, var(--orange)); }
+
+.project-content { border-left: 3px solid var(--accent, var(--orange)); }
+
+#project-detail .work-heading span:last-child {
+  color: var(--accent, var(--orange));
+}
+
 /* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
@@ -1418,31 +1565,31 @@ const DATA_URL =
 const categories = {
 
   archive: {
-    number: "CATEGORY / 01",
+    number: "STYLE NO. 01",
     title: "ARCHIVE",
     description: "완성된 의상과 디자인 프로젝트를 기록합니다."
   },
 
   technical: {
-    number: "CATEGORY / 02",
+    number: "STYLE NO. 02",
     title: "TECHNICAL",
     description: "패턴 설계, 의복 구조, 봉제와 제작 기술에 대한 기록입니다."
   },
 
   material: {
-    number: "CATEGORY / 03",
+    number: "STYLE NO. 03",
     title: "MATERIAL",
     description: "원단, 소재, 텍스처와 컬러에 대한 연구 자료입니다."
   },
 
   research: {
-    number: "CATEGORY / 04",
+    number: "STYLE NO. 04",
     title: "RESEARCH",
     description: "패션 디자인에 대한 관찰, 레퍼런스와 아이디어를 정리합니다."
   },
 
   contact: {
-    number: "CATEGORY / 05",
+    number: "STYLE NO. 05",
     title: "CONTACT",
     description: "ABOUT / PERSONAL INFORMATION"
   }
@@ -1450,6 +1597,28 @@ const categories = {
 };
 
 const years = ["~2022", "2023", "2024", "2025", "2026", "2027"];
+
+/* PROJECT ACCENT: entry.accent(#RRGGBB)가 있으면 그 색, 없으면 제목 기반으로 고정 배정 */
+
+const ACCENTS = ["#8CC4F2", "#D88B56", "#C8B89A", "#A9BE8B", "#D98C9C"];
+
+function accentFor(entry) {
+
+  if (entry && /^#[0-9a-f]{6}$/i.test(String(entry.accent || ""))) {
+    return entry.accent;
+  }
+
+  const seed = String((entry && entry.title) || "") + String((entry && entry.number) || "");
+
+  let hash = 0;
+
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+
+  return ACCENTS[hash % ACCENTS.length];
+
+}
 
 let currentCategory = null;
 let currentYear = "2026";
@@ -2025,6 +2194,12 @@ function renderYears() {
 
   yearSelector.appendChild(fragment);
 
+  const activeYear = yearSelector.querySelector(".active");
+
+  if (activeYear) {
+    yearSelector.scrollLeft = Math.max(0, activeYear.offsetLeft - 24);
+  }
+
 }
 
 
@@ -2085,6 +2260,7 @@ function renderWorks() {
     const card = document.createElement("article");
 card.className = "work-card";
 card.dataset.year = String(entry.year || "");
+card.style.setProperty("--accent", accentFor(entry));
 
     const thumb = document.createElement("div");
     thumb.className = "work-thumb";
@@ -2159,7 +2335,7 @@ card.dataset.year = String(entry.year || "");
 
     const number = document.createElement("span");
     number.className = "work-number";
-    number.textContent = "NO. " + (entry.number || "---");
+    number.textContent = "STYLE NO. " + (entry.number || "---");
 
     meta.append(date, number);
     info.append(name, meta);
@@ -2229,6 +2405,7 @@ function openProject(entry) {
 
   projectDetail.style.display = "block";
   projectDetail.classList.remove("project-exit", "project-enter");
+  projectDetail.style.setProperty("--accent", accentFor(entry));
 
   projectDetail.innerHTML = "";
 
