@@ -1713,31 +1713,26 @@ const DATA_URL =
 const categories = {
 
   archive: {
-    number: "STYLE NO. 01",
     title: "ARCHIVE",
     description: "완성된 의상과 디자인 프로젝트를 기록합니다."
   },
 
   technical: {
-    number: "STYLE NO. 02",
     title: "TECHNICAL",
     description: "패턴 설계, 의복 구조, 봉제와 제작 기술에 대한 기록입니다."
   },
 
   material: {
-    number: "STYLE NO. 03",
     title: "MATERIAL",
     description: "원단, 소재, 텍스처와 컬러에 대한 연구 자료입니다."
   },
 
   research: {
-    number: "STYLE NO. 04",
     title: "RESEARCH",
     description: "패션 디자인에 대한 관찰, 레퍼런스와 아이디어를 정리합니다."
   },
 
   contact: {
-    number: "STYLE NO. 05",
     title: "CONTACT",
     description: "ABOUT / PERSONAL INFORMATION"
   }
@@ -2241,8 +2236,7 @@ function openCategory(key, updateHistory = true) {
 
   detail.classList.toggle("contact-mode", key === "contact");
 
-  document.getElementById("detail-number").textContent =
-    categories[key].number;
+  document.getElementById("detail-number").textContent = "";
 
   document.getElementById("detail-title").textContent =
     categories[key].title;
