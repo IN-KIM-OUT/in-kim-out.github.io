@@ -1776,7 +1776,7 @@ function accentFor(entry) {
     return entry.accent;
   }
 
-  const seed = String((entry && entry.title) || "") + String((entry && entry.number) || "");
+  const seed = String((entry && entry.title) || "");
 
   let hash = 0;
 
@@ -2371,23 +2371,77 @@ function renderYears() {
 }
 
 
-/* FILTER AND SORT PROJECTS */
+/* ENTRY DATE -> TIMESTAMP (displayDate > createdAt > year) */
 
-/* FILTER AND SORT PROJECTS */
+function entryTime(entry) {
+
+  const raw = String((entry && entry.displayDate) || "").trim();
+  const match = raw.match(/^(\d{4})[-./](\d{1,2})(?:[-./](\d{1,2}))?$/);
+
+  if (match) {
+    return Date.UTC(+match[1], +match[2] - 1, match[3] ? +match[3] : 1);
+  }
+
+  if (entry && entry.createdAt) {
+    const time = new Date(entry.createdAt).getTime();
+    if (!Number.isNaN(time)) return time;
+  }
+
+  const year = String((entry && entry.year) || "").replace(/\D/g, "");
+
+  return year ? Date.UTC(+year, 0, 1) : 0;
+
+}
+
+
+/* AUTO NUMBERING
+   카테고리별로 가장 오래된 게시물 = 01, 최신으로 갈수록 +1
+   날짜가 같으면 나중에 추가된 게시물(배열 뒤쪽)이 더 최신 */
+
+function renumberEntries(entries) {
+
+  const groups = {};
+
+  entries.forEach((entry, index) => {
+
+    const key = String(entry.category || "").toLowerCase();
+
+    (groups[key] = groups[key] || []).push({ entry, index });
+
+  });
+
+  Object.values(groups).forEach(list => {
+
+    list.sort((a, b) =>
+      entryTime(a.entry) - entryTime(b.entry) || a.index - b.index
+    );
+
+    list.forEach((item, position) => {
+      item.entry.number = String(position + 1).padStart(2, "0");
+    });
+
+  });
+
+  return entries;
+
+}
+
+
+/* FILTER AND SORT PROJECTS (최신 날짜가 위, 오래된 날짜가 아래) */
 
 function getCategoryEntries(category = currentCategory) {
 
+  renumberEntries(archiveData.entries);
+
   return archiveData.entries
+    .map((entry, index) => ({ entry, index }))
     .filter(item =>
-      String(item.category || "").toLowerCase() === category
+      String(item.entry.category || "").toLowerCase() === category
     )
     .sort((a, b) =>
-      String(b.number || "").localeCompare(
-        String(a.number || ""),
-        undefined,
-        { numeric: true }
-      )
-    );
+      entryTime(b.entry) - entryTime(a.entry) || b.index - a.index
+    )
+    .map(item => item.entry);
 
 }
 
@@ -3373,14 +3427,9 @@ window.addEventListener("DOMContentLoaded", function() {
 
           <div class="admin-form-group">
 
-            <label for="admin-number">PROJECT NUMBER</label>
+            <label for="admin-number">PROJECT NUMBER (AUTO)</label>
 
-            <input
-              id="admin-number"
-              type="text"
-              placeholder="01"
-              required
-            >
+            <input id="admin-number" type="text" placeholder="AUTO" readonly>
 
           </div>
 
@@ -3584,17 +3633,19 @@ window.addEventListener("DOMContentLoaded", function() {
     modal.querySelector("#admin-year").value =
       String(entry?.year || currentYear || "2026");
 
-    modal.querySelector("#admin-number").value =
-      entry?.number || getNextNumber(
-        modal.querySelector("#admin-category").value,
-        modal.querySelector("#admin-year").value
-      );
+    modal.querySelector("#admin-number").value = entry?.number || "AUTO";
 
     modal.querySelector("#admin-title").value =
       entry?.title || "";
 
-    modal.querySelector("#admin-date").value =
-      entry?.displayDate || "";
+    modal.querySelector("#admin-date").value = entry
+      ? (entry.displayDate || "")
+      : (() => {
+          const now = new Date();
+          return now.getFullYear() + "." +
+            String(now.getMonth() + 1).padStart(2, "0") + "." +
+            String(now.getDate()).padStart(2, "0");
+        })();
 
     modal.querySelector("#admin-description").value =
       getDescriptionText(entry?.description || entry?.text || "");
@@ -3735,9 +3786,6 @@ window.addEventListener("DOMContentLoaded", function() {
       const year =
         modal.querySelector("#admin-year").value;
 
-      const number =
-        modal.querySelector("#admin-number").value.trim();
-
       const title =
         modal.querySelector("#admin-title").value.trim();
 
@@ -3762,9 +3810,9 @@ window.addEventListener("DOMContentLoaded", function() {
         })
         .filter(row => row && row.label && row.value);
 
-      if (!title || !number) {
+      if (!title) {
 
-        throw new Error("제목과 번호를 입력해 주세요.");
+        throw new Error("제목을 입력해 주세요.");
 
       }
 
@@ -3812,13 +3860,26 @@ window.addEventListener("DOMContentLoaded", function() {
 
       }
 
+      /* 날짜의 연도에 맞춰 YEAR 자동 보정 */
+
+      let resolvedYear = year;
+      const dateYear = displayDate.match(/^(\d{4})[-./]/);
+
+      if (dateYear) {
+        const y = Number(dateYear[1]);
+        if (y <= 2022) resolvedYear = "~2022";
+        else if (years.includes(String(y))) resolvedYear = String(y);
+      }
+
       const entry = {
 
         ...original,
 
+        createdAt: original.createdAt ||
+          (editingEntry ? undefined : new Date().toISOString()),
+
         category,
-        year,
-        number,
+        year: resolvedYear,
         title,
         displayDate,
         description,
@@ -3864,6 +3925,8 @@ window.addEventListener("DOMContentLoaded", function() {
 
       }
 
+      renumberEntries(updatedEntries);
+
       status.textContent = "GitHub 저장소에 반영 중...";
 
       await adminRequest("/api/archive", {
@@ -3886,7 +3949,7 @@ window.addEventListener("DOMContentLoaded", function() {
       closeAdminModal();
 
       currentCategory = category;
-      currentYear = year;
+      currentYear = resolvedYear;
 
       openCategory(category);
 
@@ -3976,6 +4039,8 @@ window.addEventListener("DOMContentLoaded", function() {
       const updatedEntries = archiveData.entries.filter(
         item => item !== entry
       );
+
+      renumberEntries(updatedEntries);
 
       await adminRequest("/api/archive", {
 
