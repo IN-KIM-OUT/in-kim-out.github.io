@@ -477,6 +477,52 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796712417299-_8kc7hcf-IMG_2433.jpg"
+    },
+    {
+      "category": "technical",
+      "year": "2023",
+      "number": "04",
+      "title": "상의 원형 재단",
+      "displayDate": "2023.03.16",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2488.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796713209341-babCcWHf-IMG_2488.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796713209341-babCcWHf-IMG_2488.jpg"
+        },
+        {
+          "name": "IMG_2487.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796713217612-nbxQ_dhD-IMG_2487.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796713217612-nbxQ_dhD-IMG_2487.jpg"
+        }
+      ],
+      "spec": [
+        {
+          "label": "작업 유형",
+          "value": "상의 원형 재단"
+        },
+        {
+          "label": "작업 내용",
+          "value": "기본 상의 원형 재단"
+        },
+        {
+          "label": "제작 과정",
+          "value": "치수 측정 → 제도 → 재단"
+        },
+        {
+          "label": "사용 소재",
+          "value": "광목천"
+        },
+        {
+          "label": "작업 목적",
+          "value": "기본 원형의 패턴 연구"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796713209341-babCcWHf-IMG_2488.jpg"
     }
   ]
 }
