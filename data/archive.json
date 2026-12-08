@@ -437,6 +437,46 @@
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796631723166-30zdm6M7-IMG_2426.jpg"
+    },
+    {
+      "category": "technical",
+      "year": "2023",
+      "number": "03",
+      "title": "상의 원형 패턴 제도",
+      "displayDate": "2023.03.12",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2433.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796712417299-_8kc7hcf-IMG_2433.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1796712417299-_8kc7hcf-IMG_2433.jpg"
+        }
+      ],
+      "spec": [
+        {
+          "label": "작업 유형",
+          "value": "상의 원형 패턴 제도"
+        },
+        {
+          "label": "작업 내용",
+          "value": "기본 상의 원형 제작"
+        },
+        {
+          "label": "제작 과정",
+          "value": "치수 측정 → 제도"
+        },
+        {
+          "label": "사용 소재",
+          "value": "패턴지"
+        },
+        {
+          "label": "작업 목적",
+          "value": "기본 원형의 패턴 공부"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796712417299-_8kc7hcf-IMG_2433.jpg"
     }
   ]
 }
