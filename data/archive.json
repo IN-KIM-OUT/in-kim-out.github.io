@@ -93,7 +93,7 @@
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134522832-5EXBN43F-IMG_0237.jpg"
     },
     {
-      "category": "archive",
+      "category": "technical",
       "year": "~2022",
       "number": "06",
       "title": "포토샵 연습",
@@ -138,7 +138,8 @@
           "path": "uploads/1796134721163-yJVGmx67-74D36749-D036-4853-88E4-F17AE88CCA2C.jpg"
         }
       ],
-      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134705425-pe6XQZKF-BFD792C7-B4CD-4073-8228-C9C094F7A15F.jpg"
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796134705425-pe6XQZKF-BFD792C7-B4CD-4073-8228-C9C094F7A15F.jpg",
+      "spec": []
     },
     {
       "category": "archive",
