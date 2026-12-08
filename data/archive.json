@@ -294,7 +294,33 @@
           "path": "uploads/1796530095440-91WFkI8g-IMG_1597.jpg"
         }
       ],
-      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796530088070-o247GnhT-IMG_1634.jpg"
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796530088070-o247GnhT-IMG_1634.jpg",
+      "spec": [
+        {
+          "label": "품목",
+          "value": "반팔 티셔츠"
+        },
+        {
+          "label": "섬유 조성",
+          "value": "면 100%"
+        },
+        {
+          "label": "실의 번수",
+          "value": "20수"
+        },
+        {
+          "label": "실의 종류",
+          "value": "코마사"
+        },
+        {
+          "label": "원단 조직",
+          "value": "싱글 저지"
+        },
+        {
+          "label": "편성 방식",
+          "value": "위편"
+        }
+      ]
     },
     {
       "category": "archive",
