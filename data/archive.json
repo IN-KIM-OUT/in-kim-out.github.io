@@ -654,6 +654,38 @@
       "spec": [],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486847468-6yN1tJic-IMG_2613.jpg",
       "number": "09"
+    },
+    {
+      "createdAt": "2026-12-17T06:01:03.636Z",
+      "category": "technical",
+      "year": "2023",
+      "title": "상의 원형 변형(2)-스티치 및 포인트 추가",
+      "displayDate": "2023.03.21",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2626.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487247111-i3mermlg-IMG_2626.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797487247111-i3mermlg-IMG_2626.jpg"
+        },
+        {
+          "name": "IMG_2627.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487254247-lP3u6Tzc-IMG_2627.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797487254247-lP3u6Tzc-IMG_2627.jpg"
+        },
+        {
+          "name": "IMG_2629.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487261138-XDXhxgf1-IMG_2629.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797487261138-XDXhxgf1-IMG_2629.jpg"
+        }
+      ],
+      "spec": [],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487247111-i3mermlg-IMG_2626.jpg",
+      "number": "10"
     }
   ]
 }
