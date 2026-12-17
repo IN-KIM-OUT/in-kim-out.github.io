@@ -661,7 +661,7 @@
       "year": "2023",
       "title": "상의 원형 변형(2)-스티치 및 포인트 추가",
       "displayDate": "2023.03.21",
-      "description": "",
+      "description": "1.싱글 스티치\n2.더블 스티치\n3. 칼라 디자인\n디자인 및 포인트 추가",
       "videoUrl": "",
       "attachments": [
         {
@@ -681,6 +681,24 @@
           "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487261138-XDXhxgf1-IMG_2629.jpg",
           "type": "image/jpeg",
           "path": "uploads/1797487261138-XDXhxgf1-IMG_2629.jpg"
+        },
+        {
+          "name": "IMG_2631.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487325172-ON8mDbc9-IMG_2631.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797487325172-ON8mDbc9-IMG_2631.jpg"
+        },
+        {
+          "name": "IMG_2628.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487331095-ima1a0QW-IMG_2628.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797487331095-ima1a0QW-IMG_2628.jpg"
+        },
+        {
+          "name": "IMG_2630.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487336793-KbPLfJ5G-IMG_2630.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797487336793-KbPLfJ5G-IMG_2630.jpg"
         }
       ],
       "spec": [],
