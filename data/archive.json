@@ -428,7 +428,7 @@
       "category": "technical",
       "year": "2023",
       "number": "05",
-      "title": "직선봉제기초 응용",
+      "title": "직선 봉제 기초 응용",
       "displayDate": "2023.03.12",
       "description": "",
       "videoUrl": "",
@@ -440,7 +440,8 @@
           "path": "uploads/1796631723166-30zdm6M7-IMG_2426.jpg"
         }
       ],
-      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796631723166-30zdm6M7-IMG_2426.jpg"
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1796631723166-30zdm6M7-IMG_2426.jpg",
+      "spec": []
     },
     {
       "category": "technical",
