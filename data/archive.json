@@ -705,6 +705,26 @@
       "spec": [],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797487247111-i3mermlg-IMG_2626.jpg",
       "number": "10"
+    },
+    {
+      "createdAt": "2026-12-17T06:13:41.873Z",
+      "category": "technical",
+      "year": "2023",
+      "title": "스커트 원형 제도",
+      "displayDate": "2023.03.22",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2649.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797488018917-8rcyXXOo-IMG_2649.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797488018917-8rcyXXOo-IMG_2649.jpg"
+        }
+      ],
+      "spec": [],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797488018917-8rcyXXOo-IMG_2649.jpg",
+      "number": "11"
     }
   ]
 }
