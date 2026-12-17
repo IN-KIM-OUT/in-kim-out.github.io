@@ -604,6 +604,56 @@
       ],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486385459-AWhy_IQH-IMG_2506.jpg",
       "number": "08"
+    },
+    {
+      "createdAt": "2026-12-17T05:54:45.187Z",
+      "category": "technical",
+      "year": "2023",
+      "title": "상의 원형 변형(1)- 앞 중심 선 절개",
+      "displayDate": "2023.03.20",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2613.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486847468-6yN1tJic-IMG_2613.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797486847468-6yN1tJic-IMG_2613.jpg"
+        },
+        {
+          "name": "IMG_2614.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486852522-borR3raH-IMG_2614.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797486852522-borR3raH-IMG_2614.jpg"
+        },
+        {
+          "name": "IMG_2615.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486858810-ChSr5rbv-IMG_2615.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797486858810-ChSr5rbv-IMG_2615.jpg"
+        },
+        {
+          "name": "IMG_2616.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486866297-0pY4FOM6-IMG_2616.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797486866297-0pY4FOM6-IMG_2616.jpg"
+        },
+        {
+          "name": "IMG_2617.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486872593-JiAWj9SY-IMG_2617.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797486872593-JiAWj9SY-IMG_2617.jpg"
+        },
+        {
+          "name": "IMG_2618.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486882357-Crlf3PXt-IMG_2618.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797486882357-Crlf3PXt-IMG_2618.jpg"
+        }
+      ],
+      "spec": [],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797486847468-6yN1tJic-IMG_2613.jpg",
+      "number": "09"
     }
   ]
 }
