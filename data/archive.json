@@ -766,6 +766,26 @@
       "spec": [],
       "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797490240281-4F8DUoa6-IMG_2670.jpg",
       "number": "12"
+    },
+    {
+      "createdAt": "2026-12-17T06:55:44.905Z",
+      "category": "technical",
+      "year": "2023",
+      "title": "스커트 원형 봉제 및 디자인 추가",
+      "displayDate": "2023.03.23",
+      "description": "",
+      "videoUrl": "",
+      "attachments": [
+        {
+          "name": "IMG_2671.jpeg",
+          "url": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797490542232-BJPZiwhc-IMG_2671.jpg",
+          "type": "image/jpeg",
+          "path": "uploads/1797490542232-BJPZiwhc-IMG_2671.jpg"
+        }
+      ],
+      "spec": [],
+      "thumbnail": "https://raw.githubusercontent.com/IN-KIM-OUT/in-kim-out.github.io/main/uploads/1797490542232-BJPZiwhc-IMG_2671.jpg",
+      "number": "13"
     }
   ]
 }
